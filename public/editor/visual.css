@@ -1,0 +1,31 @@
+.site-image-slot figure { margin-block: 18px; }
+.site-image-slot figcaption { overflow-wrap: anywhere; }
+.hero > .site-image-slot figure { margin-block: 0; }
+.visual-toolbar { position: sticky; top: 0; z-index: 10; padding: 10px max(12px, 4vw); background: #122b2d; color: #fff; box-shadow: 0 3px 8px #0003; }
+.visual-toolbar > div { display: flex; align-items: center; gap: 7px 14px; flex-wrap: wrap; }
+.visual-toolbar a { color: #fff; }
+.visual-toolbar label { font-weight: bold; }
+.visual-toolbar select { max-width: min(460px, 69vw); }
+.visual-toolbar button, .visual-toolbar select, .visual-image button, .visual-image input, .visual-add { font: inherit; min-height: 44px; color: #122b2d; }
+.visual-toolbar button, .visual-toolbar select { padding: 2px 10px; border: 1px solid #d2dfd6; border-radius: 5px; background: #fff; }
+.visual-toolbar button { font-weight: bold; background: #d6f5dd; }
+.visual-toolbar button:disabled { opacity: .65; }
+.visual-toolbar p { margin: 4px 0 0; font-size: .9rem; }
+.visual-edit .site-image-slot { padding: 8px; margin-block: 10px; border: 1px dashed #6a8b79; border-radius: 7px; min-width: 0; }
+.visual-edit .site-image-slot.drop-target { outline: solid 3px #0b6f64; background: #d7ebe0; }
+.visual-image + .visual-image { margin-block-start: 12px; }
+.visual-edit .visual-image figure { margin-block: 0 7px; }
+.visual-image-actions { display: flex; flex-wrap: wrap; gap: 5px; }
+.visual-image button, .visual-add { padding: 3px 9px; border: 1px solid #839a90; border-radius: 5px; background: #fff; cursor: pointer; }
+.visual-image button:disabled { opacity: .5; }
+.visual-grab { touch-action: none; user-select: none; cursor: grab !important; }
+.visual-add { width: 100%; margin-top: 6px; color: #0a4b3f; border-style: dashed; }
+.visual-image details { font-size: .95rem; margin-block: 6px; }
+.visual-image details label { display: block; margin-block: 6px; }
+.visual-image details input { display: block; width: 100%; padding: 0 8px; border: 1px solid #839a90; border-radius: 5px; font-size: 16px; }
+.visual-edit [data-image-index] { scroll-margin-top: 150px; }
+@media (max-width: 580px) {
+  .visual-toolbar > div { gap: 4px 9px; }
+  .visual-toolbar button, .visual-toolbar select { font-size: 16px; }
+  .visual-toolbar a { font-size: .88rem; }
+}

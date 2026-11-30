@@ -1,0 +1,4 @@
+/site-images/*
+  Content-Type: image/webp
+/user-fonts/*
+  Content-Type: font/otf
