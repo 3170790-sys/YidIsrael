@@ -273,26 +273,16 @@ figure { margin: 0; }
 .home-intro:has(.hero-pic) .dek { color: #33415e; margin-top: 14px; }
 .home-intro:has(.hero-pic) .actions a { border-color: #1538b0; color: #1538b0; background: #fff; }
 .home-intro:has(.hero-pic) .actions a:first-child { background: #1538b0; color: #fff; }
-@media (max-width: 860px) {
-  /* on a phone: the picture on top showing the people, the text under it */
-  .home-intro:has(.hero-pic) { display: block; min-height: 0; padding: 0 0 20px; border-radius: 10px; }
-  .home-intro .hero-pic { position: static !important; height: auto; }
-  .home-intro .hero-pic img { aspect-ratio: 16 / 10; height: auto; object-position: 0% center; }
-  .home-intro:has(.hero-pic) .intro-text { width: auto; margin: 0; padding: 16px 18px 0; }
-}
-
-/* two home banners: one for computers, one for phones (each can be swapped in the editor) */
+/* two home banners: one for computers, one for phones (both are changed in the editor under "Homepage images") */
 .home-intro .hero-mobile { display: none; }
 @media (max-width: 860px) {
+  /* on a phone: the tall phone banner fills the box, the name and text sit on its white top */
   .home-intro .hero-desktop { display: none; }
-  .home-intro .hero-mobile { display: block; }
-}
-/* while editing, show the other banner small, so either picture can be changed */
-html.yi-editing .home-intro .hero-mobile { display: block; position: relative !important; inset: auto; z-index: 2; width: 200px !important; height: auto; align-self: flex-end; margin: 0 auto 0 12px !important; outline: 3px dashed #1538b0; background: #fff; }
-html.yi-editing .home-intro .hero-mobile::before { content: "Phone banner"; display: block; font: 700 12px/1.6 Arial, sans-serif; color: #1538b0; text-align: center; direction: ltr; }
-@media (max-width: 860px) {
-  html.yi-editing .home-intro .hero-desktop { display: block; position: static !important; width: 200px !important; margin: 10px auto !important; outline: 3px dashed #1538b0; }
-  html.yi-editing .home-intro .hero-desktop::before { content: "Computer banner"; display: block; font: 700 12px/1.6 Arial, sans-serif; color: #1538b0; text-align: center; direction: ltr; }
-  html.yi-editing .home-intro .hero-mobile { width: 100% !important; margin: 0 !important; outline: 0; }
-  html.yi-editing .home-intro .hero-mobile::before { content: none; }
+  .home-intro:has(.hero-pic) { display: grid; min-height: 0; padding: 0; border-radius: 10px; }
+  .home-intro .hero-mobile { display: block; position: static !important; grid-area: 1 / 1; height: auto; }
+  .home-intro .hero-mobile img { height: auto; aspect-ratio: auto; object-fit: fill; }
+  .home-intro:has(.hero-pic) .intro-text { grid-area: 1 / 1; align-self: start; width: auto; margin: 0; padding: 22px 18px 0; text-align: center; }
+  .home-intro:has(.hero-pic) h1 { font-size: clamp(1.9rem, 9vw, 2.6rem); }
+  .home-intro:has(.hero-pic) .dek { margin: 10px auto 0; font-size: 1.05rem; }
+  .home-intro:has(.hero-pic) .actions { justify-content: center; }
 }

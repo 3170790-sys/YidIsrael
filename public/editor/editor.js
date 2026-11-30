@@ -32,6 +32,7 @@
   let theme = null;
   let themeDirty = false;
   let metaDirty = false;
+  let shareUpload = null; // a new picture for sharing the homepage link
   let saving = false;
 
   function readMeta() {
@@ -99,7 +100,7 @@
     });
   }
 
-  const changed = () => state().some((v, i) => v !== initial[i]) || themeDirty || metaDirty;
+  const changed = () => state().some((v, i) => v !== initial[i]) || themeDirty || metaDirty || !!shareUpload;
   function refreshDirty() {
     saveBtn.classList.toggle("yi-attention", changed());
   }
@@ -207,6 +208,7 @@
       h("span", { class: "yi-sep" }),
       btn("🖼 Picture", "Add a picture", () => pickImages((files) => files.forEach((f) => insertPicture(f)))),
       btn("▶ Video", "Add a video", () => videoDialog()),
+      B.path === "index.html" && $(".hero-pic", content) ? btn("🏠 Homepage images", "Computer banner, phone banner and the share picture", () => homeImagesPanel()) : null,
       btn("⚙ Page settings", "Page settings: date, time, flash, article", () => pagePanel()),
       btn("🎨 Site design", "Colors, fonts and sizes for the whole site", () => designPanel()),
       btn("＋ New page", "New page", () => newPageDialog()),
@@ -345,20 +347,32 @@
     input.click();
   }
 
-  async function shrink(file) {
+  // opt.max: longest side; opt.box: [w, h] exact size (fills it, or fits it on white if the shape is far off); opt.jpeg: always JPEG
+  async function shrink(file, opt = {}) {
     const url = URL.createObjectURL(file);
     try {
       const pic = new Image();
       pic.src = url;
       await pic.decode();
-      const f = Math.min(1, 1600 / Math.max(pic.naturalWidth, pic.naturalHeight));
+      const W = pic.naturalWidth, H = pic.naturalHeight;
       const c = document.createElement("canvas");
-      c.width = Math.max(1, Math.round(pic.naturalWidth * f));
-      c.height = Math.max(1, Math.round(pic.naturalHeight * f));
+      let dx = 0, dy = 0, dw, dh;
+      if (opt.box) {
+        const [bw, bh] = opt.box;
+        const close = Math.abs(W / H / (bw / bh) - 1) < 0.08;
+        const k = close ? Math.max(bw / W, bh / H) : Math.min(bw / W, bh / H);
+        dw = W * k; dh = H * k; dx = (bw - dw) / 2; dy = (bh - dh) / 2;
+        c.width = bw; c.height = bh;
+      } else {
+        const f = Math.min(1, (opt.max || 1600) / Math.max(W, H));
+        c.width = dw = Math.max(1, Math.round(W * f));
+        c.height = dh = Math.max(1, Math.round(H * f));
+      }
       const ctx = c.getContext("2d");
-      ctx.drawImage(pic, 0, 0, c.width, c.height);
+      if (opt.jpeg || opt.box) { ctx.fillStyle = "#fff"; ctx.fillRect(0, 0, c.width, c.height); }
+      ctx.drawImage(pic, dx, dy, dw, dh);
       const encode = (type, q) => new Promise((res) => c.toBlob(res, type, q));
-      let blob = await encode("image/webp", 0.85);
+      let blob = opt.jpeg ? null : await encode("image/webp", 0.85);
       let ext = "webp";
       if (!blob || blob.type !== "image/webp") {
         ctx.globalCompositeOperation = "destination-over";
@@ -367,7 +381,7 @@
         blob = await encode("image/jpeg", 0.85);
         ext = "jpg";
       }
-      return { blob, ext };
+      return { blob, ext, w: c.width, h: c.height };
     } finally {
       URL.revokeObjectURL(url);
     }
@@ -381,13 +395,61 @@
     return `uploads/${d.getFullYear()}/${String(d.getMonth() + 1).padStart(2, "0")}/${base}-${rand}.${ext}`;
   }
 
-  async function prepare(file) {
+  async function prepare(file, opt) {
     toast("Preparing the picture...", 0);
-    const { blob, ext } = await shrink(file);
+    const { blob, ext, w, h: ht } = await shrink(file, opt);
     const id = "u" + Math.random().toString(36).slice(2, 10);
-    uploads.set(id, { blob, path: uploadPath(file.name, ext) });
+    uploads.set(id, { blob, path: uploadPath((opt && opt.name) || file.name, ext) });
     toast("");
-    return { id, src: URL.createObjectURL(blob) };
+    return { id, src: URL.createObjectURL(blob), w, h: ht };
+  }
+
+  // ---------- homepage images: computer banner, phone banner, share picture ----------
+  const shareMeta = () => document.head.querySelector('meta[property="og:image"]');
+  function shareSrc() {
+    if (shareUpload && uploads.get(shareUpload)) return URL.createObjectURL(uploads.get(shareUpload).blob);
+    const m = shareMeta();
+    if (!m) return "";
+    let p = m.content;
+    try { p = new URL(m.content, location.href).pathname; } catch {}
+    return p.startsWith("/uploads/") ? "/edit/raw" + p : p;
+  }
+  function homeImagesPanel() {
+    const slots = [
+      { label: "Computer banner", hint: "Shows on computers. A wide picture, about 2172 × 724, with white space on the right for the name and text.", sel: ".hero-desktop", opt: { max: 2400, name: "banner-computer" } },
+      { label: "Phone banner", hint: "Shows on phones. A tall picture, about 1122 × 1402, with white space at the top for the name and text.", sel: ".hero-mobile", opt: { max: 1600, name: "banner-phone" } },
+      { label: "Share preview", hint: "The picture WhatsApp and others show when the homepage link is shared. About 1200 × 630. It gets a new name each time, so the new one shows.", share: true },
+    ];
+    const rows = slots.map((s) => {
+      const fig = s.sel ? $(s.sel, content) : null;
+      const img = fig ? $("img", fig) : null;
+      if (s.sel && !img) return null;
+      const thumb = h("img", { src: s.share ? shareSrc() : img.src, alt: "", style: "display:block;width:100%;max-height:170px;object-fit:contain;background:#eef2fa;border:1px solid #cdd6ea;border-radius:8px" });
+      const replace = h("button", { type: "button", class: "yi-btn yi-primary", onclick: () => pickImages(async (files) => {
+        const f = files[0];
+        if (!f || !f.type.startsWith("image/")) return;
+        if (s.share) {
+          const r = await prepare(f, { box: [1200, 630], jpeg: true, name: "share-preview" });
+          if (shareUpload) uploads.delete(shareUpload);
+          shareUpload = r.id;
+          thumb.src = r.src;
+          refreshDirty();
+        } else {
+          checkpoint();
+          const r = await prepare(f, s.opt);
+          img.src = r.src;
+          img.dataset.upload = r.id;
+          img.setAttribute("width", r.w);
+          img.setAttribute("height", r.h);
+          img.removeAttribute("data-placeholder");
+          checkpoint();
+          thumb.src = r.src;
+        }
+        toast("OK. Press Save to put it on the site.", 8000);
+      }) }, "Replace");
+      return h("div", { style: "margin-bottom:18px" }, h("h3", { text: s.label }), thumb, h("p", { class: "yi-muted", style: "margin:6px 0", text: s.hint }), replace);
+    });
+    modal("Homepage images", h("div", {}, rows), (close) => [h("button", { type: "button", class: "yi-btn", onclick: close }, "Close")]);
   }
 
   function blockAtCaret() {
@@ -843,6 +905,8 @@
         for (const f of theme.customFonts) if (f.upload) used.add(f.upload);
       }
       if (publish) body.publish = true;
+      const share = shareUpload && uploads.get(shareUpload);
+      if (share) { body.shareImage = share.path; used.add(shareUpload); }
       body.files = [];
       for (const id of used) {
         const u = uploads.get(id);
@@ -854,6 +918,11 @@
       for (const img of $$("img[data-upload]")) {
         const u = uploads.get(img.dataset.upload);
         if (u && used.has(img.dataset.upload)) { img.src = "/edit/raw/" + u.path; img.removeAttribute("data-upload"); }
+      }
+      if (share) {
+        const m = shareMeta();
+        if (m) m.content = location.origin + "/" + share.path;
+        shareUpload = null;
       }
       for (const id of used) uploads.delete(id);
       if (theme) for (const f of theme.customFonts) delete f.upload;

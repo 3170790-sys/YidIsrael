@@ -352,6 +352,15 @@ async function save(request, env) {
     siteChanged = true;
   }
 
+  // a new picture for when the homepage link is shared (a new file name each time, so apps don't show the old one)
+  if (typeof body.shareImage === "string" && body.shareImage) {
+    const p = body.shareImage.replace(/^\//, "");
+    if (!/^uploads\/\d{4}\/\d{2}\/[a-z0-9][a-z0-9_-]{0,80}\.(jpg|jpeg|png)$/.test(p) || !out.some((f) => f.path === "public/" + p))
+      throw new HttpError(400, "The share picture had a wrong name or type.");
+    site.shareImage = "/" + p;
+    siteChanged = true;
+  }
+
   const meta = { ...parsed.meta };
   const m = body.meta || {};
   if (meta.type === "news" && isDate(m.date)) meta.date = m.date;
