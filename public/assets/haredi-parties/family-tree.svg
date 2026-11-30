@@ -1,6 +1,6 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 1170" width="1100" height="1170" font-family="Heebo, 'Noto Sans Hebrew', 'Shabtai', Arial, 'Segoe UI', sans-serif">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 1240" width="1100" height="1240" font-family="Heebo, 'Noto Sans Hebrew', 'Shabtai', Arial, 'Segoe UI', sans-serif">
 <style>.t{font-size:30px;font-weight:700;fill:#062651}.s{font-size:18px;fill:#4b5b78}.lb{font-size:17px;fill:#062651}.v{font-size:16px;font-weight:700;fill:#fff}.vo{font-size:16px;font-weight:700;fill:#062651}.yr{font-size:15px;fill:#4b5b78}.cr{font-size:14px;fill:#4b5b78}</style>
-<rect x="1" y="1" width="1098" height="1168" rx="22" fill="#ffffff" stroke="#dde3ee" stroke-width="2"/>
+<rect x="1" y="1" width="1098" height="1238" rx="22" fill="#ffffff" stroke="#dde3ee" stroke-width="2"/>
 <text x="1066" y="52" text-anchor="end" class="t">‫דער משפחה בוים פון די חרדישע פארטייען‬</text>
 <text x="1066" y="82" text-anchor="end" class="s">‫ווער האט זיך אפגעשפאלטן, ווער האט זיך צוזאמגעשלאסן, פון 1912 ביז 2026‬</text>
 <rect x="435.0" y="120" width="230" height="60" rx="12" fill="#1538b0"/>
@@ -9,9 +9,6 @@
 <rect x="755.0" y="240" width="230" height="60" rx="12" fill="#7f9be8"/>
 <text x="870" y="266" text-anchor="middle" style="font-size:19px;font-weight:700;fill:#fff">‫פועלי אגודת ישראל‬</text>
 <text x="870" y="289" text-anchor="middle" style="font-size:15px;fill:#fff">‫1922, לאדזש‬</text>
-<rect x="115.0" y="240" width="230" height="60" rx="12" fill="#6b7280"/>
-<text x="230" y="266" text-anchor="middle" style="font-size:19px;font-weight:700;fill:#fff">‫עדה החרדית‬</text>
-<text x="230" y="289" text-anchor="middle" style="font-size:15px;fill:#fff">‫גייט נישט וואלן‬</text>
 <rect x="400.0" y="360" width="300" height="60" rx="12" fill="#4b6fd6"/>
 <text x="550" y="386" text-anchor="middle" style="font-size:19px;font-weight:700;fill:#fff">‫די פאראייניגטע רעליגיעזע פראנט‬</text>
 <text x="550" y="409" text-anchor="middle" style="font-size:15px;fill:#fff">‫1949: 16 זיצן‬</text>
@@ -30,23 +27,23 @@
 <rect x="860.0" y="600" width="200" height="60" rx="12" fill="#9aa7bd"/>
 <text x="960" y="626" text-anchor="middle" style="font-size:19px;font-weight:700;fill:#fff">‫מורשה‬</text>
 <text x="960" y="649" text-anchor="middle" style="font-size:15px;fill:#fff">‫1984 ← אגודה 1988‬</text>
-<rect x="480.0" y="840" width="260" height="60" rx="12" fill="#062651"/>
+<rect x="465.0" y="840" width="290" height="60" rx="12" fill="#062651"/>
 <text x="610" y="866" text-anchor="middle" style="font-size:19px;font-weight:700;fill:#fff">‫יהדות התורה‬</text>
-<text x="610" y="889" text-anchor="middle" style="font-size:15px;fill:#fff">1992</text>
+<text x="610" y="889" text-anchor="middle" style="font-size:15px;fill:#fff">‫1992, א געמיינזאמע ליסטע‬</text>
 <rect x="450.0" y="950" width="320" height="60" rx="12" fill="#8a8f99"/>
 <text x="610" y="976" text-anchor="middle" style="font-size:19px;font-weight:700;fill:#fff">‫שפאלטונג 2004, צוזאמען 2006‬</text>
 <text x="610" y="999" text-anchor="middle" style="font-size:15px;fill:#fff"></text>
-<rect x="695.0" y="1060" width="270" height="60" rx="12" fill="#b8892a"/>
-<text x="830" y="1086" text-anchor="middle" style="font-size:19px;font-weight:700;fill:#fff">‫חומת תורת ישראל‬</text>
-<text x="830" y="1109" text-anchor="middle" style="font-size:15px;fill:#fff">‫2026, פרוש און שטארק‬</text>
-<rect x="335.0" y="1060" width="270" height="60" rx="12" fill="#062651"/>
-<text x="470" y="1086" text-anchor="middle" style="font-size:19px;font-weight:700;fill:#fff">‫יהדות התורה 2026‬</text>
-<text x="470" y="1109" text-anchor="middle" style="font-size:15px;fill:#fff">‫דגל, אגודה, חומת‬</text>
+<rect x="105.0" y="1060" width="250" height="60" rx="12" fill="#0b7a75"/>
+<text x="230" y="1086" text-anchor="middle" style="font-size:19px;font-weight:700;fill:#fff">‫דגל התורה‬</text>
+<text x="230" y="1109" text-anchor="middle" style="font-size:15px;fill:#fff">2026</text>
+<rect x="425.0" y="1060" width="250" height="60" rx="12" fill="#1538b0"/>
+<text x="550" y="1086" text-anchor="middle" style="font-size:19px;font-weight:700;fill:#fff">‫אגודת ישראל‬</text>
+<text x="550" y="1109" text-anchor="middle" style="font-size:15px;fill:#fff">2026</text>
+<rect x="735.0" y="1060" width="270" height="60" rx="12" fill="#b8892a"/>
+<text x="870" y="1086" text-anchor="middle" style="font-size:19px;font-weight:700;fill:#fff">‫חומת תורת ישראל‬</text>
+<text x="870" y="1109" text-anchor="middle" style="font-size:15px;fill:#fff">‫2026, פרוש און שטארק‬</text>
 <path d="M550,180 V210.0 H870 V232" fill="none" stroke="#4b5b78" stroke-width="2.5"/>
 <path d="M863,230 L870,240 L877,230 Z" fill="#4b5b78"/>
-<path d="M550,180 V210.0 H230 V232" fill="none" stroke="#4b5b78" stroke-width="2.5" stroke-dasharray="7 6"/>
-<path d="M223,230 L230,240 L237,230 Z" fill="#4b5b78"/>
-<text x="390.0" y="204.0" text-anchor="middle" class="cr">‫האט זיך אפגעשיידט‬</text>
 <path d="M550,180 V270.0 H550 V352" fill="none" stroke="#4b5b78" stroke-width="2.5"/>
 <path d="M543,350 L550,360 L557,350 Z" fill="#4b5b78"/>
 <path d="M870,300 V330.0 H550 V352" fill="none" stroke="#4b5b78" stroke-width="2.5"/>
@@ -69,9 +66,13 @@
 <path d="M603,830 L610,840 L617,830 Z" fill="#4b5b78"/>
 <path d="M610,900 V925.0 H610 V942" fill="none" stroke="#4b5b78" stroke-width="2.5"/>
 <path d="M603,940 L610,950 L617,940 Z" fill="#4b5b78"/>
-<path d="M610,1010 V1035.0 H470 V1052" fill="none" stroke="#4b5b78" stroke-width="2.5"/>
-<path d="M463,1050 L470,1060 L477,1050 Z" fill="#4b5b78"/>
-<path d="M610,1010 V1035.0 H830 V1052" fill="none" stroke="#4b5b78" stroke-width="2.5"/>
-<path d="M823,1050 L830,1060 L837,1050 Z" fill="#4b5b78"/>
-<text x="1066" y="1156" text-anchor="end" class="cr">‫טשארט: yidisrael.com · לויט המכון הישראלי לדמוקרטיה און ויקיפעדיע‬</text>
+<path d="M610,1010 V1035.0 H230 V1052" fill="none" stroke="#4b5b78" stroke-width="2.5"/>
+<path d="M223,1050 L230,1060 L237,1050 Z" fill="#4b5b78"/>
+<path d="M610,1010 V1035.0 H550 V1052" fill="none" stroke="#4b5b78" stroke-width="2.5"/>
+<path d="M543,1050 L550,1060 L557,1050 Z" fill="#4b5b78"/>
+<path d="M610,1010 V1035.0 H870 V1052" fill="none" stroke="#4b5b78" stroke-width="2.5"/>
+<path d="M863,1050 L870,1060 L877,1050 Z" fill="#4b5b78"/>
+<path d="M95,1132 V1146 H1005 V1132" fill="none" stroke="#4b5b78" stroke-width="2.5"/>
+<text x="550" y="1178" text-anchor="middle" class="lb" style="font-weight:700">‫דריי באזונדערע פארטייען, געלאפן צוזאמען אויף איין ליסטע: יהדות התורה‬</text>
+<text x="1066" y="1226" text-anchor="end" class="cr">‫טשארט: yidisrael.com · לויט המכון הישראלי לדמוקרטיה און ויקיפעדיע‬</text>
 </svg>
