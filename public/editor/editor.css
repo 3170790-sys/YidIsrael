@@ -69,3 +69,10 @@ html.yi-editing body { padding-top: var(--yi-bar, 56px); }
 .yi-slider input { flex: 1; }
 .yi-panel h3 { margin-top: 14px; }
 html.yi-editing .mast { position: static; }
+/* the folder articles list */
+.yi-flist { display: grid; gap: 6px; margin: 10px 0 14px; }
+.yi-frow { display: grid; grid-template-columns: 26px 1fr auto auto auto; gap: 6px; align-items: center; padding: 6px 8px; border: 1px solid #dde3ee; border-radius: 8px; background: #f4f6fb; }
+.yi-fnum { display: grid; place-items: center; width: 26px; height: 26px; border-radius: 50%; background: #1538b0; color: #fff; font: 700 13px Arial, sans-serif; }
+.yi-ftitle { font-size: 15px; line-height: 1.35; }
+.yi-frow .yi-btn { padding: 4px 9px; min-width: 0; }
+.yi-frow .yi-btn[disabled] { opacity: .35; }

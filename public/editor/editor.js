@@ -216,6 +216,7 @@
       btn("🖼 Picture", "Add a picture", () => pickImages((files) => files.forEach((f) => insertPicture(f)))),
       btn("▶ Video", "Add a video", () => videoDialog()),
       B.path === "index.html" && $(".hero-pic", content) ? btn("🏠 Homepage images", "Computer banner, phone banner and the share picture", () => homeImagesPanel()) : null,
+      meta.type === "folder" ? btn("📁 Folder articles", "Which articles are in this folder, and in what order", () => folderPanel()) : null,
       btn("⚙ Page settings", "Page settings: date, time, flash, article", () => pagePanel()),
       btn("🎨 Site design", "Colors, fonts and sizes for the whole site", () => designPanel()),
       btn("＋ New page", "New page", () => newPageDialog())
@@ -753,6 +754,12 @@
       );
     } else {
       rows.push(h("p", { class: "yi-muted" }, "The page's headline and first line also show in the lists and when the link is shared on WhatsApp."));
+      if (meta.type === "folder")
+        rows.push(h("p", { class: "yi-muted" }, "The folder's picture is the first picture on the page. Change it with the picture tools. The articles in it are under 📁 Folder articles."));
+      if (meta.type === "article") {
+        const f = (B.folders || []).find((x) => (x.articles || []).includes(pageUrl));
+        rows.push(h("p", { class: "yi-muted" }, f ? `This article is in the folder "${f.title}". To take it out or move it, open that folder's page and press 📁 Folder articles.` : "This article is not in a folder. To put it in one, open the folder's page and press 📁 Folder articles."));
+      }
     }
     if (meta.draft) rows.push(h("p", { class: "yi-muted" }, "This page is not published yet. You can publish it when you save."));
     modal("Page settings", h("div", {}, rows), (close) => [
@@ -766,6 +773,45 @@
         toast("OK. It will be saved when you press Save.");
       } }, "OK"),
     ]);
+  }
+
+  // ---------- a folder's articles ----------
+  function folderPanel() {
+    const list = [...(meta.articles || [])];
+    const titleOf = (u) => (B.articles || []).find((a) => a.url === u)?.title || u;
+    const rowsBox = h("div", { class: "yi-flist" });
+    const add = h("select", {});
+    const move = (i, d) => { [list[i], list[i + d]] = [list[i + d], list[i]]; draw(); };
+    function draw() {
+      rowsBox.replaceChildren(
+        ...(list.length
+          ? list.map((u, i) =>
+              h("div", { class: "yi-frow" },
+                h("span", { class: "yi-fnum", text: String(i + 1) }),
+                h("span", { class: "yi-ftitle", dir: "rtl", text: titleOf(u) }),
+                h("button", { type: "button", class: "yi-btn", title: "Move up", "aria-label": "Move up", disabled: i === 0, onclick: () => move(i, -1) }, "↑"),
+                h("button", { type: "button", class: "yi-btn", title: "Move down", "aria-label": "Move down", disabled: i === list.length - 1, onclick: () => move(i, 1) }, "↓"),
+                h("button", { type: "button", class: "yi-btn", title: "Take out of the folder", "aria-label": "Take out of the folder", onclick: () => { list.splice(i, 1); draw(); } }, "✕")))
+          : [h("p", { class: "yi-muted" }, "No articles in this folder yet. Add them below.")])
+      );
+      add.replaceChildren(
+        new Option("— Choose an article to add —", ""),
+        ...(B.articles || []).filter((a) => !list.includes(a.url)).map((a) => new Option(a.title + (a.draft ? " (not published yet)" : ""), a.url))
+      );
+    }
+    add.addEventListener("change", () => { if (add.value) { list.push(add.value); draw(); } });
+    draw();
+    modal("Folder articles",
+      h("div", {}, h("p", { class: "yi-muted" }, "Readers see the articles in this order. Number 1 is read first."), rowsBox, field("Add an article", add, "It goes at the end. Move it up with ↑.")),
+      (close) => [
+        h("button", { type: "button", class: "yi-btn yi-primary", onclick: () => {
+          meta.articles = list;
+          metaDirty = true;
+          refreshDirty();
+          close();
+          toast("OK. It will be saved when you press Save.");
+        } }, "OK"),
+      ]);
   }
 
   // ---------- colors, fonts and sizes ----------
@@ -862,7 +908,7 @@
 
   // ---------- new page ----------
   function newPageDialog() {
-    const type = h("select", {}, new Option("News", "news"), new Option("Flash update", "flash"), new Option("Article", "article"));
+    const type = h("select", {}, new Option("News", "news"), new Option("Flash update", "flash"), new Option("Article", "article"), new Option("Folder (a few articles on one subject)", "folder"));
     const slug = h("input", { type: "text", dir: "ltr", placeholder: "e.g. herzog-meeting" });
     modal("New page", h("div", {}, field("Kind of page", type), field("Short English name for the address (optional)", slug, "It becomes part of the link, for example yidisrael.com/news/herzog-meeting-2026-11-30")), (close) => [
       h("button", { type: "button", class: "yi-btn yi-primary", onclick: async () => {
@@ -944,7 +990,7 @@
       if (header && now[idx] !== initial[idx]) { const r = cleanRegion(header); body.header = r.html; r.used.forEach((u) => used.add(u)); }
       const fdx = regionList.indexOf(footer);
       if (footer && now[fdx] !== initial[fdx]) { const r = cleanRegion(footer); body.footer = r.html; r.used.forEach((u) => used.add(u)); }
-      if (metaDirty) body.meta = { date: meta.date || "", article: meta.article || "", flash: !!meta.flash };
+      if (metaDirty) body.meta = { date: meta.date || "", article: meta.article || "", flash: !!meta.flash, ...(meta.type === "folder" ? { articles: meta.articles || [] } : {}) };
       if (themeDirty && theme) {
         body.theme = { ...theme, customFonts: theme.customFonts.map(({ name, file, weight }) => ({ name, file, weight })) };
         for (const f of theme.customFonts) if (f.upload) used.add(f.upload);

@@ -21,6 +21,7 @@ import {
   parseTheme,
   pathToUrl,
   normUrl,
+  folderUrls,
   newPageContent,
   LIST_PAGES,
   searchEntry,
@@ -329,7 +330,8 @@ async function openPage(request, env) {
     mode,
     path,
     sha,
-    articles: manifest.filter((p) => p.type === "article").map((p) => ({ url: p.url, title: p.title })),
+    articles: manifest.filter((p) => p.type === "article").map((p) => ({ url: p.url, title: p.title, ...(p.draft ? { draft: true } : {}) })),
+    folders: manifest.filter((p) => p.type === "folder").map((p) => ({ url: p.url, title: p.title, articles: p.articles || [] })),
     fonts: Object.keys(FONTS),
   };
   const inject = `<link rel="stylesheet" href="/editor/editor.css"><script>window.YI_EDIT=${JSON.stringify(boot).replace(/</g, "\\u003c")};</script><script src="/editor/editor.js" defer></script><meta name="robots" content="noindex">`;
@@ -421,6 +423,11 @@ async function save(request, env) {
     if (m.article) meta.article = normUrl(m.article);
     else delete meta.article;
   }
+  // a folder's articles, in order
+  if (meta.type === "folder" && Array.isArray(m.articles)) {
+    const known = new Set(oldManifest.filter((p) => p.type === "article").map((p) => p.url));
+    meta.articles = folderUrls(m.articles).filter((u) => known.has(u));
+  }
   if (body.publish) delete meta.draft;
 
   const content = typeof body.content === "string" ? cleanHtml(fixRaw(body.content)) : parsed.content;
@@ -429,9 +436,19 @@ async function save(request, env) {
   const pageText = renderPage(path, meta, content, ctx);
   out.push({ path: "public/" + path, text: pageText });
 
-  // the list pages show the newest items, so rebuild them too
-  for (const lp of LIST_PAGES) {
-    if (lp === path) continue;
+  // the list pages show the newest items, so rebuild them too; and pages that show this one
+  // in a folder: a folder's articles (before and after the change), or an article's folder and its other articles
+  const linked = new Set(LIST_PAGES);
+  const byUrl = (u) => manifest.find((p) => p.url === u);
+  const inFolders = (url) => manifest.filter((p) => p.type === "folder" && (p.articles || []).includes(url));
+  const folderAndMembers = (f) => [f.path, ...(f.articles || []).map((u) => byUrl(u)?.path)];
+  if (meta.type === "folder")
+    for (const u of [...folderUrls(parsed.meta.articles), ...(meta.articles || [])]) linked.add(byUrl(u)?.path);
+  if (meta.type === "article") for (const f of inFolders(pathToUrl(path))) folderAndMembers(f).forEach((p) => linked.add(p));
+  linked.delete(path);
+  linked.delete(undefined);
+  // (a save may only make about 50 requests, so pages with many new pictures rebuild fewer)
+  for (const lp of [...linked].slice(0, Math.max(LIST_PAGES.length + 4, 30 - out.length))) {
     const f = await getFile(env, "public/" + lp, ref);
     const p = f && parsePage(f.text);
     if (p) out.push({ path: "public/" + lp, text: renderPage(lp, p.meta, p.content, ctx) });
@@ -473,15 +490,16 @@ function nowLocal() {
 async function createPage(request, env) {
   await requireEditor(request, env);
   const body = await request.json();
-  const type = body.type === "article" ? "article" : "news";
+  const type = ["article", "folder"].includes(body.type) ? body.type : "news";
   let slug = String(body.slug || "").toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "").slice(0, 60);
   const stamp = nowLocal();
   const date = stamp.slice(0, 10);
-  if (!slug) slug = type === "news" ? "news" : "article";
+  if (!slug) slug = type;
   const { site, manifest } = await loadSite(env);
   let path;
   for (let i = 1; i < 50; i++) {
-    const base = type === "news" ? `news/${slug}${i > 1 ? "-" + i : ""}-${date}.html` : `${slug}${i > 1 ? "-" + i : ""}.html`;
+    const name = `${slug}${i > 1 ? "-" + i : ""}`;
+    const base = type === "news" ? `news/${name}-${date}.html` : type === "folder" ? `folders/${name}.html` : `${name}.html`;
     if (manifest.some((p) => p.path === base)) continue;
     if (await getFile(env, "public/" + base)) continue;
     path = base;
@@ -489,7 +507,7 @@ async function createPage(request, env) {
   }
   if (!path) throw new HttpError(409, "Couldn't make an address for the page. Try another name.");
   const n = Math.max(0, ...manifest.filter((p) => p.type === type).map((p) => p.n || 0)) + 1;
-  const meta = { type, n, draft: true, ...(type === "news" ? { date: stamp, ...(body.flash ? { flash: true } : {}) } : {}) };
+  const meta = { type, n, draft: true, ...(type === "news" ? { date: stamp, ...(body.flash ? { flash: true } : {}) } : {}), ...(type === "folder" ? { articles: [] } : {}) };
   const content = newPageContent(type);
   const next = updateManifest(manifest, pageInfo(path, meta, content));
   const html = renderPage(path, meta, content, { site, manifest: next });

@@ -23,6 +23,17 @@ export const LABELS = {
   back: "צוריק",
   search: "זוכן",
   searchPlaceholder: "זוכט א נאמען אדער ווערטער",
+  folder: "פאלדער",
+  folders: "פאלדערס",
+  otherArticles: "אנדערע ארטיקלען",
+  part: (i, n) => `טייל ${i} פון ${n}`,
+  count: (n) => `${n} ארטיקלען`,
+  nextPart: "דער קומענדיגער טייל",
+  prevPart: "דער פריערדיגער טייל",
+  startReading: "הייב אן ליינען",
+  markRead: "איך האב עס געליינט",
+  isRead: "דו האסט עס געליינט",
+  readTip: "ווען דו ענדיגסט א ארטיקל, דריק אונטן אויף „איך האב עס געליינט“, און דא וועסטו זען וויפיל דו האסט שוין געליינט.",
 };
 
 // short form of a long text, cut at a word, for titles and side lists
@@ -108,16 +119,20 @@ export function pageInfo(path, meta, content) {
     image: img ? attr(img[0], "src") : "",
     imageAlt: img ? attr(img[0], "alt") : "",
     article: meta.article ? normUrl(meta.article) : "",
+    ...(meta.type === "folder" ? { articles: folderUrls(meta.articles) } : {}),
     draft: !!meta.draft,
     flash: !!meta.flash,
     ...(meta.flash ? { text: flashText.slice(0, 700) } : {}),
   };
 }
 
+// the article addresses in a folder, cleaned, in order, each once
+export const folderUrls = (list) => [...new Set((Array.isArray(list) ? list : []).map(normUrl).filter((u) => u !== "/"))].slice(0, 40);
+
 const byNewest = (a, b) => (b.date || "").localeCompare(a.date || "") || (b.n || 0) - (a.n || 0);
 
 export function sortManifest(list) {
-  const order = { home: 0, "news-list": 1, "flash-list": 1, "article-list": 2, search: 2, news: 3, article: 4, page: 5 };
+  const order = { home: 0, "news-list": 1, "flash-list": 1, "article-list": 2, search: 2, news: 3, folder: 4, article: 5, page: 6 };
   return [...list].sort((a, b) => (order[a.type] ?? 9) - (order[b.type] ?? 9) || byNewest(a, b) || a.path.localeCompare(b.path));
 }
 
@@ -125,6 +140,14 @@ export function sortManifest(list) {
 export const newsOf = (manifest) => manifest.filter((p) => p.type === "news" && !p.draft && !p.flash).sort(byNewest);
 export const flashOf = (manifest) => manifest.filter((p) => p.type === "news" && !p.draft && p.flash).sort(byNewest);
 export const articlesOf = (manifest) => manifest.filter((p) => p.type === "article" && !p.draft).sort((a, b) => (a.n || 0) - (b.n || 0) || a.path.localeCompare(b.path));
+// folders: newest folder first
+export const foldersOf = (manifest) => manifest.filter((p) => p.type === "folder" && !p.draft).sort((a, b) => (b.n || 0) - (a.n || 0) || a.path.localeCompare(b.path));
+// the articles of one folder, in its order (drafts left out, except the page being shown)
+export const folderMembers = (folder, manifest, path = "") =>
+  (folder.articles || []).map((u) => manifest.find((p) => p.url === u && p.type === "article")).filter((p) => p && (!p.draft || p.path === path));
+// the folder an article is in (the first one, if it is in more)
+export const folderOfArticle = (url, manifest) =>
+  manifest.filter((p) => p.type === "folder" && !p.draft).sort((a, b) => (a.n || 0) - (b.n || 0)).find((f) => (f.articles || []).includes(url));
 
 // ---- theme ---------------------------------------------------------------
 
@@ -314,7 +337,7 @@ const MOON = '<svg class="i-moon" viewBox="0 0 24 24" width="20" height="20" ari
 function sectionOf(type) {
   if (type === "flash-list") return "/flash";
   if (type === "news" || type === "news-list") return "/news";
-  if (type === "article" || type === "article-list") return "/articles";
+  if (type === "article" || type === "article-list" || type === "folder") return "/articles";
   if (type === "home") return "/";
   return "";
 }
@@ -351,8 +374,48 @@ function miniItem(it, label) {
 }
 
 function articleCard(it) {
-  return `<article class="acard"><a href="${esc(it.url)}">${thumb(it, LABELS.article)}<span class="acard-text"><h3>${esc(it.title)}</h3>${it.dek ? `<p>${esc(it.dek)}</p>` : ""}</span></a></article>`;
+  return `<article class="acard" data-read-url="${esc(it.url)}"><a href="${esc(it.url)}">${thumb(it, LABELS.article)}${TICK}<span class="acard-text"><h3>${esc(it.title)}</h3>${it.dek ? `<p>${esc(it.dek)}</p>` : ""}</span></a></article>`;
 }
+
+// ---- folders and reading progress ----
+// The numbers "you read 2 of 5" and the ticks are filled in by /site/site.js,
+// from what this browser marked as read (kept only in the reader's own browser).
+const FOLDER_ICON = '<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M3 6.5A2.5 2.5 0 0 1 5.5 4h4.2l2 2.2h6.8A2.5 2.5 0 0 1 21 8.7v8.8a2.5 2.5 0 0 1-2.5 2.5h-13A2.5 2.5 0 0 1 3 17.5z"/></svg>';
+const TICK = '<span class="read-tick" aria-hidden="true"></span>';
+const urlsAttr = (members) => esc(JSON.stringify(members.map((m) => m.url)));
+const progress = (members) =>
+  `<span class="read-progress" data-folder-urls="${urlsAttr(members)}"><span class="read-count">${esc(LABELS.count(members.length))}</span><span class="read-bar"><i></i></span></span>`;
+
+function folderCard(f, manifest) {
+  const members = folderMembers(f, manifest);
+  return `<article class="fcard"><a href="${esc(f.url)}">${thumb(f, LABELS.folder)}<span class="fcard-text"><span class="fcard-label">${FOLDER_ICON}${LABELS.folder} · ${esc(LABELS.count(members.length))}</span><h3>${esc(f.title)}</h3>${f.dek ? `<p>${esc(f.dek)}</p>` : ""}${progress(members)}</span></a></article>`;
+}
+
+function folderMini(f, manifest) {
+  const members = folderMembers(f, manifest);
+  return `<li class="mini-folder"><a href="${esc(f.url)}">${thumb(f, LABELS.folder)}<span class="mini-text"><strong>${esc(f.title)}</strong><span class="mini-count">${FOLDER_ICON}${esc(LABELS.count(members.length))}</span></span></a></li>`;
+}
+
+// the list of a folder's articles, with ticks; "here" marks the article being read
+function folderList(members, here = "") {
+  return `<ol class="folder-list">${members
+    .map((m, i) => `<li data-read-url="${esc(m.url)}"${m.url === here ? ' class="here" aria-current="page"' : ""}><a href="${esc(m.url)}"><span class="fl-n">${i + 1}</span>${thumb(m, LABELS.article)}<span class="fl-text"><strong>${esc(m.title)}</strong>${m.dek && !here ? `<span>${esc(m.dek)}</span>` : ""}</span>${TICK}</a></li>`)
+    .join("")}</ol>`;
+}
+
+// the box under an article that is in a folder: all its parts, and the next one
+function folderBox(folder, members, url) {
+  const i = members.findIndex((m) => m.url === url);
+  const prev = members[i - 1];
+  const next = members[i + 1];
+  const nav = prev || next
+    ? `<div class="fb-nav">${prev ? `<a class="fb-prev" href="${esc(prev.url)}"><span>${LABELS.prevPart}</span><strong>${esc(prev.title)}</strong></a>` : "<span></span>"}${next ? `<a class="fb-next" href="${esc(next.url)}"><span>${LABELS.nextPart}</span><strong>${esc(next.title)}</strong></a>` : ""}</div>`
+    : "";
+  return `<section class="folder-box" aria-label="${esc(folder.title)}">${nav}<div class="fb-head"><a href="${esc(folder.url)}">${FOLDER_ICON}<strong>${esc(folder.title)}</strong></a>${progress(members)}</div>${folderList(members, url)}</section>`;
+}
+
+const readButton = (url) =>
+  `<button class="read-mark" type="button" data-read-toggle="${esc(url)}" aria-pressed="false"><span class="rm-box" aria-hidden="true"></span><span class="rm-off">${LABELS.markRead}</span><span class="rm-on">${LABELS.isRead}</span></button>`;
 
 const joinButton = (site) =>
   `<a class="whatsapp-join" href="${esc(site.whatsapp)}"><img src="/assets/whatsapp.svg" width="22" height="22" alt="">${LABELS.join}</a>`;
@@ -378,12 +441,18 @@ export function renderPage(path, meta, content, ctx) {
   const news = newsOf(manifest);
   const flash = flashOf(manifest);
   const articles = articlesOf(manifest);
+  const folders = foldersOf(manifest);
+  const inFolder = new Set(folders.flatMap((f) => f.articles || []));
+  const loose = articles.filter((a) => !inFolder.has(a.url));
   const join = `<div class="side-join">${joinButton(site)}</div>`;
-  const articleBox = (exclude, count = 8) =>
-    sideBox(LABELS.articles, ["/articles", LABELS.allArticles], `<ul class="mini mini-plain">${articles.filter((a) => a.path !== exclude).slice(0, count).map((a) => miniItem(a, LABELS.article)).join("")}</ul>`);
+  // folders first, then the articles that are not in a folder
+  const articleBox = (exclude, count = 8) => {
+    const items = [...folders.filter((f) => f.path !== exclude).map((f) => folderMini(f, manifest)), ...loose.filter((a) => a.path !== exclude).map((a) => miniItem(a, LABELS.article))];
+    return sideBox(LABELS.articles, ["/articles", LABELS.allArticles], `<ul class="mini mini-plain">${items.slice(0, count).join("")}</ul>`);
+  };
   // the side column: flash updates on top, articles under them
   const side = (extra = "", cls = "") => `<aside class="side${cls ? " " + cls : ""}">\n${join}\n${flashBox(flash, path)}\n${articleBox(path)}\n${extra}</aside>`;
-  const back = `<p class="back"><a href="/news" data-back>${LABELS.back}</a></p>`;
+  const back = `<p class="back"><a href="${type === "article" || type === "folder" ? "/articles" : "/news"}" data-back>${LABELS.back}</a></p>`;
   let body;
 
   if (type === "home") {
@@ -408,7 +477,10 @@ ${side()}
 <div class="search-results" id="search-results" aria-live="polite"></div>`;
     else if (type === "news-list") list = `<div class="ngrid">${news.map((n, i) => newsCard(n, i === 0)).join("")}</div>`;
     else if (type === "flash-list") list = `<ul class="flash-list flash-full">${flash.map((f) => flashItem(f, true)).join("")}</ul>`;
-    else list = `<div class="agrid">${articles.map(articleCard).join("")}</div>`;
+    else
+      list =
+        (folders.length ? `<div class="section-head"><h2>${LABELS.folders}</h2></div><div class="fgrid">${folders.map((f) => folderCard(f, manifest)).join("")}</div>` : "") +
+        (loose.length ? `${folders.length ? `<div class="section-head"><h2>${LABELS.otherArticles}</h2></div>` : ""}<div class="agrid">${loose.map(articleCard).join("")}</div>` : "");
     const sideHtml = type === "flash-list"
       ? `<aside class="side">\n${join}\n${articleBox(path)}\n</aside>`
       : type === "article-list"
@@ -425,10 +497,16 @@ ${sideHtml}
 </main>`;
   } else if (type === "news" || type === "article") {
     const isNews = type === "news";
+    const folder = isNews ? null : folderOfArticle(info.url, manifest);
+    const members = folder ? folderMembers(folder, manifest, path) : [];
+    const part = members.findIndex((m) => m.path === path);
     const kicker = isNews
       ? `<p class="kicker"><a href="${info.flash ? "/flash" : "/news"}">${info.flash ? LABELS.flash : LABELS.news}</a>${timeTag(meta.date)}</p>`
-      : `<p class="kicker"><a href="/articles">${LABELS.article}</a></p>`;
-    let after = "";
+      : folder && part >= 0
+        ? `<p class="kicker kicker-folder"><a href="${esc(folder.url)}">${FOLDER_ICON}${esc(folder.title)}</a><span>${esc(LABELS.part(part + 1, members.length))}</span></p>`
+        : `<p class="kicker"><a href="/articles">${LABELS.article}</a></p>`;
+    let after = isNews ? "" : readButton(info.url);
+    if (folder && part >= 0) after += folderBox(folder, members, info.url);
     if (isNews && info.article) {
       const a = manifest.find((p) => p.url === info.article);
       if (a) after += `<a class="related-box" href="${esc(a.url)}"><span class="related-label">${LABELS.readMore}</span><strong>${esc(a.title)}</strong>${a.dek ? `<span>${esc(a.dek)}</span>` : ""}</a>`;
@@ -449,6 +527,24 @@ ${contentBlock("story-content", content)}
 ${after}
 </article>
 ${side(latest, "side-story")}
+</div>
+</main>`;
+  } else if (type === "folder") {
+    const members = folderMembers({ articles: info.articles }, manifest);
+    const start = members[0]
+      ? `<a class="start-reading" href="${esc(members[0].url)}" data-first-unread>${LABELS.startReading}</a>`
+      : "";
+    body = `<main id="main" class="wrap">
+${back}
+<div class="layout">
+<div class="main-col folder-page">
+<p class="kicker"><a href="/articles">${FOLDER_ICON}${LABELS.folder}</a><span>${esc(LABELS.count(members.length))}</span></p>
+${contentBlock("folder-intro", content)}
+<div class="folder-progress">${progress(members)}${start}</div>
+<p class="read-help">${LABELS.readTip}</p>
+${folderList(members)}
+</div>
+${side()}
 </div>
 </main>`;
   } else {
@@ -499,6 +595,10 @@ export const searchJson = (list) => JSON.stringify(list) + "\n";
 
 // Templates for a new page made from the editor.
 export function newPageContent(type) {
+  if (type === "folder")
+    return `<h1>נייער פאלדער</h1>
+<p class="dek">א קורצע שורה וואס די ארטיקלען אין דעם פאלדער ערקלערן.</p>
+<figure class="pic lead" style="width:100%"><img src="/assets/placeholder.svg" alt="" data-placeholder="1"><figcaption>בילד: </figcaption></figure>`;
   if (type === "news")
     return `<h1>נייער טיטל</h1>
 <p class="dek">א קורצע שורה וואס זאגט וואס איז געשען.</p>

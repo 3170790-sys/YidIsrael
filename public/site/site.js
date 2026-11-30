@@ -120,6 +120,64 @@
     }).catch(function () { box.innerHTML = "<p class=\"search-count\">די זוך ארבעט נישט יעצט. פרובירט נאכאמאל.</p>"; });
   }
 
+  // what this reader has read: kept only in this browser (nothing is sent anywhere).
+  // Ticks on read articles, "you read 2 of 5" on folders, and the "I read it" button.
+  (function () {
+    var KEY = "yi-read";
+    var read = {};
+    try { (JSON.parse(localStorage.getItem(KEY) || "[]") || []).forEach(function (u) { read[u] = 1; }); } catch (err) {}
+    var clean = function (u) { return String(u || "").replace(/\.html$/, "").replace(/\/+$/, "") || "/"; };
+    function store() { try { localStorage.setItem(KEY, JSON.stringify(Object.keys(read).slice(-500))); } catch (err) {} }
+    function paint() {
+      document.querySelectorAll("[data-read-url]").forEach(function (el) {
+        el.classList.toggle("is-read", !!read[clean(el.getAttribute("data-read-url"))]);
+      });
+      document.querySelectorAll("[data-folder-urls]").forEach(function (el) {
+        var urls = [];
+        try { urls = JSON.parse(el.getAttribute("data-folder-urls")) || []; } catch (err) {}
+        var done = urls.filter(function (u) { return read[clean(u)]; }).length;
+        var count = el.querySelector(".read-count");
+        var bar = el.querySelector(".read-bar i");
+        if (count) count.textContent = !done ? urls.length + " ארטיקלען" : done === urls.length ? "✓ דו האסט געליינט אלע " + urls.length : "דו האסט געליינט " + done + " פון " + urls.length;
+        if (bar) bar.style.width = (urls.length ? Math.round((done / urls.length) * 100) : 0) + "%";
+        el.classList.toggle("has-read", done > 0);
+        el.classList.toggle("all-read", done > 0 && done === urls.length);
+      });
+      // on a folder page: the button goes to the first article not read yet
+      var start = document.querySelector("[data-first-unread]");
+      if (start) {
+        var items = [].slice.call(document.querySelectorAll(".folder-list [data-read-url]"));
+        var first = items.filter(function (li) { return !read[clean(li.getAttribute("data-read-url"))]; })[0];
+        var anyRead = items.some(function (li) { return read[clean(li.getAttribute("data-read-url"))]; });
+        if (first && anyRead) { start.href = first.getAttribute("data-read-url"); start.textContent = "ליין ווייטער"; }
+        start.hidden = !first;
+      }
+      document.querySelectorAll("[data-read-toggle]").forEach(function (b) {
+        var on = !!read[clean(b.getAttribute("data-read-toggle"))];
+        b.setAttribute("aria-pressed", on ? "true" : "false");
+        b.classList.toggle("is-read", on);
+      });
+    }
+    document.addEventListener("click", function (e) {
+      var b = e.target.closest && e.target.closest("[data-read-toggle]");
+      if (!b) return;
+      var u = clean(b.getAttribute("data-read-toggle"));
+      if (read[u]) delete read[u]; else read[u] = 1;
+      store();
+      paint();
+    });
+    paint();
+    // another tab marked something: show it here too
+    window.addEventListener("storage", function (e) {
+      if (e.key !== KEY) return;
+      read = {};
+      try { (JSON.parse(e.newValue || "[]") || []).forEach(function (u) { read[u] = 1; }); } catch (err) {}
+      paint();
+    });
+    // coming back with the back button shows the page from memory: paint it again
+    window.addEventListener("pageshow", function (e) { if (e.persisted) { try { read = {}; (JSON.parse(localStorage.getItem(KEY) || "[]") || []).forEach(function (u) { read[u] = 1; }); } catch (err) {} paint(); } });
+  })();
+
   if (window.YI_EDIT || !/(?:^|;\s*)yi_editor=1/.test(document.cookie)) return;
   var path = document.querySelector('meta[name="yi:path"]');
   if (!path) return;
