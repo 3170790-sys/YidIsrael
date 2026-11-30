@@ -12,7 +12,7 @@ cost nothing. Cloudflare Workers Builds deploys every push to `main`.
 Go to https://yidisrael.com/edit, type the editor password, and you see the
 real site with a toolbar on top. Click any text and type. The toolbar does
 bold, sizes, fonts, colors, links, lists, pictures (upload, resize, wrap,
-drag up and down, credit line), YouTube or Vimeo videos, page settings,
+drag up and down, credit line), YouTube, Vimeo or Google Drive videos, page settings,
 site design (light and dark colors, fonts) and new pages. **שפארן** saves:
 the Worker writes the change to this GitHub repo, and Cloudflare puts it
 live a minute or two later.

@@ -188,3 +188,32 @@
   a.setAttribute("style", "position:fixed;bottom:18px;left:18px;z-index:50;background:#1538b0;color:#fff;padding:12px 18px;border-radius:999px;font:700 16px/1 Arial,sans-serif;text-decoration:none;box-shadow:0 6px 18px rgba(0,0,0,.25)");
   document.body.appendChild(a);
 })();
+
+// a video shows its own picture while the player loads.
+// Google Drive's player is cramped and unreliable inside a page on phones, so there
+// a Drive video shows its picture with a play button, and a tap opens Drive's player full-size.
+(function () {
+  var figs = document.querySelectorAll("figure.video");
+  var phone = false;
+  try { phone = window.matchMedia("(hover: none), (max-width: 700px)").matches; } catch (err) {}
+  for (var i = 0; i < figs.length; i++) {
+    var fig = figs[i];
+    var p = fig.getAttribute("data-poster") || "";
+    if (!/^\/uploads\/[\w\/.-]+$/.test(p)) p = "";
+    var frame = fig.querySelector(".frame");
+    if (!frame) continue;
+    if (p) frame.style.background = '#000 url("' + p + '") center / contain no-repeat';
+    var ifr = frame.querySelector("iframe");
+    var m = ifr && /^https:\/\/drive\.google\.com\/file\/d\/([\w-]+)\/preview/.exec(ifr.getAttribute("src") || "");
+    if (!m || !phone || window.YI_EDIT) continue;
+    var a = document.createElement("a");
+    a.className = "video-tap";
+    a.href = "https://drive.google.com/file/d/" + m[1] + "/preview";
+    a.target = "_blank";
+    a.rel = "noopener";
+    a.setAttribute("aria-label", "\u05e9\u05e4\u05d9\u05dc\u05Df \u05d3\u05d9 \u05d5\u05d5\u05d9\u05d3\u05e2\u05d0");
+    a.innerHTML = '<span class="video-play" aria-hidden="true"></span>';
+    frame.replaceChild(a, ifr);
+    frame.style.background = p ? '#000 url("' + p + '") center / cover no-repeat' : "#000";
+  }
+})();

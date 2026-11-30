@@ -28,6 +28,7 @@ import {
   updateSearch,
   searchJson,
   esc,
+  attr,
   FONTS,
 } from "../tools/site.mjs";
 
@@ -334,7 +335,7 @@ async function openPage(request, env) {
     folders: manifest.filter((p) => p.type === "folder").map((p) => ({ url: p.url, title: p.title, articles: p.articles || [] })),
     fonts: Object.keys(FONTS),
   };
-  const inject = `<link rel="stylesheet" href="/editor/editor.css"><script>window.YI_EDIT=${JSON.stringify(boot).replace(/</g, "\\u003c")};</script><script src="/editor/editor.js" defer></script><meta name="robots" content="noindex">`;
+  const inject = `<link rel="stylesheet" href="/editor/editor.css?v=2026113001"><script>window.YI_EDIT=${JSON.stringify(boot).replace(/</g, "\\u003c")};</script><script src="/editor/editor.js?v=2026113001" defer></script><meta name="robots" content="noindex">`;
   html = html.replace("</head>", inject + "</head>");
   return new Response(html, { headers: { "content-type": "text/html; charset=utf-8", "cache-control": "no-store", "x-robots-tag": "noindex" } });
 }
@@ -435,7 +436,9 @@ async function save(request, env) {
   }
   if (body.publish) delete meta.draft;
 
-  const content = typeof body.content === "string" ? cleanHtml(fixRaw(body.content)) : parsed.content;
+  let content = typeof body.content === "string" ? cleanHtml(fixRaw(body.content)) : parsed.content;
+  // each video gets a picture of itself, for the news lists and the WhatsApp preview
+  content = await addVideoPosters(content, out);
   let manifest = updateManifest(oldManifest, pageInfo(path, meta, content));
   const ctx = { site, manifest };
   const pageText = renderPage(path, meta, content, ctx);
@@ -481,6 +484,54 @@ async function save(request, env) {
   out.push({ path: "public/site/last-save.json", text: JSON.stringify({ id: saveId }) + "\n" });
   const commit = await commitFiles(env, out, `Edit ${path} in the site editor`);
   return json({ ok: true, commit, saveId, sha: await blobSha(pageText), url: pathToUrl(path), draft: !!meta.draft });
+}
+
+// ---- a picture for each video ------------------------------------------------------
+// The video's own thumbnail (Google Drive, YouTube or Vimeo) is saved next to the page and
+// put on the video as data-poster, so the lists and the link preview show the video.
+
+async function addVideoPosters(content, out) {
+  let result = content;
+  let tried = 0;
+  for (const [fig] of content.matchAll(/<figure\b[^>]*>[\s\S]*?<\/figure>/gi)) {
+    if (tried >= 3) break;
+    const open = /^<figure\b[^>]*>/i.exec(fig)[0];
+    if (!/\bclass="[^"]*\bvideo\b/i.test(open)) continue;
+    const ifr = /<iframe\b[^>]*>/i.exec(fig);
+    const src = ifr ? attr(ifr[0], "src") : "";
+    if (!src || (attr(open, "data-poster") && attr(open, "data-poster-of") === src)) continue;
+    tried++;
+    const pic = await videoThumb(src).catch(() => null);
+    if (!pic) continue;
+    const d = new Date();
+    const path = `uploads/${d.getUTCFullYear()}/${String(d.getUTCMonth() + 1).padStart(2, "0")}/video-${Math.random().toString(36).slice(2, 10)}.${pic.ext}`;
+    out.push({ path: "public/" + path, base64: pic.base64 });
+    const newOpen = open.replace(/\sdata-poster(?:-of)?="[^"]*"/gi, "").replace(/>$/, ` data-poster="/${path}" data-poster-of="${esc(src)}">`);
+    result = result.replace(fig, () => fig.replace(open, () => newOpen));
+  }
+  return result;
+}
+
+async function videoThumb(src) {
+  let m, url;
+  if ((m = /^https:\/\/drive\.google\.com\/file\/d\/([\w-]+)\/preview/.exec(src))) url = `https://drive.google.com/thumbnail?id=${m[1]}&sz=w1280`;
+  else if ((m = /^https:\/\/www\.youtube(?:-nocookie)?\.com\/embed\/([\w-]+)/.exec(src))) url = `https://i.ytimg.com/vi/${m[1]}/hqdefault.jpg`;
+  else if ((m = /^https:\/\/player\.vimeo\.com\/video\/(\d+)(?:\?h=([0-9a-f]+))?/i.exec(src))) {
+    const page = `https://vimeo.com/${m[1]}${m[2] ? "/" + m[2] : ""}`;
+    const r = await fetch(`https://vimeo.com/api/oembed.json?width=1280&url=${encodeURIComponent(page)}`);
+    if (!r.ok) return null;
+    url = (await r.json()).thumbnail_url || "";
+    if (!/^https:\/\/i\.vimeocdn\.com\//.test(url)) return null;
+  } else return null;
+  const r = await fetch(url, { redirect: "follow" });
+  const type = (r.headers.get("content-type") || "").split(";")[0].trim().toLowerCase();
+  const ext = { "image/jpeg": "jpg", "image/png": "png", "image/webp": "webp" }[type];
+  if (!r.ok || !ext) return null;
+  const buf = new Uint8Array(await r.arrayBuffer());
+  if (buf.length < 1000 || buf.length > 4_000_000) return null;
+  let bin = "";
+  for (let i = 0; i < buf.length; i += 0x8000) bin += String.fromCharCode(...buf.subarray(i, i + 0x8000));
+  return { ext, base64: btoa(bin) };
 }
 
 // now in New York time (the time his WhatsApp shows), as "YYYY-MM-DDTHH:MM"
