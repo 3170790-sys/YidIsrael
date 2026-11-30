@@ -11,6 +11,7 @@
 
 import {
   parsePage,
+  isDate,
   pageInfo,
   renderPage,
   updateManifest,
@@ -34,7 +35,7 @@ export default {
     const url = new URL(request.url);
     try {
       if (url.pathname === "/edit" || url.pathname === "/edit/") return await loginPage(request, env);
-      if (url.pathname === "/edit/try") return await startTry(request, env);
+      if (url.pathname === "/edit/try") return Response.redirect(new URL("/edit", request.url), 303);
       if (url.pathname === "/edit/open") return await openPage(request, env);
       if (url.pathname.startsWith("/edit/raw/")) return await rawFile(request, env);
       if (url.pathname === "/api/login" && request.method === "POST") return await login(request, env);
@@ -45,7 +46,7 @@ export default {
       return env.ASSETS.fetch(request);
     } catch (err) {
       const status = err.status || 500;
-      if (url.pathname.startsWith("/api/")) return json({ error: err.publicMessage || "עפעס איז נישט געגאנגען. פרובירט נאכאמאל." , detail: String(err.message || err) }, status);
+      if (url.pathname.startsWith("/api/")) return json({ error: err.publicMessage || "Something went wrong. Please try again." , detail: String(err.message || err) }, status);
       return new Response("Error: " + (err.publicMessage || err.message), { status, headers: { "content-type": "text/plain; charset=utf-8" } });
     }
   },
@@ -119,10 +120,10 @@ function sameOrigin(request) {
 }
 
 async function requireEditor(request, env) {
-  if (!sameOrigin(request)) throw new HttpError(403, "דאס קען מען נאר טון פונעם זייטל אליין.");
-  if (!configured(env)) throw new HttpError(503, "דער עדיטאר איז נאך נישט אויפגעשטעלט, דעריבער קען מען נאך נישט שפארן.");
-  if (!(await signedIn(request, env))) throw new HttpError(401, "איר זענט נישט אריינגעלאגט. גייט צו yidisrael.com/edit.");
-  if (!isSiteHost(env, new URL(request.url).host)) throw new HttpError(403, "שפארן גייט נאר אויף yidisrael.com, נישט אויף א פרובע לינק.");
+  if (!sameOrigin(request)) throw new HttpError(403, "This can only be done from the site itself.");
+  if (!configured(env)) throw new HttpError(503, "The editor is not set up yet, so nothing can be saved. Add EDITOR_PASSWORD and GITHUB_TOKEN in Cloudflare.");
+  if (!(await signedIn(request, env))) throw new HttpError(401, "You are signed out. Go to yidisrael.com/edit and sign in again.");
+  if (!isSiteHost(env, new URL(request.url).host)) throw new HttpError(403, "Saving only works on yidisrael.com.");
 }
 
 const validPagePath = (p) => typeof p === "string" && /^[a-z0-9][a-z0-9_-]*(\/[a-z0-9][a-z0-9_-]*)*\.html$/.test(p) && !p.includes("..");
@@ -144,8 +145,8 @@ async function gh(env, path, { method = "GET", body, raw = false, accept } = {})
   if (raw) return res;
   if (!res.ok) {
     const text = await res.text();
-    if (res.status === 401 || res.status === 403) throw new HttpError(502, "GitHub האט נישט דערלויבט צו שרייבן. מען דארף אפשר א נייעם GitHub טאקען.", `${method} ${path}: ${res.status} ${text.slice(0, 200)}`);
-    throw new HttpError(res.status === 404 ? 404 : 502, "GitHub האט נישט געענטפערט ווי געהעריג. פרובירט נאכאמאל.", `${method} ${path}: ${res.status} ${text.slice(0, 200)}`);
+    if (res.status === 401 || res.status === 403) throw new HttpError(502, "GitHub refused the change. The GitHub token may be wrong or expired.", `${method} ${path}: ${res.status} ${text.slice(0, 200)}`);
+    throw new HttpError(res.status === 404 ? 404 : 502, "GitHub did not answer properly. Please try again.", `${method} ${path}: ${res.status} ${text.slice(0, 200)}`);
   }
   return res.json();
 }
@@ -160,7 +161,7 @@ function decodeBase64Text(b64) {
 async function getFile(env, path) {
   const res = await gh(env, `contents/${path.split("/").map(encodeURIComponent).join("/")}?ref=${encodeURIComponent(env.GITHUB_BRANCH)}`, { raw: true });
   if (res.status === 404) return null;
-  if (!res.ok) throw new HttpError(502, "GitHub האט נישט געענטפערט ווי געהעריג. פרובירט נאכאמאל.", `get ${path}: ${res.status}`);
+  if (!res.ok) throw new HttpError(502, "GitHub did not answer properly. Please try again.", `get ${path}: ${res.status}`);
   const data = await res.json();
   if (Array.isArray(data) || data.type !== "file") return null;
   let text;
@@ -191,9 +192,9 @@ async function commitFiles(env, files, message) {
     const commit = await gh(env, "git/commits", { method: "POST", body: { message, tree: tree.sha, parents: [head] } });
     const res = await gh(env, `git/refs/heads/${env.GITHUB_BRANCH}`, { method: "PATCH", body: { sha: commit.sha, force: false }, raw: true });
     if (res.ok) return commit.sha;
-    if (res.status !== 422 && res.status !== 409) throw new HttpError(502, "GitHub האט נישט אנגענומען די טוישונג.", `update ref: ${res.status}`);
+    if (res.status !== 422 && res.status !== 409) throw new HttpError(502, "GitHub did not accept the change.", `update ref: ${res.status}`);
   }
-  throw new HttpError(409, "עמעצער אנדערש האט פונקט געטוישט דעם זייטל. פרובירט נאכאמאל.");
+  throw new HttpError(409, "The site changed at the same moment. Please save again.");
 }
 
 async function loadSite(env) {
@@ -206,7 +207,7 @@ async function loadSite(env) {
 
 const shell = (title, body) =>
   new Response(
-    `<!doctype html><html lang="yi" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex"><title>${esc(title)}</title>
+    `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex"><title>${esc(title)}</title>
 <style>body{font:18px/1.6 Arial,sans-serif;background:#f4f6fb;color:#062651;margin:0;display:grid;place-items:center;min-height:100vh}main{background:#fff;padding:28px;border-radius:14px;box-shadow:0 8px 30px #06265122;width:min(420px,calc(100% - 32px))}h1{font-size:1.5rem;margin:0 0 12px;color:#1538b0}input{width:100%;font:inherit;padding:10px 12px;border:1px solid #b9c3d8;border-radius:8px;box-sizing:border-box}button,.btn{display:inline-block;margin-top:14px;font:700 1rem Arial,sans-serif;background:#1538b0;color:#fff;border:0;border-radius:8px;padding:11px 18px;cursor:pointer;text-decoration:none}.muted{color:#4b5b78;font-size:.9rem}.err{color:#b00020}a{color:#1538b0}</style></head><body><main>${body}</main></body></html>`,
     { headers: { "content-type": "text/html; charset=utf-8", "cache-control": "no-store", "x-robots-tag": "noindex" } }
   );
@@ -215,21 +216,24 @@ async function loginPage(request, env) {
   const url = new URL(request.url);
   const next = url.searchParams.get("next") || "/";
   const bad = url.searchParams.has("wrong");
+  if (!isSiteHost(env, url.host)) {
+    return shell("Site editor", `<h1>Editing works only on yidisrael.com</h1><p class="muted">Open <a href="https://yidisrael.com/edit">yidisrael.com/edit</a> to edit the site.</p>`);
+  }
   if (!configured(env)) {
     return shell(
-      "עדיטאר",
-      `<h1>דער עדיטאר איז נאך נישט אויפגעשטעלט</h1><p class="muted">ביז מען לייגט אריין דאס פאסווארט און דעם GitHub טאקען אין Cloudflare, קען מען פרובירן דעם עדיטאר, אבער מען קען נאך נישט שפארן.</p><a class="btn" href="/edit/try">פרובירט דעם עדיטאר</a>`
+      "Site editor",
+      `<h1>The editor is locked until it is set up</h1><p class="muted">Nobody can edit the site yet. To turn on editing with your own password, add two secrets to the Worker calm-smoke-d48d in Cloudflare (Settings, then Variables and Secrets):</p><ol class="muted"><li><b>EDITOR_PASSWORD</b>: the password you want.</li><li><b>GITHUB_TOKEN</b>: a GitHub token for the YidIsrael repo with Contents set to Read and write.</li></ol><p class="muted">Then come back here and sign in.</p>`
     );
   }
   if (await signedIn(request, env)) {
     return shell(
-      "עדיטאר",
-      `<h1>איר זענט אריינגעלאגט</h1><p class="muted">גייט צו יעדן בלאט אויפן זייטל און דריקט "✎ רעדאגירן" אונטן.</p><a class="btn" href="/">צום זייטל</a><form method="post" action="/api/logout"><button style="background:#4b5b78">ארויסלאגן</button></form>`
+      "Site editor",
+      `<h1>You are signed in</h1><p class="muted">Open any page on the site and tap the blue "✎ Edit" button at the bottom.</p><a class="btn" href="/">Go to the site</a><form method="post" action="/api/logout"><button style="background:#4b5b78">Sign out</button></form>`
     );
   }
   return shell(
-    "אריינלאגן",
-    `<h1>אריינלאגן צום עדיטאר</h1>${bad ? '<p class="err">דאס פאסווארט איז נישט ריכטיג.</p>' : ""}<form method="post" action="/api/login"><input type="hidden" name="next" value="${esc(next)}"><label>פאסווארט<br><input type="password" name="password" autocomplete="current-password" required autofocus></label><button>אריין</button></form>`
+    "Sign in",
+    `<h1>Sign in to edit the site</h1>${bad ? '<p class="err">Wrong password.</p>' : ""}<form method="post" action="/api/login"><input type="hidden" name="next" value="${esc(next)}"><label>Password<br><input type="password" name="password" autocomplete="current-password" required autofocus></label><button>Sign in</button></form>`
   );
 }
 
@@ -265,36 +269,21 @@ function logout(request) {
   return new Response(null, { status: 303, headers });
 }
 
-function startTry(request, env) {
-  if (configured(env) && isSiteHost(env, new URL(request.url).host)) return Response.redirect(new URL("/edit", request.url), 303);
-  const headers = new Headers({ location: new URL("/", request.url).toString() });
-  headers.append("set-cookie", "yi_editor=1; Path=/; Max-Age=86400; Secure; SameSite=Lax");
-  return new Response(null, { status: 303, headers });
-}
-
 async function openPage(request, env) {
   const url = new URL(request.url);
   const path = url.searchParams.get("path") || "index.html";
   if (!validPagePath(path)) return new Response("Bad path", { status: 400 });
-  const live = configured(env) && isSiteHost(env, url.host);
-  let html, sha = "", manifest = [], mode;
-  if (live) {
-    if (!(await signedIn(request, env))) return Response.redirect(new URL("/edit?next=" + encodeURIComponent(url.pathname + url.search), request.url), 303);
-    const file = await getFile(env, "public/" + path);
-    if (!file) return new Response("Not found", { status: 404 });
-    html = file.text;
-    sha = file.sha;
-    const m = await getFile(env, "public/site/manifest.json");
-    manifest = m ? JSON.parse(m.text) : [];
-    mode = "live";
-  } else {
-    const res = await env.ASSETS.fetch(new Request(new URL(pathToUrl(path), url)));
-    if (!res.ok) return new Response("Not found", { status: 404 });
-    html = await res.text();
-    const m = await env.ASSETS.fetch(new Request(new URL("/site/manifest.json", url)));
-    manifest = m.ok ? await m.json() : [];
-    mode = "try";
-  }
+  // only the signed-in owner on yidisrael.com can open the editor
+  if (!(configured(env) && isSiteHost(env, url.host) && (await signedIn(request, env))))
+    return Response.redirect(new URL("/edit?next=" + encodeURIComponent(url.pathname + url.search), request.url), 303);
+  const live = true;
+  const mode = "live";
+  const file = await getFile(env, "public/" + path);
+  if (!file) return new Response("Not found", { status: 404 });
+  let html = file.text;
+  const sha = file.sha;
+  const mf = await getFile(env, "public/site/manifest.json");
+  const manifest = mf ? JSON.parse(mf.text) : [];
   if (!parsePage(html)) return new Response("This page can't be edited.", { status: 400 });
   // pictures saved a moment ago may not be on the live site yet
   if (live) html = html.replace(/(src|href)="\/(uploads\/[^"]+)"/g, '$1="/edit/raw/$2"');
@@ -332,22 +321,22 @@ async function save(request, env) {
   await requireEditor(request, env);
   const body = await request.json();
   const path = body.path;
-  if (!validPagePath(path)) throw new HttpError(400, "א פאלשער בלאט.");
+  if (!validPagePath(path)) throw new HttpError(400, "That page can't be edited.");
 
   const files = Array.isArray(body.files) ? body.files : [];
-  if (files.length > 20) throw new HttpError(400, "צו פיל בילדער אויף איינמאל. שפארט צווישנדורך.");
+  if (files.length > 20) throw new HttpError(400, "Too many pictures at once. Save in between.");
   const out = [];
   for (const f of files) {
-    if (!FILE_PATH.test(f.path || "") || typeof f.data !== "string") throw new HttpError(400, "א פאלשע טעקע.");
-    if (f.data.length > 6_000_000) throw new HttpError(400, "א בילד איז צו גרויס.");
+    if (!FILE_PATH.test(f.path || "") || typeof f.data !== "string") throw new HttpError(400, "A file had a wrong name or type.");
+    if (f.data.length > 6_000_000) throw new HttpError(400, "A picture is too big.");
     out.push({ path: "public/" + f.path, base64: f.data });
   }
 
   const page = await getFile(env, "public/" + path);
-  if (!page) throw new HttpError(404, "דער בלאט איז נישט געפונען געווארן.");
-  if (body.sha && page.sha !== body.sha) throw new HttpError(409, "דער בלאט איז געטוישט געווארן זינט איר האט אים געעפנט. מאכט א קאפי פון אייערע טוישונגען, לאדט אויף דעם בלאט נאכאמאל און פרובירט נאכאמאל.");
+  if (!page) throw new HttpError(404, "Page not found.");
+  if (body.sha && page.sha !== body.sha) throw new HttpError(409, "This page was changed since you opened it. Copy your changes, reload the page and try again.");
   const parsed = parsePage(page.text);
-  if (!parsed) throw new HttpError(400, "דעם בלאט קען מען נישט רעדאגירן.");
+  if (!parsed) throw new HttpError(400, "This page can't be edited.");
 
   const { site, manifest: oldManifest } = await loadSite(env);
   let siteChanged = false;
@@ -362,7 +351,11 @@ async function save(request, env) {
 
   const meta = { ...parsed.meta };
   const m = body.meta || {};
-  if (meta.type === "news" && /^\d{4}-\d{2}-\d{2}$/.test(m.date || "")) meta.date = m.date;
+  if (meta.type === "news" && isDate(m.date)) meta.date = m.date;
+  if (meta.type === "news" && typeof m.flash === "boolean") {
+    if (m.flash) meta.flash = true;
+    else delete meta.flash;
+  }
   if (meta.type === "news" && typeof m.article === "string") {
     if (m.article) meta.article = normUrl(m.article);
     else delete meta.article;
@@ -398,9 +391,13 @@ async function save(request, env) {
   return json({ ok: true, commit, sha: fresh ? fresh.sha : "", url: pathToUrl(path), draft: !!meta.draft });
 }
 
-function todayNY() {
-  const parts = new Intl.DateTimeFormat("en-CA", { timeZone: "America/New_York", year: "numeric", month: "2-digit", day: "2-digit" }).format(new Date());
-  return parts; // YYYY-MM-DD
+// now in New York time (the time his WhatsApp shows), as "YYYY-MM-DDTHH:MM"
+function nowLocal() {
+  const p = Object.fromEntries(
+    new Intl.DateTimeFormat("en-CA", { timeZone: "America/New_York", year: "numeric", month: "2-digit", day: "2-digit", hour: "2-digit", minute: "2-digit", hourCycle: "h23" })
+      .formatToParts(new Date()).map((x) => [x.type, x.value])
+  );
+  return `${p.year}-${p.month}-${p.day}T${p.hour}:${p.minute}`;
 }
 
 async function createPage(request, env) {
@@ -408,7 +405,8 @@ async function createPage(request, env) {
   const body = await request.json();
   const type = body.type === "article" ? "article" : "news";
   let slug = String(body.slug || "").toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "").slice(0, 60);
-  const date = todayNY();
+  const stamp = nowLocal();
+  const date = stamp.slice(0, 10);
   if (!slug) slug = type === "news" ? "news" : "article";
   const { site, manifest } = await loadSite(env);
   let path;
@@ -419,9 +417,9 @@ async function createPage(request, env) {
     path = base;
     break;
   }
-  if (!path) throw new HttpError(409, "קען נישט מאכן א נאמען פארן בלאט. פרובירט א אנדער נאמען.");
+  if (!path) throw new HttpError(409, "Couldn't make an address for the page. Try another name.");
   const n = Math.max(0, ...manifest.filter((p) => p.type === type).map((p) => p.n || 0)) + 1;
-  const meta = { type, n, draft: true, ...(type === "news" ? { date } : {}) };
+  const meta = { type, n, draft: true, ...(type === "news" ? { date: stamp, ...(body.flash ? { flash: true } : {}) } : {}) };
   const content = newPageContent(type);
   const next = updateManifest(manifest, pageInfo(path, meta, content));
   const html = renderPage(path, meta, content, { site, manifest: next });

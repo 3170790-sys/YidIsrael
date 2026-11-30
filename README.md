@@ -30,7 +30,7 @@ The Worker needs two secrets (Cloudflare dashboard → Workers → `calm-smoke-d
   and the permission **Contents: Read and write**.
 
 Saving only works on yidisrael.com itself. On a preview link the editor runs
-in "try" mode and saves nothing.
+is locked and saves nothing. Nobody can edit until the password is set.
 
 Optional: set the Build command (Settings → Build) to `node tools/build.mjs`.
 Then every deploy also refreshes the side columns and the header and footer on
@@ -45,7 +45,10 @@ every page. Without it, the editor refreshes the page you saved and the lists.
 - `site/site.json`: site name, menu, footer, WhatsApp link.
 - `public/site/theme.css`: colors and fonts for light and dark.
 - `public/site/manifest.json`: the list of all pages (made by the build).
-- Types: `home`, `news`, `article`, `news-list`, `article-list`, `page`.
+- Types: `home`, `news`, `article`, `news-list`, `flash-list`, `article-list`, `page`.
+  A news page with `"flash": true` is a flash update (בליץ נייעס): it shows in
+  the side column and on `/flash`, not in the main news list. `date` can carry
+  the WhatsApp time, New York time: `"2026-11-29T18:34"`.
   A news page can point to an explainer article with `"article": "/courts"`.
 
 After changing files by hand, run:

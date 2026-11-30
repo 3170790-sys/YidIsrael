@@ -126,13 +126,13 @@
   }
   function exec(cmd, val = null) {
     checkpoint();
-    if (!restore()) return toast("קליקט קודם אויפן טעקסט וואס איר ווילט טוישן.");
+    if (!restore()) return toast("First click on the text you want to change.");
     document.execCommand(cmd, false, val);
     checkpoint();
   }
   function execCss(cmd, val) {
     checkpoint();
-    if (!restore()) return toast("קליקט קודם אויפן טעקסט וואס איר ווילט טוישן.");
+    if (!restore()) return toast("First click on the text you want to change.");
     document.execCommand("styleWithCSS", false, true);
     document.execCommand(cmd, false, val);
     document.execCommand("styleWithCSS", false, false);
@@ -141,8 +141,8 @@
   // font size and font family: execCommand only knows <font>, so swap it for a span
   function wrapStyle(prop, value) {
     checkpoint();
-    if (!restore()) return toast("קליקט קודם אויפן טעקסט וואס איר ווילט טוישן.");
-    if (getSelection().isCollapsed) return toast("צייכנט אן דעם טעקסט (מיטן פינגער אדער מיט דער מויז).");
+    if (!restore()) return toast("First click on the text you want to change.");
+    if (getSelection().isCollapsed) return toast("Select the text first (with your finger or the mouse).");
     if (prop === "fontSize") document.execCommand("fontSize", false, "7");
     else document.execCommand("fontName", false, "yi-mark");
     const sel = prop === "fontSize" ? 'font[size="7"]' : 'font[face="yi-mark"]';
@@ -169,13 +169,13 @@
     return h("label", { class: "yi-btn yi-color", title }, label, input);
   };
 
-  const saveBtn = btn("💾 שפארן", "Save", () => save(), "yi-primary");
+  const saveBtn = btn("💾 Save", "Save", () => save(), "yi-primary");
   const status = h("span", { class: "yi-status", role: "status" });
   const fonts = () => [...(B.fonts || []), ...((theme && theme.customFonts) || []).map((f) => f.name)];
-  const fontSelect = sel("Font", [["", "פאנט"]], (v) => v && wrapStyle("fontFamily", v === "default" ? "" : `"${v}"`));
+  const fontSelect = sel("Font", [["", "Font"]], (v) => v && wrapStyle("fontFamily", v === "default" ? "" : `"${v}"`));
   function fillFonts() {
     fontSelect.length = 1;
-    fontSelect.append(new Option("ווי דער רעשט", "default"));
+    fontSelect.append(new Option("Same as the rest", "default"));
     for (const f of fonts()) fontSelect.append(new Option(f, f));
   }
 
@@ -184,16 +184,16 @@
     { class: "yi-bar", dir: "rtl" },
     h("div", { class: "yi-row" },
       saveBtn,
-      btn("✕ ענדיגן", "Done, back to the page", () => exit()),
+      btn("✕ Done", "Done, back to the page", () => exit()),
       h("span", { class: "yi-sep" }),
       btn("↶", "Undo", undo),
       btn("↷", "Redo", redo),
       h("span", { class: "yi-sep" }),
-      sel("Paragraph style", [["", "סטיל"], ["p", "טעקסט"], ["h2", "קעפל גרויס"], ["h3", "קעפל קליין"], ["blockquote", "ציטאט"]], (v) => v && exec("formatBlock", "<" + v + ">")),
+      sel("Paragraph style", [["", "Style"], ["p", "Normal text"], ["h2", "Big heading"], ["h3", "Small heading"], ["blockquote", "Quote"]], (v) => v && exec("formatBlock", "<" + v + ">")),
       btn(h("b", {}, "B"), "Bold", () => exec("bold")),
       btn(h("i", {}, "I"), "Italic", () => exec("italic")),
       btn(h("u", {}, "U"), "Underline", () => exec("underline")),
-      sel("Text size", [["", "גרייס"], ["0.8em", "קליין"], ["", "נארמאל"], ["1.25em", "גרויס"], ["1.6em", "גאר גרויס"], ["2.2em", "ריזיג"]], (v) => wrapStyle("fontSize", v)),
+      sel("Text size", [["", "Size"], ["0.8em", "Small"], ["", "Normal"], ["1.25em", "Big"], ["1.6em", "Bigger"], ["2.2em", "Huge"]], (v) => wrapStyle("fontSize", v)),
       fontSelect,
       colorPick("A", "Text color", (c) => execCss("foreColor", c)),
       colorPick("🖍", "Highlight", (c) => execCss("hiliteColor", c)),
@@ -205,16 +205,16 @@
       btn("🔗", "Link", () => linkDialog()),
       btn("⌫", "Clear formatting", () => exec("removeFormat")),
       h("span", { class: "yi-sep" }),
-      btn("🖼 בילד", "Add a picture", () => pickImages((files) => files.forEach((f) => insertPicture(f)))),
-      btn("▶ ווידעא", "Add a video", () => videoDialog()),
-      btn("⚙ בלאט", "Page settings", () => pagePanel()),
-      btn("🎨 קאלירן", "Colors and fonts", () => designPanel()),
-      btn("＋ נייער בלאט", "New page", () => newPageDialog()),
+      btn("🖼 Picture", "Add a picture", () => pickImages((files) => files.forEach((f) => insertPicture(f)))),
+      btn("▶ Video", "Add a video", () => videoDialog()),
+      btn("⚙ Page settings", "Page settings: date, time, flash, article", () => pagePanel()),
+      btn("🎨 Site design", "Colors, fonts and sizes for the whole site", () => designPanel()),
+      btn("＋ New page", "New page", () => newPageDialog()),
       status
     )
   );
-  if (B.mode === "try") bar.prepend(h("div", { class: "yi-try" }, "פרובע: איר קענט אלעס טוישן, אבער שפארן גייט נאך נישט."));
-  if (meta.draft) bar.prepend(h("div", { class: "yi-try yi-draft" }, "דער בלאט איז נאך נישט ארויסגעגעבן. ביים שפארן קענט איר אים ארויסגעבן."));
+  if (B.mode === "try") bar.prepend(h("div", { class: "yi-try" }, "Test mode: nothing will be saved."));
+  if (meta.draft) bar.prepend(h("div", { class: "yi-try yi-draft" }, "This page is not published yet. You can publish it when you save."));
   document.body.prepend(bar);
   const fitBar = () => (document.documentElement.style.setProperty("--yi-bar", bar.offsetHeight + "px"));
   fitBar();
@@ -238,7 +238,7 @@
 
   // ---------- dialogs ----------
   function modal(title, body, actions) {
-    const box = h("div", { class: "yi-modal", role: "dialog", "aria-modal": "true", dir: "rtl" });
+    const box = h("div", { class: "yi-modal", role: "dialog", "aria-modal": "true", dir: "ltr" });
     const close = () => box.remove();
     const panel = h("div", { class: "yi-panel" }, h("div", { class: "yi-panel-head" }, h("h2", { text: title }), h("button", { type: "button", class: "yi-x", "aria-label": "Close", onclick: close }, "✕")), body);
     if (actions) panel.append(h("div", { class: "yi-actions" }, actions(close)));
@@ -259,17 +259,17 @@
     const text = h("input", { type: "text", value: a ? a.textContent : savedRange ? savedRange.toString() : "" });
     const blank = h("input", { type: "checkbox" });
     if (a && a.target === "_blank") blank.checked = true;
-    const pages = h("select", { onchange: (e) => { if (e.target.value) url.value = e.target.value; } }, new Option("אדער קלויבט א בלאט אויפן זייטל", ""));
+    const pages = h("select", { onchange: (e) => { if (e.target.value) url.value = e.target.value; } }, new Option("Or pick a page on the site", ""));
     for (const p of B.articles || []) pages.append(new Option(p.title, p.url));
-    pages.append(new Option("נייעס", "/news"), new Option("ארטיקלען", "/articles"), new Option("היים", "/"));
+    pages.append(new Option("News", "/news"), new Option("Flash updates", "/flash"), new Option("Articles", "/articles"), new Option("Home", "/"));
     modal(
-      a ? "טוישן דעם לינק" : "א לינק",
-      h("div", {}, field("וואו זאל עס פירן", url, "א פולער לינק, למשל https://..., אדער /news"), pages, field("דער טעקסט", text), h("label", { class: "yi-check" }, blank, " עפענען אין א נייעם טאב")),
+      a ? "Change link" : "Add a link",
+      h("div", {}, field("Where it goes", url, "A full link like https://..., or /news"), pages, field("Link text", text), h("label", { class: "yi-check" }, blank, " Open in a new tab")),
       (close) => [
-        a ? h("button", { type: "button", class: "yi-btn", onclick: () => { a.replaceWith(...a.childNodes); checkpoint(); close(); } }, "אוועקנעמען דעם לינק") : null,
+        a ? h("button", { type: "button", class: "yi-btn", onclick: () => { a.replaceWith(...a.childNodes); checkpoint(); close(); } }, "Remove link") : null,
         h("button", { type: "button", class: "yi-btn yi-primary", onclick: () => {
           const href = url.value.trim();
-          if (!/^(https?:\/\/|\/|mailto:|tel:|#)/i.test(href)) return toast("דער לינק דארף אנהייבן מיט https:// אדער /");
+          if (!/^(https?:\/\/|\/|mailto:|tel:|#)/i.test(href)) return toast("The link must start with https:// or /");
           if (a) {
             a.setAttribute("href", href);
             if (text.value.trim() && text.value !== a.textContent) a.textContent = text.value;
@@ -277,7 +277,7 @@
           } else {
             restore();
             const s = getSelection();
-            if (!s.rangeCount || !inRegion(s.anchorNode)) { close(); return toast("קליקט קודם אין טעקסט וואו דער לינק זאל זיין."); }
+            if (!s.rangeCount || !inRegion(s.anchorNode)) { close(); return toast("First click in the text where the link should go."); }
             const r = s.getRangeAt(0);
             const link = h("a", { href }, text.value.trim() || r.toString() || href);
             setTarget(link, blank.checked);
@@ -287,7 +287,7 @@
           }
           checkpoint();
           close();
-        } }, "גוט"),
+        } }, "OK"),
       ]
     );
   }
@@ -306,7 +306,7 @@
     }
     if (a && !inRegion(a) && !bar.contains(a) && !e.target.closest(".yi-modal, .yi-pop, .yi-imgbar")) {
       // a link outside the editable parts (lists, side column)
-      if (changed() && !confirm("איר האט נישט געשפארט. ארויסגיין פון דעם בלאט?")) e.preventDefault();
+      if (changed() && !confirm("You haven't saved. Leave this page?")) e.preventDefault();
       else saving = true;
       return;
     }
@@ -330,9 +330,9 @@
     const r = a.getBoundingClientRect();
     pop = h("div", { class: "yi-pop", dir: "rtl" },
       h("span", { class: "yi-pop-url", dir: "ltr", text: a.getAttribute("href") || "" }),
-      h("button", { type: "button", class: "yi-btn", onclick: () => window.open(a.href, "_blank", "noopener") }, "עפענען"),
-      h("button", { type: "button", class: "yi-btn", onclick: () => { closeLinkPop(); linkDialog(a); } }, "טוישן"),
-      h("button", { type: "button", class: "yi-btn", onclick: () => { checkpoint(); a.replaceWith(...a.childNodes); checkpoint(); closeLinkPop(); } }, "אוועקנעמען"));
+      h("button", { type: "button", class: "yi-btn", onclick: () => window.open(a.href, "_blank", "noopener") }, "Open"),
+      h("button", { type: "button", class: "yi-btn", onclick: () => { closeLinkPop(); linkDialog(a); } }, "Change"),
+      h("button", { type: "button", class: "yi-btn", onclick: () => { checkpoint(); a.replaceWith(...a.childNodes); checkpoint(); closeLinkPop(); } }, "Remove"));
     pop.style.top = Math.min(innerHeight - 60, r.bottom + 6) + "px";
     pop.style.left = Math.max(8, Math.min(innerWidth - 330, r.left)) + "px";
     document.body.append(pop);
@@ -383,7 +383,7 @@
   }
 
   async function prepare(file) {
-    toast("גרייט צו דאס בילד...", 0);
+    toast("Preparing the picture...", 0);
     const { blob, ext } = await shrink(file);
     const id = "u" + Math.random().toString(36).slice(2, 10);
     uploads.set(id, { blob, path: uploadPath(file.name, ext) });
@@ -501,18 +501,18 @@
     imgbar.replaceChildren(
       ...(isFig
         ? [
-            h("span", { class: "yi-lab", text: "גרייס" }), range, label,
+            h("span", { class: "yi-lab", text: "Size" }), range, label,
             b("▭", "Full width", layout("", 100), on("") && width === 100),
-            b("◧ רעכטס", "Right, text goes around", layout("float-start", Math.min(width, 50)), on("float-start")),
-            b("▣ אינמיטן", "Center", layout("center", Math.min(width, 70)), on("center")),
-            b("◨ לינקס", "Left, text goes around", layout("float-end", Math.min(width, 50)), on("float-end")),
+            b("◧ Right", "Right, text goes around", layout("float-start", Math.min(width, 50)), on("float-start")),
+            b("▣ Center", "Center", layout("center", Math.min(width, 70)), on("center")),
+            b("◨ Left", "Left, text goes around", layout("float-end", Math.min(width, 50)), on("float-end")),
             b("▲", "Move up", () => move(-1)),
             b("▼", "Move down", () => move(1)),
             dragHandle(el),
           ]
         : []),
-      ...(!isVideo && img ? [b("🔄 אנדער בילד", "Replace picture", () => pickImages((f) => f[0] && replacePicture(el, f[0]))), b("✎ באשרייבונג", "Picture description (for blind readers and Google)", () => altDialog(img))] : []),
-      ...(isFig && !$("figcaption", el) ? [b("+ קרעדיט", "Add credit line", () => { checkpoint(); el.append(h("figcaption", {}, "בילד: ")); checkpoint(); renderImgbar(); })] : []),
+      ...(!isVideo && img ? [b("🔄 Replace", "Replace picture", () => pickImages((f) => f[0] && replacePicture(el, f[0]))), b("✎ Description", "Picture description (for blind readers and Google)", () => altDialog(img))] : []),
+      ...(isFig && !$("figcaption", el) ? [b("+ Credit", "Add credit line", () => { checkpoint(); el.append(h("figcaption", {}, "בילד: ")); checkpoint(); renderImgbar(); })] : []),
       b("🗑", "Delete", () => { checkpoint(); el.remove(); deselect(); checkpoint(); }),
       b("✕", "Close", deselect)
     );
@@ -521,8 +521,8 @@
 
   function altDialog(img) {
     const input = h("input", { type: "text", value: img.getAttribute("alt") || "" });
-    modal("וואס זעט מען אויפן בילד?", field("א קורצע באשרייבונג", input, "מען זעט עס נישט, עס העלפט פאר גוגל און פאר בלינדע לייענער."), (close) => [
-      h("button", { type: "button", class: "yi-btn yi-primary", onclick: () => { checkpoint(); img.setAttribute("alt", input.value.trim()); checkpoint(); close(); } }, "גוט"),
+    modal("What is in the picture?", field("Short description", input, "Not shown on the page. It helps Google and blind readers."), (close) => [
+      h("button", { type: "button", class: "yi-btn yi-primary", onclick: () => { checkpoint(); img.setAttribute("alt", input.value.trim()); checkpoint(); close(); } }, "OK"),
     ]);
   }
 
@@ -567,7 +567,7 @@
   }
 
   function dragHandle(el) {
-    const handle = h("button", { type: "button", class: "yi-btn yi-drag", title: "Drag to move (hold and pull)", "aria-label": "Drag to move" }, "✥ שלעפן");
+    const handle = h("button", { type: "button", class: "yi-btn yi-drag", title: "Drag to move (hold and pull)", "aria-label": "Drag to move" }, "✥ Drag");
     handle.addEventListener("pointerdown", (e) => {
       e.preventDefault();
       checkpoint();
@@ -613,14 +613,14 @@
   function videoDialog() {
     checkpoint();
     const url = h("input", { type: "url", dir: "ltr", placeholder: "https://www.youtube.com/watch?v=..." });
-    modal("א ווידעא", field("א לינק פון YouTube אדער Vimeo", url), (close) => [
+    modal("Add a video", field("YouTube or Vimeo link", url), (close) => [
       h("button", { type: "button", class: "yi-btn yi-primary", onclick: () => {
         const src = embedUrl(url.value.trim());
-        if (!src) return toast("דאס איז נישט קיין YouTube אדער Vimeo לינק.");
+        if (!src) return toast("That is not a YouTube or Vimeo link.");
         const fig = h("figure", { class: "pic video", style: "width:100%" }, h("div", { class: "frame" }, h("iframe", { src, title: "video", loading: "lazy", allowfullscreen: true, allow: "accelerometer; encrypted-media; gyroscope; picture-in-picture; fullscreen" })), h("figcaption", {}, ""));
         close();
         placeFigure(fig);
-      } }, "אריינלייגן"),
+      } }, "Insert"),
     ]);
   }
   function embedUrl(u) {
@@ -633,32 +633,42 @@
 
   // ---------- page settings ----------
   function pagePanel() {
-    const rows = [h("p", { class: "yi-muted" }, "דער לינק פון דעם בלאט: ", h("span", { dir: "ltr", text: "yidisrael.com" + pageUrl }))];
-    let date, article;
+    const rows = [h("p", { class: "yi-muted" }, "Page address: ", h("span", { dir: "ltr", text: "yidisrael.com" + pageUrl }))];
+    let date, article, flash;
     if (meta.type === "news") {
-      date = h("input", { type: "date", value: meta.date || "" });
-      article = h("select", {}, new Option("— קיינער —", ""));
+      const v = /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}$/.test(meta.date || "") ? meta.date : meta.date ? meta.date + "T12:00" : "";
+      date = h("input", { type: "datetime-local", value: v });
+      flash = h("input", { type: "checkbox" });
+      flash.checked = !!meta.flash;
+      article = h("select", {}, new Option("— None —", ""));
       for (const a of B.articles || []) article.append(new Option(a.title, a.url));
       article.value = meta.article || "";
-      rows.push(field("דאטום", date), field("א ארטיקל וואס ערקלערט די נייעס", article, "ער ווייזט זיך אונטער די נייעס מיט \"לייען מער\"."));
+      rows.push(
+        field("Date and time (as sent on WhatsApp)", date),
+        h("label", { class: "yi-check" }, flash, " Flash update (shows in the flash column on the side, not in the main news list)"),
+        field("Article that explains this news", article, 'Shows under the news as "לייען מער".')
+      );
     } else {
-      rows.push(h("p", { class: "yi-muted" }, "דער טיטל און די ערשטע שורה פונעם בלאט ווייזן זיך אויך אין די ליסטעס און אויף וואטסעפ."));
+      rows.push(h("p", { class: "yi-muted" }, "The page's headline and first line also show in the lists and when the link is shared on WhatsApp."));
     }
-    if (meta.draft) rows.push(h("p", { class: "yi-muted" }, "דער בלאט איז נאך נישט ארויסגעגעבן. ביים שפארן קענט איר אים ארויסגעבן."));
-    modal("דער בלאט", h("div", {}, rows), (close) => [
+    if (meta.draft) rows.push(h("p", { class: "yi-muted" }, "This page is not published yet. You can publish it when you save."));
+    modal("Page settings", h("div", {}, rows), (close) => [
       h("button", { type: "button", class: "yi-btn yi-primary", onclick: () => {
-        if (date) { meta.date = date.value || meta.date; }
+        if (date && date.value) meta.date = date.value;
+        if (flash) { if (flash.checked) meta.flash = true; else delete meta.flash; }
         if (article) { if (article.value) meta.article = article.value; else delete meta.article; }
         metaDirty = true;
         refreshDirty();
         close();
-        toast("גוט. עס ווערט געשפארט ווען איר דריקט שפארן.");
-      } }, "גוט"),
+        toast("OK. It will be saved when you press Save.");
+      } }, "OK"),
     ]);
   }
 
-  // ---------- colors and fonts ----------
-  const COLOR_LABELS = { paper: "הינטערגרונט", surface: "קעסטלעך", ink: "טעקסט", muted: "גרויער טעקסט", heading: "קעפלעך", accent: "צירונג (שטריכן)", link: "לינקס", line: "ליניעס" };
+  // ---------- colors, fonts and sizes ----------
+  const COLOR_LABELS = { header: "Header background", headerText: "Menu text", paper: "Page background", surface: "Boxes", ink: "Text", muted: "Gray text", heading: "Headlines", accent: "Accent lines", link: "Links", line: "Borders" };
+  const kebab = (k) => k.replace(/[A-Z]/g, (x) => "-" + x.toLowerCase());
+  const DEFAULT_SIZES = { textSize: 16, storySize: 115, headlineSize: 100, menuSize: 100 };
   async function loadTheme() {
     if (theme) return theme;
     const css = await (await fetch("/site/theme.css", { cache: "no-store" })).text();
@@ -666,6 +676,13 @@
     theme = m ? JSON.parse(m[1]) : null;
     if (!theme) throw new Error("no theme");
     theme.customFonts = theme.customFonts || [];
+    for (const [k, v] of Object.entries(DEFAULT_SIZES)) if (theme[k] == null) theme[k] = v;
+    const cs = getComputedStyle(document.documentElement);
+    for (const mode of ["light", "dark"]) {
+      theme[mode] = theme[mode] || {};
+      if (!theme[mode].header) theme[mode].header = theme[mode].paper || "#ffffff";
+      if (!theme[mode].headerText) theme[mode].headerText = theme[mode].ink || cs.getPropertyValue("--ink").trim() || "#062651";
+    }
     fillFonts();
     return theme;
   }
@@ -676,36 +693,40 @@
     if (!theme) return;
     let st = $("#yi-theme-live");
     if (!st) { st = h("style", { id: "yi-theme-live" }); document.head.append(st); }
-    const vars = (c) => Object.entries(c).map(([k, v]) => `--${k}:${v};`).join("");
+    const vars = (c) => Object.entries(c).map(([k, v]) => `--${kebab(k)}:${v};`).join("");
     const faces = theme.customFonts.filter((f) => f.preview).map((f) => `@font-face{font-family:"${f.name}";src:url("${f.preview}");font-weight:${f.weight}}`).join("");
     const stack = (n) => `"${n}", "Heebo", Arial, sans-serif`;
-    st.textContent = `${faces}:root{--font-body:${stack(theme.bodyFont)};--font-head:${stack(theme.headingFont)};--text-size:${theme.textSize}px;--heading-weight:${theme.headingWeight};${vars(theme.light)}}:root[data-theme="dark"]{${vars(theme.dark)}}`;
+    st.textContent = `${faces}:root{--font-body:${stack(theme.bodyFont)};--font-head:${stack(theme.headingFont)};--text-size:${theme.textSize}px;--story-size:${theme.storySize / 100}rem;--head-scale:${theme.headlineSize / 100};--menu-size:${theme.menuSize / 100}rem;--heading-weight:${theme.headingWeight};${vars(theme.light)}}:root[data-theme="dark"]{${vars(theme.dark)}}`;
   }
 
   async function designPanel() {
-    try { await loadTheme(); } catch { return toast("קען נישט לאדן די קאלירן. פרובירט נאכאמאל."); }
+    try { await loadTheme(); } catch { return toast("Couldn't load the design settings. Please try again."); }
     const before = JSON.stringify(theme);
     const change = () => { themeDirty = true; previewTheme(); refreshDirty(); };
     const colorRow = (mode) =>
-      h("div", { class: "yi-colors" }, h("h3", { text: mode === "light" ? "ליכטיג ☀" : "טונקל ☾" }),
-        ...Object.keys(COLOR_LABELS).map((k) => field(COLOR_LABELS[k], h("input", { type: "color", value: theme[mode][k], oninput: (e) => { theme[mode][k] = e.target.value; change(); } }))),
-        h("button", { type: "button", class: "yi-btn", onclick: () => { document.documentElement.setAttribute("data-theme", mode); } }, "ווייז מיר"));
+      h("div", { class: "yi-colors" }, h("h3", { text: mode === "light" ? "Light mode ☀" : "Dark mode ☾" }),
+        ...Object.keys(COLOR_LABELS).map((k) => field(COLOR_LABELS[k], h("input", { type: "color", value: theme[mode][k] || "#ffffff", oninput: (e) => { theme[mode][k] = e.target.value; change(); } }))),
+        h("button", { type: "button", class: "yi-btn", onclick: () => { document.documentElement.setAttribute("data-theme", mode); } }, "Show me"));
     const fontSel = (key) => {
       const s = h("select", { onchange: (e) => { theme[key] = e.target.value; change(); } });
       for (const f of fonts()) s.append(new Option(f, f));
       s.value = theme[key];
       return s;
     };
-    const size = h("input", { type: "range", min: 14, max: 24, step: 1, value: theme.textSize, oninput: (e) => { theme.textSize = Number(e.target.value); change(); } });
-    const weight = h("select", { onchange: (e) => { theme.headingWeight = Number(e.target.value); change(); } }, ...[[300, "דין"], [400, "נארמאל"], [600, "האלב פעט"], [700, "פעט"], [800, "גאר פעט"]].map(([v, l]) => new Option(l, v)));
+    const slider = (key, min, max, unit) => {
+      const out = h("span", { class: "yi-w", text: theme[key] + unit });
+      const r = h("input", { type: "range", min, max, step: 1, value: theme[key], oninput: (e) => { theme[key] = Number(e.target.value); out.textContent = theme[key] + unit; change(); } });
+      return h("div", { class: "yi-slider" }, r, out);
+    };
+    const weight = h("select", { onchange: (e) => { theme.headingWeight = Number(e.target.value); change(); } }, ...[[300, "Thin"], [400, "Normal"], [600, "Semi-bold"], [700, "Bold"], [800, "Extra bold"]].map(([v, l]) => new Option(l, v)));
     weight.value = String(theme.headingWeight);
     const uploadFont = h("button", { type: "button", class: "yi-btn", onclick: () => pickImages(async (files) => {
       const f = files[0];
       if (!f) return;
       const ext = (f.name.split(".").pop() || "").toLowerCase();
-      if (!["woff2", "woff", "otf", "ttf"].includes(ext)) return toast("א פאנט טעקע דארף זיין woff2, woff, otf אדער ttf.");
-      if (f.size > 4_000_000) return toast("דער פאנט איז צו גרויס.");
-      const name = (prompt("א נאמען פארן פאנט:", f.name.replace(/\.[^.]+$/, "")) || "").trim().replace(/[^\p{L}\p{N} ._-]/gu, "").slice(0, 60);
+      if (!["woff2", "woff", "otf", "ttf"].includes(ext)) return toast("A font file must be woff2, woff, otf or ttf.");
+      if (f.size > 4_000_000) return toast("That font file is too big.");
+      const name = (prompt("Name for this font:", f.name.replace(/\.[^.]+$/, "")) || "").trim().replace(/[^\p{L}\p{N} ._-]/gu, "").slice(0, 60);
       if (!name) return;
       const id = "f" + Math.random().toString(36).slice(2, 10);
       const path = uploadPath(f.name, ext, "fonts");
@@ -715,34 +736,43 @@
       change();
       close();
       designPanel();
-    }, ".woff2,.woff,.otf,.ttf") }, "⬆ נייער פאנט");
-    const close = modal("קאלירן און פאנטן פאר׳ן גאנצן זייטל",
+    }, ".woff2,.woff,.otf,.ttf") }, "⬆ Upload a font");
+    const close = modal("Site design: colors, fonts and sizes",
       h("div", { class: "yi-design" },
-        h("div", { class: "yi-grid2" }, field("פאנט פאר קעפלעך", fontSel("headingFont")), field("פאנט פאר טעקסט", fontSel("bodyFont")), field("גרייס פונעם טעקסט", size), field("ווי פעט די קעפלעך", weight)),
+        h("h3", { text: "Sizes" }),
+        h("div", { class: "yi-grid2" },
+          field("Text size (whole site)", slider("textSize", 12, 24, "px")),
+          field("News and article text", slider("storySize", 80, 180, "%")),
+          field("Headline size", slider("headlineSize", 60, 160, "%")),
+          field("Menu size", slider("menuSize", 70, 160, "%"))),
+        h("button", { type: "button", class: "yi-btn", onclick: () => { Object.assign(theme, DEFAULT_SIZES); change(); close(); designPanel(); } }, "Sizes like the first site"),
+        h("h3", { text: "Fonts" }),
+        h("div", { class: "yi-grid2" }, field("Headline font", fontSel("headingFont")), field("Text font", fontSel("bodyFont")), field("Headline weight", weight)),
         uploadFont,
+        h("h3", { text: "Colors" }),
         h("div", { class: "yi-grid2" }, colorRow("light"), colorRow("dark"))),
       (c) => [
-        h("button", { type: "button", class: "yi-btn", onclick: () => { theme = JSON.parse(before); themeDirty = before !== JSON.stringify(theme) && themeDirty; previewTheme(); c(); } }, "צוריק ווי פריער"),
-        h("button", { type: "button", class: "yi-btn yi-primary", onclick: () => { c(); if (themeDirty) toast("גוט. עס ווערט געשפארט ווען איר דריקט שפארן."); } }, "גוט"),
+        h("button", { type: "button", class: "yi-btn", onclick: () => { theme = JSON.parse(before); themeDirty = before !== JSON.stringify(theme) && themeDirty; previewTheme(); c(); } }, "Undo changes"),
+        h("button", { type: "button", class: "yi-btn yi-primary", onclick: () => { c(); if (themeDirty) toast("OK. It will be saved when you press Save."); } }, "OK"),
       ]);
   }
 
   // ---------- new page ----------
   function newPageDialog() {
-    if (B.mode === "try") return toast("אין דער פרובע קען מען נאך נישט מאכן נייע בלעטער.");
-    const type = h("select", {}, new Option("נייעס", "news"), new Option("ארטיקל", "article"));
+    const type = h("select", {}, new Option("News", "news"), new Option("Flash update", "flash"), new Option("Article", "article"));
     const slug = h("input", { type: "text", dir: "ltr", placeholder: "e.g. herzog-meeting" });
-    modal("א נייער בלאט", h("div", {}, field("וואס פאר א בלאט", type), field("א קורצער נאמען אין ענגליש פארן לינק (נישט מוז)", slug, "עס ווערט א טייל פונעם לינק, למשל yidisrael.com/news/herzog-meeting-2026-11-30")), (close) => [
+    modal("New page", h("div", {}, field("Kind of page", type), field("Short English name for the address (optional)", slug, "It becomes part of the link, for example yidisrael.com/news/herzog-meeting-2026-11-30")), (close) => [
       h("button", { type: "button", class: "yi-btn yi-primary", onclick: async () => {
-        if (changed() && !confirm("איר האט נישט געשפארט דעם בלאט. ווייטער גיין?")) return;
+        if (changed() && !confirm("You haven't saved this page. Continue anyway?")) return;
         close();
-        toast("מאכט דעם נייעם בלאט...", 0);
+        toast("Making the new page...", 0);
         try {
-          const r = await api("/api/new", { type: type.value, slug: slug.value });
+          const flash = type.value === "flash";
+          const r = await api("/api/new", { type: flash ? "news" : type.value, flash, slug: slug.value });
           saving = true;
           location.href = "/edit/open?path=" + encodeURIComponent(r.path);
         } catch (err) { toast(err.message, 9000); }
-      } }, "מאכן"),
+      } }, "Create"),
     ]);
   }
 
@@ -751,7 +781,7 @@
     const res = await fetch(url, { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify(body), credentials: "same-origin" });
     let data = {};
     try { data = await res.json(); } catch {}
-    if (!res.ok) throw new Error(data.error || "עפעס איז נישט געגאנגען (" + res.status + ").");
+    if (!res.ok) throw new Error(data.error || "Something went wrong (" + res.status + ").");
     return data;
   }
 
@@ -782,9 +812,9 @@
 
   function askPublish() {
     return new Promise((resolve) => {
-      const close = modal("ארויסגעבן?", h("p", {}, "דער בלאט איז נאך נישט ארויסגעגעבן. ווען איר גיט אים ארויס, ווייזט ער זיך אין די ליסטעס פון נייעס און ארטיקלען."), (c) => [
-        h("button", { type: "button", class: "yi-btn", onclick: () => { c(); resolve(false); } }, "נאר שפארן, נאך נישט ארויסגעבן"),
-        h("button", { type: "button", class: "yi-btn yi-primary", onclick: () => { c(); resolve(true); } }, "ארויסגעבן"),
+      const close = modal("Publish?", h("p", {}, "This page is not published yet. Once you publish it, it shows in the news and article lists."), (c) => [
+        h("button", { type: "button", class: "yi-btn", onclick: () => { c(); resolve(false); } }, "Just save, don't publish yet"),
+        h("button", { type: "button", class: "yi-btn yi-primary", onclick: () => { c(); resolve(true); } }, "Publish"),
       ]);
       void close;
     });
@@ -793,12 +823,12 @@
   async function save() {
     if (saving) return;
     checkpoint();
-    if (B.mode === "try") return toast("דאס איז א פרובע, דעריבער ווערט נישט געשפארט. ווען דער עדיטאר איז אויפגעשטעלט, שפארט מען אויף yidisrael.com/edit.", 9000);
+    if (B.mode === "try") return toast("Test mode: nothing is saved here.", 9000);
     let publish = false;
     if (meta.draft) publish = await askPublish();
     saving = true;
     saveBtn.disabled = true;
-    toast("שפארט...", 0);
+    toast("Saving...", 0);
     try {
       const body = { path: B.path, sha: B.sha };
       const c = cleanRegion(content);
@@ -809,7 +839,7 @@
       if (header && now[idx] !== initial[idx]) { const r = cleanRegion(header); body.header = r.html; r.used.forEach((u) => used.add(u)); }
       const fdx = regionList.indexOf(footer);
       if (footer && now[fdx] !== initial[fdx]) { const r = cleanRegion(footer); body.footer = r.html; r.used.forEach((u) => used.add(u)); }
-      if (metaDirty) body.meta = { date: meta.date || "", article: meta.article || "" };
+      if (metaDirty) body.meta = { date: meta.date || "", article: meta.article || "", flash: !!meta.flash };
       if (themeDirty && theme) {
         body.theme = { ...theme, customFonts: theme.customFonts.map(({ name, file, weight }) => ({ name, file, weight })) };
         for (const f of theme.customFonts) if (f.upload) used.add(f.upload);
@@ -835,7 +865,7 @@
       themeDirty = false;
       metaDirty = false;
       refreshDirty();
-      toast(r.draft ? "✓ געשפארט (נאך נישט ארויסגעגעבן)." : "✓ געשפארט. אין א מינוט אדער צוויי ווייזט עס זיך אויפן זייטל.", 12000);
+      toast(r.draft ? "✓ Saved (not published yet)." : "✓ Saved. It shows on the site in a minute or two.", 12000);
     } catch (err) {
       toast("✗ " + err.message, 15000);
     } finally {
@@ -845,7 +875,7 @@
   }
 
   function exit() {
-    if (changed() && !confirm("איר האט נישט געשפארט. ארויסגיין אן שפארן?")) return;
+    if (changed() && !confirm("You haven't saved. Leave without saving?")) return;
     saving = true;
     location.href = pageUrl;
   }

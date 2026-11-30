@@ -57,3 +57,11 @@ html.yi-editing body { padding-top: var(--yi-bar, 56px); }
 .yi-grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 0 18px; margin-top: 12px; }
 .yi-colors .yi-field { grid-template-columns: 1fr auto; align-items: center; margin-bottom: 6px; }
 @media (max-width: 520px) { .yi-grid2 { grid-template-columns: 1fr; } }
+
+/* the editor's own controls are in English, left to right */
+.yi-bar, .yi-imgbar, .yi-pop, .yi-modal { direction: ltr; }
+.yi-panel input[type=text], .yi-panel select { direction: auto; }
+.yi-slider { display: flex; align-items: center; gap: 8px; }
+.yi-slider input { flex: 1; }
+.yi-panel h3 { margin-top: 14px; }
+html.yi-editing .mast { position: static; }

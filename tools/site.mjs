@@ -18,13 +18,26 @@ export const LABELS = {
   skip: "גיי צום אינהאלט",
   theme: "ליכטיג אדער טונקל",
   join: "קומט אריין אין די וואטסעפ גרופע",
+  flash: "בליץ נייעס",
+  allFlash: "אלע בליץ נייעס",
+  back: "צוריק",
 };
 
-export function fmtDate(iso) {
-  const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(iso || "");
-  if (!m) return "";
-  return `${Number(m[3])} ${MONTHS[Number(m[2]) - 1]} ${m[1]}`;
+// "2026-11-29" -> "29 נאוועמבער 2026", "2026-11-29T18:34" -> "29 נאוועמבער 2026 · 6:34 PM"
+export function fmtTime(iso) {
+  const t = /T(\d{2}):(\d{2})/.exec(iso || "");
+  if (!t) return "";
+  const h = Number(t[1]);
+  return `${h % 12 || 12}:${t[2]} ${h < 12 ? "AM" : "PM"}`;
 }
+export function fmtDate(iso) {
+  const m = /^(\d{4})-(\d{2})-(\d{2})/.exec(iso || "");
+  if (!m) return "";
+  const day = `${Number(m[3])} ${MONTHS[Number(m[2]) - 1]} ${m[1]}`;
+  const time = fmtTime(iso);
+  return time ? `${day} · ${time}` : day;
+}
+export const isDate = (v) => /^\d{4}-\d{2}-\d{2}(T\d{2}:\d{2})?$/.test(String(v || ""));
 
 export const esc = (s) =>
   String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
@@ -89,17 +102,21 @@ export function pageInfo(path, meta, content) {
     imageAlt: img ? attr(img[0], "alt") : "",
     article: meta.article ? normUrl(meta.article) : "",
     draft: !!meta.draft,
+    flash: !!meta.flash,
+    ...(meta.flash ? { text: stripTags(afterH1.replace(/<figure\b[\s\S]*?<\/figure>/gi, " ")).slice(0, 700) } : {}),
   };
 }
 
 const byNewest = (a, b) => (b.date || "").localeCompare(a.date || "") || (b.n || 0) - (a.n || 0);
 
 export function sortManifest(list) {
-  const order = { home: 0, "news-list": 1, "article-list": 2, news: 3, article: 4, page: 5 };
+  const order = { home: 0, "news-list": 1, "flash-list": 1, "article-list": 2, news: 3, article: 4, page: 5 };
   return [...list].sort((a, b) => (order[a.type] ?? 9) - (order[b.type] ?? 9) || byNewest(a, b) || a.path.localeCompare(b.path));
 }
 
-export const newsOf = (manifest) => manifest.filter((p) => p.type === "news" && !p.draft).sort(byNewest);
+// "news" is the regular news; flash updates (meta.flash) are listed on their own.
+export const newsOf = (manifest) => manifest.filter((p) => p.type === "news" && !p.draft && !p.flash).sort(byNewest);
+export const flashOf = (manifest) => manifest.filter((p) => p.type === "news" && !p.draft && p.flash).sort(byNewest);
 export const articlesOf = (manifest) => manifest.filter((p) => p.type === "article" && !p.draft).sort((a, b) => (a.n || 0) - (b.n || 0) || a.path.localeCompare(b.path));
 
 // ---- theme ---------------------------------------------------------------
@@ -127,14 +144,19 @@ export const FONTS = {
 export const DEFAULT_THEME = {
   headingFont: "Fb Trumpeldor",
   bodyFont: "Shabtai",
-  textSize: 18,
+  textSize: 16,
+  storySize: 115,
+  headlineSize: 100,
+  menuSize: 100,
   headingWeight: 400,
-  light: { paper: "#ffffff", surface: "#f4f6fb", ink: "#062651", muted: "#4b5b78", heading: "#1538b0", accent: "#e1b34d", link: "#1538b0", line: "#dde3ee" },
-  dark: { paper: "#0c1424", surface: "#16213a", ink: "#e8edf7", muted: "#a7b3cc", heading: "#9db8ff", accent: "#e1b34d", link: "#9db8ff", line: "#2a3858" },
+  light: { paper: "#ffffff", surface: "#f4f6fb", ink: "#062651", muted: "#4b5b78", heading: "#1538b0", accent: "#e1b34d", link: "#1538b0", line: "#dde3ee", header: "#ffffff", headerText: "#062651" },
+  dark: { paper: "#0c1424", surface: "#16213a", ink: "#e8edf7", muted: "#a7b3cc", heading: "#9db8ff", accent: "#e1b34d", link: "#9db8ff", line: "#2a3858", header: "#0c1424", headerText: "#e8edf7" },
   customFonts: [],
 };
 
-export const COLOR_KEYS = ["paper", "surface", "ink", "muted", "heading", "accent", "link", "line"];
+export const COLOR_KEYS = ["paper", "surface", "ink", "muted", "heading", "accent", "link", "line", "header", "headerText"];
+// percent sizes the editor can change, with their limits
+export const SIZE_KEYS = { storySize: [80, 180], headlineSize: [60, 160], menuSize: [70, 160] };
 const isColor = (v) => /^#[0-9a-f]{3}([0-9a-f]{3})?$/i.test(v);
 const isFontName = (v) => /^[\p{L}\p{N} ._-]{1,60}$/u.test(v);
 
@@ -150,7 +172,11 @@ export function cleanTheme(input) {
   if (known(input.headingFont)) t.headingFont = input.headingFont;
   if (known(input.bodyFont)) t.bodyFont = input.bodyFont;
   const size = Number(input.textSize);
-  if (size >= 14 && size <= 26) t.textSize = Math.round(size);
+  if (size >= 12 && size <= 26) t.textSize = Math.round(size);
+  for (const [k, [lo, hi]] of Object.entries(SIZE_KEYS)) {
+    const v = Number(input[k]);
+    if (v >= lo && v <= hi) t[k] = Math.round(v);
+  }
   if ([300, 400, 500, 600, 700, 800].includes(Number(input.headingWeight))) t.headingWeight = Number(input.headingWeight);
   for (const mode of ["light", "dark"]) for (const k of COLOR_KEYS) if (isColor(input[mode]?.[k])) t[mode][k] = input[mode][k];
   return t;
@@ -168,12 +194,12 @@ export function renderTheme(theme) {
     const fmt = { woff2: "woff2", woff: "woff", otf: "opentype", ttf: "truetype" }[f.file.split(".").pop().toLowerCase()];
     faces.push(`@font-face{font-family:"${f.name}";src:url("${f.file}") format("${fmt}");font-weight:${f.weight};font-display:swap}`);
   }
-  const vars = (c) => COLOR_KEYS.map((k) => `--${k}:${c[k]};`).join("");
+  const vars = (c) => COLOR_KEYS.map((k) => `--${k.replace(/[A-Z]/g, (x) => "-" + x.toLowerCase())}:${c[k]};`).join("");
   return [
     `/*theme ${JSON.stringify(t)} */`,
     "/* This file is written by the site editor. Colors and fonts for the whole site. */",
     ...faces,
-    `:root{--font-body:${fontStack(t.bodyFont)};--font-head:${fontStack(t.headingFont)};--text-size:${t.textSize}px;--heading-weight:${t.headingWeight};color-scheme:light;${vars(t.light)}}`,
+    `:root{--font-body:${fontStack(t.bodyFont)};--font-head:${fontStack(t.headingFont)};--text-size:${t.textSize}px;--story-size:${t.storySize / 100}rem;--head-scale:${t.headlineSize / 100};--menu-size:${t.menuSize / 100}rem;--heading-weight:${t.headingWeight};color-scheme:light;${vars(t.light)}}`,
     `:root[data-theme="dark"]{color-scheme:dark;${vars(t.dark)}}`,
     "",
   ].join("\n");
@@ -271,6 +297,7 @@ const SUN = '<svg class="i-sun" viewBox="0 0 24 24" width="20" height="20" aria-
 const MOON = '<svg class="i-moon" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="currentColor" d="M20.5 14.6A8.5 8.5 0 0 1 9.4 3.5a8.5 8.5 0 1 0 11.1 11.1z"/></svg>';
 
 function sectionOf(type) {
+  if (type === "flash-list") return "/flash";
   if (type === "news" || type === "news-list") return "/news";
   if (type === "article" || type === "article-list") return "/articles";
   if (type === "home") return "/";
@@ -315,16 +342,33 @@ function articleCard(it) {
 const joinButton = (site) =>
   `<a class="whatsapp-join" href="${esc(site.whatsapp)}"><img src="/assets/whatsapp.svg" width="22" height="22" alt="">${LABELS.join}</a>`;
 
-const sideBox = (title, link, inner) =>
-  `<section class="side-box"><div class="side-head"><h2>${esc(title)}</h2>${link ? `<a href="${esc(link[0])}">${esc(link[1])}</a>` : ""}</div>${inner}</section>`;
+function flashItem(it, full = false) {
+  const text = it.text || (it.dek && it.dek !== it.title ? it.dek : it.title);
+  const short = !full && text.length > 190 ? text.slice(0, 185).replace(/\s+\S*$/, "") + "…" : text;
+  return `<li><a href="${esc(it.url)}">${timeTag(it.date)}<span>${esc(short)}</span></a></li>`;
+}
+
+const flashBox = (flash, path, count = 8) => {
+  const items = flash.filter((f) => f.path !== path).slice(0, count);
+  return items.length ? sideBox(LABELS.flash, ["/flash", LABELS.allFlash], `<ul class="flash-list">${items.map((f) => flashItem(f)).join("")}</ul>`, "side-flash") : "";
+};
+
+const sideBox = (title, link, inner, cls = "") =>
+  `<section class="side-box${cls ? " " + cls : ""}"><div class="side-head"><h2>${esc(title)}</h2>${link ? `<a href="${esc(link[0])}">${esc(link[1])}</a>` : ""}</div>${inner}</section>`;
 
 export function renderPage(path, meta, content, ctx) {
   const { site, manifest } = ctx;
   const info = pageInfo(path, meta, content);
   const type = meta.type || "page";
   const news = newsOf(manifest);
+  const flash = flashOf(manifest);
   const articles = articlesOf(manifest);
   const join = `<div class="side-join">${joinButton(site)}</div>`;
+  const articleBox = (exclude, count = 8) =>
+    sideBox(LABELS.articles, ["/articles", LABELS.allArticles], `<ul class="mini mini-plain">${articles.filter((a) => a.path !== exclude).slice(0, count).map((a) => miniItem(a, LABELS.article)).join("")}</ul>`);
+  // the side column: flash updates on top, articles under them
+  const side = (extra = "") => `<aside class="side">\n${join}\n${flashBox(flash, path)}\n${articleBox(path)}\n${extra}</aside>`;
+  const back = `<p class="back"><a href="/news" data-back>${LABELS.back}</a></p>`;
   let body;
 
   if (type === "home") {
@@ -338,26 +382,32 @@ ${lead ? newsCard(lead, true) : ""}
 <div class="ngrid">${rest.slice(0, 8).map((n) => newsCard(n)).join("")}</div>
 <p class="more"><a href="/news">${LABELS.allNews}</a></p>
 </div>
-<aside class="side">
-${join}
-${sideBox(LABELS.articles, ["/articles", LABELS.allArticles], `<ul class="mini">${articles.map((a) => miniItem(a, LABELS.article)).join("")}</ul>`)}
-</aside>
+${side()}
 </div>
 </main>`;
-  } else if (type === "news-list") {
+  } else if (type === "news-list" || type === "flash-list" || type === "article-list") {
+    let list;
+    if (type === "news-list") list = `<div class="ngrid">${news.map((n, i) => newsCard(n, i === 0)).join("")}</div>`;
+    else if (type === "flash-list") list = `<ul class="flash-list flash-full">${flash.map((f) => flashItem(f, true)).join("")}</ul>`;
+    else list = `<div class="agrid">${articles.map(articleCard).join("")}</div>`;
+    const sideHtml = type === "flash-list"
+      ? `<aside class="side">\n${join}\n${articleBox(path)}\n</aside>`
+      : type === "article-list"
+        ? `<aside class="side">\n${join}\n${flashBox(flash, path)}\n</aside>`
+        : side();
     body = `<main id="main" class="wrap">
+<div class="layout">
+<div class="main-col">
 ${contentBlock("list-intro", content)}
-<div class="ngrid ngrid-wide">${news.map((n, i) => newsCard(n, i === 0)).join("")}</div>
-</main>`;
-  } else if (type === "article-list") {
-    body = `<main id="main" class="wrap">
-${contentBlock("list-intro", content)}
-<div class="agrid">${articles.map(articleCard).join("")}</div>
+${list}
+</div>
+${sideHtml}
+</div>
 </main>`;
   } else if (type === "news" || type === "article") {
     const isNews = type === "news";
     const kicker = isNews
-      ? `<p class="kicker"><a href="/news">${LABELS.news}</a>${timeTag(meta.date)}</p>`
+      ? `<p class="kicker"><a href="${info.flash ? "/flash" : "/news"}">${info.flash ? LABELS.flash : LABELS.news}</a>${timeTag(meta.date)}</p>`
       : `<p class="kicker"><a href="/articles">${LABELS.article}</a></p>`;
     let after = "";
     if (isNews && info.article) {
@@ -365,31 +415,26 @@ ${contentBlock("list-intro", content)}
       if (a) after += `<a class="related-box" href="${esc(a.url)}"><span class="related-label">${LABELS.readMore}</span><strong>${esc(a.title)}</strong>${a.dek ? `<span>${esc(a.dek)}</span>` : ""}</a>`;
     }
     if (!isNews) {
-      const about = news.filter((n) => n.article === info.url).slice(0, 8);
+      const about = [...news, ...flash].filter((n) => n.article === info.url).slice(0, 8);
       if (about.length) after += sideBox(LABELS.newsAboutThis, null, `<ul class="mini">${about.map((n) => miniItem(n, LABELS.news)).join("")}</ul>`);
     }
     after += `<div class="story-join">${joinButton(site)}</div>`;
-    const sideNews = news.filter((n) => n.path !== path).slice(0, 6);
-    const sideArticles = articles.filter((a) => a.path !== path).slice(0, 6);
-    const side = isNews
-      ? sideBox(LABELS.latestNews, ["/news", LABELS.allNews], `<ul class="mini">${sideNews.map((n) => miniItem(n, LABELS.news)).join("")}</ul>`) +
-        sideBox(LABELS.articles, ["/articles", LABELS.allArticles], `<ul class="mini mini-plain">${sideArticles.map((a) => miniItem(a, LABELS.article)).join("")}</ul>`)
-      : sideBox(LABELS.articles, ["/articles", LABELS.allArticles], `<ul class="mini mini-plain">${sideArticles.map((a) => miniItem(a, LABELS.article)).join("")}</ul>`) +
-        sideBox(LABELS.latestNews, ["/news", LABELS.allNews], `<ul class="mini">${sideNews.slice(0, 4).map((n) => miniItem(n, LABELS.news)).join("")}</ul>`);
+    const sideNews = news.filter((n) => n.path !== path).slice(0, 5);
+    const latest = sideBox(LABELS.latestNews, ["/news", LABELS.allNews], `<ul class="mini">${sideNews.map((n) => miniItem(n, LABELS.news)).join("")}</ul>`);
     body = `<main id="main" class="wrap">
+${back}
 <div class="layout">
 <article class="story story-${type}">
 ${kicker}
 ${contentBlock("story-content", content)}
 ${after}
 </article>
-<aside class="side">
-${side}
-</aside>
+${side(latest)}
 </div>
 </main>`;
   } else {
     body = `<main id="main" class="wrap">
+${back}
 ${contentBlock("story-content reading", content)}
 </main>`;
   }
@@ -416,7 +461,7 @@ export function updateManifest(manifest, entry) {
   return sortManifest([...rest, entry]);
 }
 
-export const LIST_PAGES = ["index.html", "news.html", "articles.html"];
+export const LIST_PAGES = ["index.html", "news.html", "flash.html", "articles.html"];
 
 // Templates for a new page made from the editor.
 export function newPageContent(type) {
