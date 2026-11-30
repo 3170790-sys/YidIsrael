@@ -27,7 +27,7 @@ export const LABELS = {
   folders: "פאלדערס",
   otherArticles: "אנדערע ארטיקלען",
   part: (i, n) => `טייל ${i} פון ${n}`,
-  count: (n) => `${n} ארטיקלען`,
+  count: (n) => (n === 1 ? "1 ארטיקל" : `${n} ארטיקלען`),
   nextPart: "דער קומענדיגער טייל",
   prevPart: "דער פריערדיגער טייל",
   startReading: "הייב אן ליינען",

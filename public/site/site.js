@@ -138,7 +138,7 @@
         var done = urls.filter(function (u) { return read[clean(u)]; }).length;
         var count = el.querySelector(".read-count");
         var bar = el.querySelector(".read-bar i");
-        if (count) count.textContent = !done ? urls.length + " ארטיקלען" : done === urls.length ? "✓ דו האסט געליינט אלע " + urls.length : "דו האסט געליינט " + done + " פון " + urls.length;
+        if (count) count.textContent = !done ? (urls.length === 1 ? "1 ארטיקל" : urls.length + " ארטיקלען") : done === urls.length ? "✓ דו האסט געליינט אלע " + urls.length : "דו האסט געליינט " + done + " פון " + urls.length;
         if (bar) bar.style.width = (urls.length ? Math.round((done / urls.length) * 100) : 0) + "%";
         el.classList.toggle("has-read", done > 0);
         el.classList.toggle("all-read", done > 0 && done === urls.length);
