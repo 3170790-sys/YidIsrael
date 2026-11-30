@@ -100,9 +100,16 @@
     });
   }
 
-  const changed = () => state().some((v, i) => v !== initial[i]) || themeDirty || metaDirty || !!shareUpload;
+  // a picture that is only selected (yellow frame) is not a change
+  const plain = (s) => s.replace(/\s*\byi-sel\b/g, "").replace(/\sclass=""/g, "");
+  const changed = () => state().some((v, i) => plain(v) !== plain(initial[i])) || themeDirty || metaDirty || !!shareUpload;
   function refreshDirty() {
-    saveBtn.classList.toggle("yi-attention", changed());
+    const c = changed();
+    saveBtn.classList.toggle("yi-attention", c);
+    if (c && saveBtn.classList.contains("yi-saved")) {
+      saveBtn.classList.remove("yi-saved");
+      saveBtn.textContent = "💾 Save";
+    }
   }
   window.addEventListener("beforeunload", (e) => {
     if (changed() && !saving) {
@@ -171,7 +178,7 @@
   };
 
   const saveBtn = btn("💾 Save", "Save", () => save(), "yi-primary");
-  const status = h("span", { class: "yi-status", role: "status" });
+  const status = h("div", { class: "yi-msg", role: "status", hidden: true });
   const fonts = () => [...(B.fonts || []), ...((theme && theme.customFonts) || []).map((f) => f.name)];
   const fontSelect = sel("Font", [["", "Font"]], (v) => v && wrapStyle("fontFamily", v === "default" ? "" : `"${v}"`));
   function fillFonts() {
@@ -211,9 +218,9 @@
       B.path === "index.html" && $(".hero-pic", content) ? btn("🏠 Homepage images", "Computer banner, phone banner and the share picture", () => homeImagesPanel()) : null,
       btn("⚙ Page settings", "Page settings: date, time, flash, article", () => pagePanel()),
       btn("🎨 Site design", "Colors, fonts and sizes for the whole site", () => designPanel()),
-      btn("＋ New page", "New page", () => newPageDialog()),
-      status
-    )
+      btn("＋ New page", "New page", () => newPageDialog())
+    ),
+    status
   );
   if (meta.draft) bar.prepend(h("div", { class: "yi-try yi-draft" }, "This page is not published yet. You can publish it when you save."));
   document.body.prepend(bar);
@@ -230,11 +237,15 @@
     else if ((k === "y" || (k === "z" && e.shiftKey)) && inRegion(e.target)) { e.preventDefault(); redo(); }
   });
 
+  // messages show on their own line under the toolbar, so they can be seen on a phone too
   let toastTimer;
   function toast(msg, ms = 4000) {
-    status.textContent = msg;
     clearTimeout(toastTimer);
-    if (ms) toastTimer = setTimeout(() => (status.textContent = ""), ms);
+    status.textContent = msg || "";
+    status.hidden = !msg;
+    status.className = "yi-msg" + (/^✓/.test(msg || "") ? " yi-ok" : /^✗/.test(msg || "") ? " yi-err" : "");
+    fitBar();
+    if (msg && ms) toastTimer = setTimeout(() => toast(""), ms);
   }
 
   // ---------- dialogs ----------
@@ -306,10 +317,11 @@
       if (!e.target.closest("img")) return linkPop(a);
     }
     if (a && !inRegion(a) && !bar.contains(a) && !e.target.closest(".yi-modal, .yi-pop, .yi-imgbar")) {
-      // a link outside the editable parts (lists, side column)
-      if (changed() && !confirm("You haven't saved. Leave this page?")) e.preventDefault();
-      else saving = true;
-      return;
+      // a link outside the editable parts (lists, side column): a page on this site opens in the editor
+      if (a.target === "_blank") return;
+      const ed = editHref(a);
+      e.preventDefault();
+      return leave(ed || a.href);
     }
     const fig = e.target.closest("figure");
     const img = e.target.closest("img");
@@ -324,6 +336,34 @@
     if (!e.target.closest(".yi-imgbar, .yi-pop, .yi-modal, .yi-bar")) { deselect(); closeLinkPop(); }
   }, true);
 
+  // the editor address for a link to one of the site's own pages, or null
+  function editHref(a) {
+    let u;
+    try { u = new URL(a.getAttribute("href") || "", location.href); } catch { return null; }
+    if (u.origin !== location.origin) return null;
+    if (/^\/(edit|api|uploads|assets|site|site-images|user-fonts|fonts|editor|search)(\/|$)/.test(u.pathname)) return null;
+    if (/\.(?!html$)[a-z0-9]{2,5}$/i.test(u.pathname)) return null;
+    return "/edit/open?url=" + encodeURIComponent(u.pathname);
+  }
+
+  // go somewhere else; if something isn't saved, ask first
+  function leave(url, replace) {
+    deselect();
+    closeLinkPop();
+    checkpoint();
+    const go = () => {
+      saving = true;
+      if (replace) location.replace(url);
+      else location.href = url;
+    };
+    if (!changed()) return go();
+    modal("You haven't saved", h("p", {}, "Save your changes first?"), (c) => [
+      h("button", { type: "button", class: "yi-btn", onclick: () => c() }, "Keep editing"),
+      h("button", { type: "button", class: "yi-btn", onclick: () => { c(); go(); } }, "Don't save"),
+      h("button", { type: "button", class: "yi-btn yi-primary", onclick: async () => { c(); if (await save()) go(); } }, "Save and go"),
+    ]);
+  }
+
   let pop = null;
   function closeLinkPop() { if (pop) pop.remove(); pop = null; }
   function linkPop(a) {
@@ -331,7 +371,9 @@
     const r = a.getBoundingClientRect();
     pop = h("div", { class: "yi-pop", dir: "rtl" },
       h("span", { class: "yi-pop-url", dir: "ltr", text: a.getAttribute("href") || "" }),
-      h("button", { type: "button", class: "yi-btn", onclick: () => window.open(a.href, "_blank", "noopener") }, "Open"),
+      editHref(a)
+        ? h("button", { type: "button", class: "yi-btn", onclick: () => { closeLinkPop(); leave(editHref(a)); } }, "✎ Go to page")
+        : h("button", { type: "button", class: "yi-btn", onclick: () => window.open(a.href, "_blank", "noopener") }, "Open"),
       h("button", { type: "button", class: "yi-btn", onclick: () => { closeLinkPop(); linkDialog(a); } }, "Change"),
       h("button", { type: "button", class: "yi-btn", onclick: () => { checkpoint(); a.replaceWith(...a.childNodes); checkpoint(); closeLinkPop(); } }, "Remove"));
     pop.style.top = Math.min(innerHeight - 60, r.bottom + 6) + "px";
@@ -882,13 +924,16 @@
   }
 
   async function save() {
-    if (saving) return;
+    if (saving) return false;
     checkpoint();
+    deselect();
     let publish = false;
     if (meta.draft) publish = await askPublish();
     saving = true;
     saveBtn.disabled = true;
+    saveBtn.textContent = "⏳ Saving...";
     toast("Saving...", 0);
+    let ok = false;
     try {
       const body = { path: B.path, sha: B.sha };
       const c = cleanRegion(content);
@@ -932,19 +977,23 @@
       themeDirty = false;
       metaDirty = false;
       refreshDirty();
-      try { if (r.saveId) sessionStorage.setItem("yi-pending", JSON.stringify({ id: r.saveId, t: Date.now() })); } catch {}
-      toast(r.draft ? "✓ Saved (not published yet)." : "✓ Saved. The site updates by itself in 1 to 2 minutes. You can keep editing, or press Done.", 12000);
+      try { if (r.saveId) sessionStorage.setItem("yi-pending", JSON.stringify({ id: r.saveId, t: Date.now(), path: B.path, url: r.url || pageUrl })); } catch {}
+      toast(r.draft ? "✓ Saved (not published yet)." : "✓ Saved. Visitors see it in 1 to 2 minutes. Keep editing, or press Done.", 10000);
+      ok = true;
     } catch (err) {
-      toast("✗ " + err.message, 15000);
+      toast("✗ Not saved: " + err.message, 20000);
     } finally {
       saving = false;
       saveBtn.disabled = false;
+      saveBtn.textContent = ok ? "✓ Saved" : "💾 Save";
+      saveBtn.classList.toggle("yi-saved", ok);
+      refreshDirty();
     }
+    return ok;
   }
 
+  // Done: close the editor and show the normal page
   function exit() {
-    if (changed() && !confirm("You haven't saved. Leave without saving?")) return;
-    saving = true;
-    location.href = pageUrl;
+    leave(pageUrl, true);
   }
 })();

@@ -16,31 +16,50 @@
     root.setAttribute("data-theme", t);
     try { localStorage.setItem("yi-theme", t); } catch (err) {}
   });
-  // after a save in the editor: tell him it's saved, and reload once the new version is live
+  // after a save in the editor: show him his new version right away, and tell him when everyone sees it
   (function () {
     if (window.YI_EDIT) return;
     var pend = null;
     try { pend = JSON.parse(sessionStorage.getItem("yi-pending") || "null"); } catch (err) {}
     if (!pend || !pend.id) return;
     if (Date.now() - pend.t > 15 * 60 * 1000) { try { sessionStorage.removeItem("yi-pending"); } catch (err) {} return; }
-    var bar = null, tries = 0;
+    var bar = null, tries = 0, swapped = false;
+    var here = location.pathname.replace(/\.html$/, "").replace(/\/+$/, "") || "/";
+    var mine = pend.path && pend.url && here === (String(pend.url).replace(/\/+$/, "") || "/");
     function show(msg) {
       if (!bar) {
         bar = document.createElement("div");
-        bar.setAttribute("style", "position:fixed;top:0;left:0;right:0;z-index:60;background:#1538b0;color:#fff;font:600 15px/1.4 Arial,sans-serif;padding:10px 16px;text-align:center;direction:ltr;box-shadow:0 2px 10px rgba(0,0,0,.2)");
+        bar.setAttribute("style", "position:fixed;top:0;left:0;right:0;z-index:60;background:#1f7a3a;color:#fff;font:600 15px/1.4 Arial,sans-serif;padding:10px 16px;text-align:center;direction:ltr;box-shadow:0 2px 10px rgba(0,0,0,.2)");
         document.body.appendChild(bar);
       }
       bar.textContent = msg;
+    }
+    function hide(ms) { setTimeout(function () { if (bar) { bar.remove(); bar = null; } }, ms); }
+    // the saved copy, straight from where it is stored, until the site has the new version
+    function swapIn() {
+      fetch("/edit/view?path=" + encodeURIComponent(pend.path), { credentials: "same-origin", cache: "no-store" }).then(function (r) { return r.ok ? r.text() : null; }).then(function (html) {
+        if (!html) return;
+        var doc = new DOMParser().parseFromString(html, "text/html");
+        ['[data-editable="content"]', '[data-part="header"]', '[data-part="footer"]'].forEach(function (sel) {
+          var from = doc.querySelector(sel), to = document.querySelector(sel);
+          if (from && to) to.innerHTML = from.innerHTML;
+        });
+        if (doc.title) document.title = doc.title;
+        swapped = true;
+      }).catch(function () {});
     }
     function check() {
       fetch("/site/last-save.json?t=" + Date.now(), { cache: "no-store" }).then(function (r) { return r.ok ? r.json() : {}; }).then(function (j) {
         if (j && j.id === pend.id) {
           try { sessionStorage.removeItem("yi-pending"); } catch (err) {}
-          if (bar) { show("✓ Your change is live. Loading it now..."); location.reload(); }
+          if (!bar) return;
+          if (swapped) { show("✓ Your change is live for everyone now."); hide(4000); }
+          else { show("✓ Your change is live. Loading it now..."); location.reload(); }
           return;
         }
-        if (++tries > 90) { show("Your change is saved. The site is taking longer than usual; refresh this page in a few minutes."); return; }
-        show("✓ Your change is saved. The site is updating now (1 to 2 minutes). This page will refresh by itself.");
+        if (++tries > 90) { show("✓ Your change is saved. The site is taking longer than usual to update for visitors."); hide(8000); return; }
+        if (tries === 1 && mine) swapIn();
+        show(mine ? "✓ Saved. You're seeing your new version. Visitors see it in 1 to 2 minutes." : "✓ Your change is saved. The site is updating now (1 to 2 minutes).");
         setTimeout(check, 8000);
       }).catch(function () { setTimeout(check, 8000); });
     }
@@ -106,7 +125,7 @@
   if (!path) return;
   var a = document.createElement("a");
   a.href = "/edit/open?path=" + encodeURIComponent(path.content);
-  a.textContent = "✎ Edit";
+  a.textContent = "✎ Edit this page";
   a.title = "Edit this page";
   a.setAttribute("style", "position:fixed;bottom:18px;left:18px;z-index:50;background:#1538b0;color:#fff;padding:12px 18px;border-radius:999px;font:700 16px/1 Arial,sans-serif;text-decoration:none;box-shadow:0 6px 18px rgba(0,0,0,.25)");
   document.body.appendChild(a);

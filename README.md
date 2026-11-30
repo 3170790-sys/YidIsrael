@@ -17,6 +17,13 @@ site design (light and dark colors, fonts) and new pages. **שפארן** saves:
 the Worker writes the change to this GitHub repo, and Cloudflare puts it
 live a minute or two later.
 
+After saving, the Save button turns green ("✓ Saved") and a green line under
+the toolbar says so. **✕ Done** closes the editor and shows the normal page; until
+Cloudflare has the new version live, the owner sees the saved copy there (from
+`/edit/view`) with a green bar. Tapping a link while editing opens that page in
+the editor. On the normal site the owner gets a "✎ Edit this page" button, and
+`yidisrael.com/edit/<page>` (for example `/edit/news`) opens any page in the editor.
+
 New pages start as drafts (not listed, hidden from search) until you
 publish them when you save.
 

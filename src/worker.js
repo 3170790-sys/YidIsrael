@@ -40,12 +40,15 @@ export default {
       if (url.pathname === "/edit" || url.pathname === "/edit/") return await loginPage(request, env);
       if (url.pathname === "/edit/try") return Response.redirect(new URL("/edit", request.url), 303);
       if (url.pathname === "/edit/open") return await openPage(request, env);
+      if (url.pathname === "/edit/view") return await viewPage(request, env);
       if (url.pathname.startsWith("/edit/raw/")) return await rawFile(request, env);
       if (url.pathname === "/api/login" && request.method === "POST") return await login(request, env);
       if (url.pathname === "/api/logout" && request.method === "POST") return await logout(request, env);
       if (url.pathname === "/api/save" && request.method === "POST") return await save(request, env);
       if (url.pathname === "/api/new" && request.method === "POST") return await createPage(request, env);
-      if (url.pathname.startsWith("/edit/") || url.pathname.startsWith("/api/")) return new Response("Not found", { status: 404 });
+      // yidisrael.com/edit/<any page>, for example /edit/news or /edit/netanyahu: edit that page
+      if (url.pathname.startsWith("/edit/")) return Response.redirect(new URL("/edit/open?url=" + encodeURIComponent(url.pathname.slice(5)), request.url), 302);
+      if (url.pathname.startsWith("/api/")) return new Response("Not found", { status: 404 });
       return env.ASSETS.fetch(request);
     } catch (err) {
       const status = err.status || 500;
@@ -129,6 +132,16 @@ async function requireEditor(request, env) {
   if (!isSiteHost(env, new URL(request.url).host)) throw new HttpError(403, "Saving only works on yidisrael.com.");
 }
 
+// a page address on the site ("/", "/news", "/news/x-2026-11-30") to its file ("index.html", "news.html", ...)
+function urlToPath(u) {
+  let s = String(u || "").trim();
+  try { s = new URL(s, "https://yidisrael.com").pathname; } catch { return ""; }
+  try { s = decodeURIComponent(s); } catch {}
+  s = s.replace(/\.html$/, "").replace(/\/+$/, "").replace(/^\/+/, "");
+  if (s === "" || s === "index") return "index.html";
+  return s + ".html";
+}
+
 const validPagePath = (p) => typeof p === "string" && /^[a-z0-9][a-z0-9_-]*(\/[a-z0-9][a-z0-9_-]*)*\.html$/.test(p) && !p.includes("..");
 
 // ---- GitHub -----------------------------------------------------------------
@@ -136,6 +149,7 @@ const validPagePath = (p) => typeof p === "string" && /^[a-z0-9][a-z0-9_-]*(\/[a
 async function gh(env, path, { method = "GET", body, raw = false, accept } = {}) {
   const res = await fetch(`https://api.github.com/repos/${env.GITHUB_REPO}/${path}`, {
     method,
+    cache: "no-store",
     headers: {
       authorization: "Bearer " + env.GITHUB_TOKEN,
       accept: accept || "application/vnd.github+json",
@@ -161,8 +175,24 @@ function decodeBase64Text(b64) {
   return new TextDecoder().decode(bytes);
 }
 
-async function getFile(env, path) {
-  const res = await gh(env, `contents/${path.split("/").map(encodeURIComponent).join("/")}?ref=${encodeURIComponent(env.GITHUB_BRANCH)}`, { raw: true });
+// the newest commit on the branch; reading files at that exact commit never gives an older copy
+async function headSha(env) {
+  const ref = await gh(env, `git/ref/heads/${env.GITHUB_BRANCH}`);
+  return ref.object.sha;
+}
+
+// the id GitHub gives a file's text, worked out here so it is right even if GitHub's own reads lag a moment
+async function blobSha(text) {
+  const bytes = enc.encode(text);
+  const head = enc.encode("blob " + bytes.length + "\0");
+  const all = new Uint8Array(head.length + bytes.length);
+  all.set(head);
+  all.set(bytes, head.length);
+  return [...new Uint8Array(await crypto.subtle.digest("SHA-1", all))].map((b) => b.toString(16).padStart(2, "0")).join("");
+}
+
+async function getFile(env, path, ref) {
+  const res = await gh(env, `contents/${path.split("/").map(encodeURIComponent).join("/")}?ref=${encodeURIComponent(ref || env.GITHUB_BRANCH)}`, { raw: true });
   if (res.status === 404) return null;
   if (!res.ok) throw new HttpError(502, "GitHub did not answer properly. Please try again.", `get ${path}: ${res.status}`);
   const data = await res.json();
@@ -200,8 +230,8 @@ async function commitFiles(env, files, message) {
   throw new HttpError(409, "The site changed at the same moment. Please save again.");
 }
 
-async function loadSite(env) {
-  const [siteFile, manifestFile] = await Promise.all([getFile(env, "site/site.json"), getFile(env, "public/site/manifest.json")]);
+async function loadSite(env, ref) {
+  const [siteFile, manifestFile] = await Promise.all([getFile(env, "site/site.json", ref), getFile(env, "public/site/manifest.json", ref)]);
   if (!siteFile) throw new HttpError(500, "site/site.json is missing in the repo.");
   return { site: JSON.parse(siteFile.text), manifest: manifestFile ? JSON.parse(manifestFile.text) : [] };
 }
@@ -231,7 +261,7 @@ async function loginPage(request, env) {
   if (await signedIn(request, env)) {
     return shell(
       "Site editor",
-      `<h1>You are signed in</h1><p class="muted">Open any page on the site and tap the blue "✎ Edit" button at the bottom.</p><a class="btn" href="/">Go to the site</a><form method="post" action="/api/logout"><button style="background:#4b5b78">Sign out</button></form>`
+      `<h1>You are signed in</h1><p class="muted">Open any page on the site and tap the blue "✎ Edit this page" button at the bottom, or go to yidisrael.com/edit/ and the page address (for example yidisrael.com/edit/news).</p><a class="btn" href="/">Go to the site</a><form method="post" action="/api/logout"><button style="background:#4b5b78">Sign out</button></form>`
     );
   }
   return shell(
@@ -274,20 +304,25 @@ function logout(request) {
 
 async function openPage(request, env) {
   const url = new URL(request.url);
-  const path = url.searchParams.get("path") || "index.html";
-  if (!validPagePath(path)) return new Response("Bad path", { status: 400 });
+  const byUrl = url.searchParams.has("url");
+  const path = byUrl ? urlToPath(url.searchParams.get("url")) : url.searchParams.get("path") || "index.html";
+  let normalPath = "/";
+  try { normalPath = byUrl ? new URL(url.searchParams.get("url") || "/", "https://x.invalid").pathname : pathToUrl(validPagePath(path) ? path : "index.html"); } catch {}
+  const normal = new URL(normalPath, request.url);
+  // a page that isn't one of the site's own pages: just show it
+  if (!validPagePath(path)) return Response.redirect(normal, 302);
   // only the signed-in owner on yidisrael.com can open the editor
   if (!(configured(env) && isSiteHost(env, url.host) && (await signedIn(request, env))))
     return Response.redirect(new URL("/edit?next=" + encodeURIComponent(url.pathname + url.search), request.url), 303);
   const live = true;
   const mode = "live";
-  const file = await getFile(env, "public/" + path);
-  if (!file) return new Response("Not found", { status: 404 });
+  const ref = await headSha(env);
+  const file = await getFile(env, "public/" + path, ref);
+  if (!file || !parsePage(file.text)) return Response.redirect(normal, 302);
   let html = file.text;
   const sha = file.sha;
-  const mf = await getFile(env, "public/site/manifest.json");
+  const mf = await getFile(env, "public/site/manifest.json", ref);
   const manifest = mf ? JSON.parse(mf.text) : [];
-  if (!parsePage(html)) return new Response("This page can't be edited.", { status: 400 });
   // pictures saved a moment ago may not be on the live site yet
   if (live) html = html.replace(/(src|href)="\/(uploads\/[^"]+)"/g, '$1="/edit/raw/$2"');
   const boot = {
@@ -299,6 +334,19 @@ async function openPage(request, env) {
   };
   const inject = `<link rel="stylesheet" href="/editor/editor.css"><script>window.YI_EDIT=${JSON.stringify(boot).replace(/</g, "\\u003c")};</script><script src="/editor/editor.js" defer></script><meta name="robots" content="noindex">`;
   html = html.replace("</head>", inject + "</head>");
+  return new Response(html, { headers: { "content-type": "text/html; charset=utf-8", "cache-control": "no-store", "x-robots-tag": "noindex" } });
+}
+
+// the newest saved copy of a page, without the editor: shown to the owner right after saving,
+// while Cloudflare is still putting the new version live
+async function viewPage(request, env) {
+  const url = new URL(request.url);
+  const path = url.searchParams.get("path") || "";
+  if (!validPagePath(path)) return new Response("Bad path", { status: 400 });
+  if (!(configured(env) && isSiteHost(env, url.host) && (await signedIn(request, env)))) return new Response("Sign in first", { status: 401 });
+  const file = await getFile(env, "public/" + path, await headSha(env));
+  if (!file) return new Response("Not found", { status: 404 });
+  const html = file.text.replace(/(src|href)="\/(uploads\/[^"]+)"/g, '$1="/edit/raw/$2"');
   return new Response(html, { headers: { "content-type": "text/html; charset=utf-8", "cache-control": "no-store", "x-robots-tag": "noindex" } });
 }
 
@@ -335,13 +383,14 @@ async function save(request, env) {
     out.push({ path: "public/" + f.path, base64: f.data });
   }
 
-  const page = await getFile(env, "public/" + path);
+  const ref = await headSha(env);
+  const page = await getFile(env, "public/" + path, ref);
   if (!page) throw new HttpError(404, "Page not found.");
   if (body.sha && page.sha !== body.sha) throw new HttpError(409, "This page was changed since you opened it. Copy your changes, reload the page and try again.");
   const parsed = parsePage(page.text);
   if (!parsed) throw new HttpError(400, "This page can't be edited.");
 
-  const { site, manifest: oldManifest } = await loadSite(env);
+  const { site, manifest: oldManifest } = await loadSite(env, ref);
   let siteChanged = false;
   if (typeof body.header === "string" && body.header.trim()) {
     site.header = cleanHtml(fixRaw(body.header)).replace(/\saria-current="[^"]*"/g, "");
@@ -377,19 +426,20 @@ async function save(request, env) {
   const content = typeof body.content === "string" ? cleanHtml(fixRaw(body.content)) : parsed.content;
   let manifest = updateManifest(oldManifest, pageInfo(path, meta, content));
   const ctx = { site, manifest };
-  out.push({ path: "public/" + path, text: renderPage(path, meta, content, ctx) });
+  const pageText = renderPage(path, meta, content, ctx);
+  out.push({ path: "public/" + path, text: pageText });
 
   // the list pages show the newest items, so rebuild them too
   for (const lp of LIST_PAGES) {
     if (lp === path) continue;
-    const f = await getFile(env, "public/" + lp);
+    const f = await getFile(env, "public/" + lp, ref);
     const p = f && parsePage(f.text);
     if (p) out.push({ path: "public/" + lp, text: renderPage(lp, p.meta, p.content, ctx) });
   }
   out.push({ path: "public/site/manifest.json", text: JSON.stringify(manifest, null, 1) + "\n" });
   // keep the search index up to date with this page's words
   const info = manifest.find((p) => p.path === path);
-  const sf = await getFile(env, "public/site/search.json");
+  const sf = await getFile(env, "public/site/search.json", ref);
   let searchList = [];
   try { searchList = sf ? JSON.parse(sf.text) : []; } catch (e) {}
   out.push({ path: "public/site/search.json", text: searchJson(updateSearch(searchList, info.url, searchEntry(info, content))) });
@@ -398,7 +448,7 @@ async function save(request, env) {
   if (body.theme && typeof body.theme === "object") {
     const t = cleanTheme(body.theme);
     // keep fonts that were uploaded before
-    const old = await getFile(env, "public/site/theme.css");
+    const old = await getFile(env, "public/site/theme.css", ref);
     const prev = parseTheme(old ? old.text : "");
     for (const f of prev.customFonts) if (!t.customFonts.some((c) => c.name === f.name)) t.customFonts.push(f);
     out.push({ path: "public/site/theme.css", text: renderTheme(t) });
@@ -408,8 +458,7 @@ async function save(request, env) {
   const saveId = Date.now().toString(36) + "-" + Math.random().toString(36).slice(2, 8);
   out.push({ path: "public/site/last-save.json", text: JSON.stringify({ id: saveId }) + "\n" });
   const commit = await commitFiles(env, out, `Edit ${path} in the site editor`);
-  const fresh = await getFile(env, "public/" + path);
-  return json({ ok: true, commit, saveId, sha: fresh ? fresh.sha : "", url: pathToUrl(path), draft: !!meta.draft });
+  return json({ ok: true, commit, saveId, sha: await blobSha(pageText), url: pathToUrl(path), draft: !!meta.draft });
 }
 
 // now in New York time (the time his WhatsApp shows), as "YYYY-MM-DDTHH:MM"
