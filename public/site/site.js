@@ -188,3 +188,13 @@
   a.setAttribute("style", "position:fixed;bottom:18px;left:18px;z-index:50;background:#1538b0;color:#fff;padding:12px 18px;border-radius:999px;font:700 16px/1 Arial,sans-serif;text-decoration:none;box-shadow:0 6px 18px rgba(0,0,0,.25)");
   document.body.appendChild(a);
 })();
+
+// a video shows its own picture while the player loads
+(function () {
+  var figs = document.querySelectorAll("figure.video[data-poster]");
+  for (var i = 0; i < figs.length; i++) {
+    var p = figs[i].getAttribute("data-poster");
+    var frame = figs[i].querySelector(".frame");
+    if (frame && /^\/uploads\/[\w\/.-]+$/.test(p)) frame.style.background = '#000 url("' + p + '") center / contain no-repeat';
+  }
+})();

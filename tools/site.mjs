@@ -110,6 +110,8 @@ export function pageInfo(path, meta, content) {
   const title = meta.title || (flashText ? cutWords(flashText, 90) : h1 ? stripTags(h1[1]) : "");
   const dekM = /<p\b[^>]*class="[^"]*\bdek\b[^"]*"[^>]*>([\s\S]*?)<\/p>/i.exec(content) || /<p\b[^>]*>([\s\S]*?)<\/p>/i.exec(afterH1);
   const img = (content.match(/<img\b[^>]*>/gi) || []).map((t) => [t]).find((m) => !/data-placeholder/i.test(m[0]));
+  // a video's own picture (saved by the editor), when the page has no picture
+  const poster = (content.match(/<figure\b[^>]*>/gi) || []).map((t) => attr(t, "data-poster")).find((p) => /^\/uploads\/[\w\/.-]+\.(jpg|jpeg|png|webp)$/i.test(p) && !p.includes(".."));
   return {
     path,
     url: pathToUrl(path),
@@ -118,7 +120,7 @@ export function pageInfo(path, meta, content) {
     dek: meta.description || (dekM ? stripTags(dekM[1]) : ""),
     date: meta.date || "",
     n: meta.n || 0,
-    image: img ? attr(img[0], "src") : "",
+    image: img ? attr(img[0], "src") : poster || "",
     imageAlt: img ? attr(img[0], "alt") : "",
     article: meta.article ? normUrl(meta.article) : "",
     ...(meta.type === "folder" ? { articles: folderUrls(meta.articles), ...(meta.inProgress ? { inProgress: true } : {}) } : {}),
