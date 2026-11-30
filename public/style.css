@@ -153,3 +153,6 @@ time { color: var(--muted); font-size: .95rem; }
   .footer { gap: 8px; }
 }
 .chapter p { white-space: pre-line; }
+.reading .news-figure { margin-block: 8px 20px; }
+.reading .news-figure img { max-height: none; object-fit: contain; }
+.news-figure figcaption.credit { font-size: .68rem; padding-block-start: 4px; }
