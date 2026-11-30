@@ -18,7 +18,7 @@ const paras = (s) =>
   s.replace(/<p>([\s\S]*?)<\/p>/g, (all, inner) =>
     inner.includes("\n") ? inner.split(/\n\s*\n/).map((x) => "<p>" + x.trim().replace(/\n/g, "<br>") + "</p>").join("\n") : all);
 const slots = (s) =>
-  s.replace(/<div class="site-image-slot"[^>]*>\s*<figure>([\s\S]*?)<\/figure>\s*<\/div>/g, (a, inner) => `<figure class="pic" style="width:100%">${inner.replace(/ fetchpriority="high"/, "")}</figure>`);
+  s.replace(/<figure class="news-figure">([\s\S]*?)<\/figure>/g, (a, inner) => `<figure class="pic lead" style="width:100%">${inner}</figure>`).replace(/<div class="site-image-slot"[^>]*>\s*<figure>([\s\S]*?)<\/figure>\s*<\/div>/g, (a, inner) => `<figure class="pic" style="width:100%">${inner.replace(/ fetchpriority="high"/, "")}</figure>`);
 const intro = (s) =>
   s.replace(/<header class="intro">([\s\S]*?)<\/header>/, (a, inner) => inner.replace(/<time[^>]*>[\s\S]*?<\/time>/, "").replace(/<\/h1>\s*<p>/, '</h1>\n<p class="dek">'));
 const tidy = (s) =>
@@ -43,7 +43,7 @@ for (const f of pages) {
   const rel = /<p class="related"><a href="([^"]+)"/.exec(m);
   m = m.replace(/<div class="back">[\s\S]*?<\/div>/, "").replace(/<p class="related">[\s\S]*?<\/p>/, "");
   m = intro(m).replace(/<div class="news-body">([\s\S]*?)<\/div>/, "$1");
-  const meta = { type: "news", date };
+  const meta = { type: "news", date: String(date || "").slice(0, 10) };
   if (rel) meta.article = rel[1].replace(/\.html$/, "");
   old.push({ f, meta, content: tidy(slots(m)) });
 }

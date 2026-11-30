@@ -205,3 +205,4 @@ figure { margin: 0; }
   .ngrid, .ngrid-wide, .agrid { grid-template-columns: 1fr; }
   .pic.float-start, .pic.float-end { float: none; margin: 1em auto; width: 100% !important; }
 }
+.pic figcaption.credit { font-size: .68rem; }
