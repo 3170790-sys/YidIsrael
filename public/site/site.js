@@ -16,6 +16,37 @@
     root.setAttribute("data-theme", t);
     try { localStorage.setItem("yi-theme", t); } catch (err) {}
   });
+  // after a save in the editor: tell him it's saved, and reload once the new version is live
+  (function () {
+    if (window.YI_EDIT) return;
+    var pend = null;
+    try { pend = JSON.parse(sessionStorage.getItem("yi-pending") || "null"); } catch (err) {}
+    if (!pend || !pend.id) return;
+    if (Date.now() - pend.t > 15 * 60 * 1000) { try { sessionStorage.removeItem("yi-pending"); } catch (err) {} return; }
+    var bar = null, tries = 0;
+    function show(msg) {
+      if (!bar) {
+        bar = document.createElement("div");
+        bar.setAttribute("style", "position:fixed;top:0;left:0;right:0;z-index:60;background:#1538b0;color:#fff;font:600 15px/1.4 Arial,sans-serif;padding:10px 16px;text-align:center;direction:ltr;box-shadow:0 2px 10px rgba(0,0,0,.2)");
+        document.body.appendChild(bar);
+      }
+      bar.textContent = msg;
+    }
+    function check() {
+      fetch("/site/last-save.json?t=" + Date.now(), { cache: "no-store" }).then(function (r) { return r.ok ? r.json() : {}; }).then(function (j) {
+        if (j && j.id === pend.id) {
+          try { sessionStorage.removeItem("yi-pending"); } catch (err) {}
+          if (bar) { show("✓ Your change is live. Loading it now..."); location.reload(); }
+          return;
+        }
+        if (++tries > 90) { show("Your change is saved. The site is taking longer than usual; refresh this page in a few minutes."); return; }
+        show("✓ Your change is saved. The site is updating now (1 to 2 minutes). This page will refresh by itself.");
+        setTimeout(check, 8000);
+      }).catch(function () { setTimeout(check, 8000); });
+    }
+    check();
+  })();
+
   // search: one word finds that whole word; two or more words find them together, in that order
   var results = document.getElementById("search-results");
   var q = "";

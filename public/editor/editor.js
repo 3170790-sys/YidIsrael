@@ -213,7 +213,6 @@
       status
     )
   );
-  if (B.mode === "try") bar.prepend(h("div", { class: "yi-try" }, "Test mode: nothing will be saved."));
   if (meta.draft) bar.prepend(h("div", { class: "yi-try yi-draft" }, "This page is not published yet. You can publish it when you save."));
   document.body.prepend(bar);
   const fitBar = () => (document.documentElement.style.setProperty("--yi-bar", bar.offsetHeight + "px"));
@@ -823,7 +822,6 @@
   async function save() {
     if (saving) return;
     checkpoint();
-    if (B.mode === "try") return toast("Test mode: nothing is saved here.", 9000);
     let publish = false;
     if (meta.draft) publish = await askPublish();
     saving = true;
@@ -865,7 +863,8 @@
       themeDirty = false;
       metaDirty = false;
       refreshDirty();
-      toast(r.draft ? "✓ Saved (not published yet)." : "✓ Saved. It shows on the site in a minute or two.", 12000);
+      try { if (r.saveId) sessionStorage.setItem("yi-pending", JSON.stringify({ id: r.saveId, t: Date.now() })); } catch {}
+      toast(r.draft ? "✓ Saved (not published yet)." : "✓ Saved. The site updates by itself in 1 to 2 minutes. You can keep editing, or press Done.", 12000);
     } catch (err) {
       toast("✗ " + err.message, 15000);
     } finally {

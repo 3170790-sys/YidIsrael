@@ -395,9 +395,12 @@ async function save(request, env) {
     out.push({ path: "public/site/theme.css", text: renderTheme(t) });
   }
 
+  // a marker the page can watch, so it knows when the new version of the site is live
+  const saveId = Date.now().toString(36) + "-" + Math.random().toString(36).slice(2, 8);
+  out.push({ path: "public/site/last-save.json", text: JSON.stringify({ id: saveId }) + "\n" });
   const commit = await commitFiles(env, out, `Edit ${path} in the site editor`);
   const fresh = await getFile(env, "public/" + path);
-  return json({ ok: true, commit, sha: fresh ? fresh.sha : "", url: pathToUrl(path), draft: !!meta.draft });
+  return json({ ok: true, commit, saveId, sha: fresh ? fresh.sha : "", url: pathToUrl(path), draft: !!meta.draft });
 }
 
 // now in New York time (the time his WhatsApp shows), as "YYYY-MM-DDTHH:MM"
