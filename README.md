@@ -2,16 +2,67 @@
 
 The Yiddish Israel-politics news site at https://yidisrael.com.
 
-It is a static site served by the Cloudflare Worker `calm-smoke-d48d`
-(see `wrangler.jsonc`). Everything the site serves is in `public/`.
-When this repo is linked to the Worker in Cloudflare (Workers Builds),
-every push to the production branch goes live automatically.
+It is served by the Cloudflare Worker `calm-smoke-d48d` (see `wrangler.jsonc`).
+Every page the site shows is a ready-made file in `public/`; the Worker code in
+`src/worker.js` only runs for the editor (`/edit`, `/api/...`), so normal visits
+cost nothing. Cloudflare Workers Builds deploys every push to `main`.
 
-## Adding a news page
+## Editing on the site
 
-1. Put the new page in `public/news/`, named `<slug>-<YYYY-MM-DD>.html`
-   (copy an existing page there as a starting point).
-2. Link it from `public/news.html` and from the home page, `public/index.html`.
-3. Commit and push. Cloudflare builds and deploys it in a minute or two.
+Go to https://yidisrael.com/edit, type the editor password, and you see the
+real site with a toolbar on top. Click any text and type. The toolbar does
+bold, sizes, fonts, colors, links, lists, pictures (upload, resize, wrap,
+drag up and down, credit line), YouTube or Vimeo videos, page settings,
+site design (light and dark colors, fonts) and new pages. **שפארן** saves:
+the Worker writes the change to this GitHub repo, and Cloudflare puts it
+live a minute or two later.
 
-Images go in `public/assets/`.
+New pages start as drafts (not listed, hidden from search) until you
+publish them when you save.
+
+### One-time setup
+
+The Worker needs two secrets (Cloudflare dashboard → Workers → `calm-smoke-d48d`
+→ Settings → Variables and Secrets → Add, type "Secret"):
+
+- `EDITOR_PASSWORD`: the password for `/edit`.
+- `GITHUB_TOKEN`: a GitHub fine-grained token with access to only this repo
+  and the permission **Contents: Read and write**.
+
+Saving only works on yidisrael.com itself. On a preview link the editor runs
+in "try" mode and saves nothing.
+
+Optional: set the Build command (Settings → Build) to `node tools/build.mjs`.
+Then every deploy also refreshes the side columns and the header and footer on
+every page. Without it, the editor refreshes the page you saved and the lists.
+
+## How the files work
+
+- Each page in `public/` has a `<!--meta {...}-->` line (type, date, order)
+  and its own text between `<!--content-->` and `<!--/content-->`. Everything
+  else on the page (header, menu, footer, side column, lists) is filled in by
+  `tools/site.mjs`.
+- `site/site.json`: site name, menu, footer, WhatsApp link.
+- `public/site/theme.css`: colors and fonts for light and dark.
+- `public/site/manifest.json`: the list of all pages (made by the build).
+- Types: `home`, `news`, `article`, `news-list`, `article-list`, `page`.
+  A news page can point to an explainer article with `"article": "/courts"`.
+
+After changing files by hand, run:
+
+```
+node tools/build.mjs
+```
+
+### Adding a news page by hand
+
+1. Copy a page in `public/news/` to `<slug>-<YYYY-MM-DD>.html`.
+2. Change the meta line (date, and `n` one higher than the newest) and the
+   text between the content markers. The first picture becomes the card picture.
+3. Run `node tools/build.mjs`, commit and push.
+
+Pages written in the old hand-made format can be converted, word for word, with
+`node tools/import-old-news.mjs [old news.html]`, then a build.
+
+Old links still work: `/news/....html`, `/guides` and `/guides.html` go to
+`/articles`, and the other `.html` addresses go to the same pages without it.

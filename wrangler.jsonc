@@ -1,7 +1,19 @@
 {
   "name": "calm-smoke-d48d",
+  "main": "src/worker.js",
   "compatibility_date": "2026-11-01",
   "assets": {
-    "directory": "./public"
-  }
+    "directory": "./public",
+    "binding": "ASSETS",
+    "html_handling": "auto-trailing-slash",
+    "not_found_handling": "404-page",
+    // only the editor runs code; every other page is served straight from public/
+    "run_worker_first": ["/edit", "/edit/*", "/api/*"]
+  },
+  "vars": {
+    "GITHUB_REPO": "3170790-sys/YidIsrael",
+    "GITHUB_BRANCH": "main",
+    "SITE_HOSTS": "yidisrael.com,www.yidisrael.com"
+  },
+  "observability": { "enabled": true }
 }

@@ -1,0 +1,852 @@
+// The on-page editor for yidisrael.com. Loaded only on /edit/open pages.
+(() => {
+  "use strict";
+  const B = window.YI_EDIT;
+  if (!B) return;
+  window.YI_EDITING = true;
+
+  const $ = (s, r = document) => r.querySelector(s);
+  const $$ = (s, r = document) => [...r.querySelectorAll(s)];
+  const h = (tag, props = {}, ...kids) => {
+    const el = document.createElement(tag);
+    for (const [k, v] of Object.entries(props)) {
+      if (k === "class") el.className = v;
+      else if (k === "text") el.textContent = v;
+      else if (k.startsWith("on")) el.addEventListener(k.slice(2), v);
+      else if (v !== false && v != null) el.setAttribute(k, v === true ? "" : v);
+    }
+    for (const kid of kids.flat()) if (kid != null) el.append(kid);
+    return el;
+  };
+
+  const content = $('[data-editable="content"]');
+  const header = $('[data-part="header"]');
+  const footer = $('[data-part="footer"]');
+  const regions = { content, header, footer };
+  const regionList = Object.values(regions).filter(Boolean);
+  if (!content) return;
+
+  const pageUrl = B.path === "index.html" ? "/" : "/" + B.path.replace(/\.html$/, "");
+  const meta = readMeta();
+  const uploads = new Map(); // id -> { blob, path }
+  let theme = null;
+  let themeDirty = false;
+  let metaDirty = false;
+  let saving = false;
+
+  function readMeta() {
+    for (const n of document.head.childNodes) {
+      if (n.nodeType === 8 && n.data.trim().startsWith("meta ")) {
+        try {
+          return JSON.parse(n.data.trim().slice(5));
+        } catch {}
+      }
+    }
+    return { type: "page" };
+  }
+
+  // ---------- start editing ----------
+  document.execCommand("defaultParagraphSeparator", false, "p");
+  for (const r of regionList) {
+    r.contentEditable = "true";
+    r.classList.add("yi-region");
+  }
+  for (const img of $$("img", content)) img.setAttribute("draggable", "false");
+  document.documentElement.classList.add("yi-editing");
+
+  // ---------- undo / redo ----------
+  const state = () => regionList.map((r) => r.innerHTML);
+  const initial = state();
+  let current = initial;
+  const undoStack = [];
+  let redoStack = [];
+  let inputTimer = null;
+
+  function checkpoint() {
+    clearTimeout(inputTimer);
+    const now = state();
+    if (now.some((v, i) => v !== current[i])) {
+      undoStack.push(current);
+      if (undoStack.length > 120) undoStack.shift();
+      current = now;
+      redoStack = [];
+    }
+    refreshDirty();
+  }
+  function apply(s) {
+    regionList.forEach((r, i) => (r.innerHTML = s[i]));
+    current = s;
+    deselect();
+    refreshDirty();
+  }
+  function undo() {
+    checkpoint();
+    if (!undoStack.length) return;
+    redoStack.push(current);
+    apply(undoStack.pop());
+  }
+  function redo() {
+    checkpoint();
+    if (!redoStack.length) return;
+    undoStack.push(current);
+    apply(redoStack.pop());
+  }
+  for (const r of regionList) {
+    r.addEventListener("input", () => {
+      clearTimeout(inputTimer);
+      inputTimer = setTimeout(checkpoint, 700);
+      refreshDirty();
+    });
+  }
+
+  const changed = () => state().some((v, i) => v !== initial[i]) || themeDirty || metaDirty;
+  function refreshDirty() {
+    saveBtn.classList.toggle("yi-attention", changed());
+  }
+  window.addEventListener("beforeunload", (e) => {
+    if (changed() && !saving) {
+      e.preventDefault();
+      e.returnValue = "";
+    }
+  });
+
+  // ---------- selection ----------
+  let savedRange = null;
+  const inRegion = (node) => regionList.some((r) => r.contains(node));
+  document.addEventListener("selectionchange", () => {
+    const s = getSelection();
+    if (s.rangeCount && inRegion(s.anchorNode)) savedRange = s.getRangeAt(0).cloneRange();
+  });
+  function restore() {
+    if (!savedRange) return false;
+    const s = getSelection();
+    s.removeAllRanges();
+    s.addRange(savedRange);
+    return true;
+  }
+  function exec(cmd, val = null) {
+    checkpoint();
+    if (!restore()) return toast("קליקט קודם אויפן טעקסט וואס איר ווילט טוישן.");
+    document.execCommand(cmd, false, val);
+    checkpoint();
+  }
+  function execCss(cmd, val) {
+    checkpoint();
+    if (!restore()) return toast("קליקט קודם אויפן טעקסט וואס איר ווילט טוישן.");
+    document.execCommand("styleWithCSS", false, true);
+    document.execCommand(cmd, false, val);
+    document.execCommand("styleWithCSS", false, false);
+    checkpoint();
+  }
+  // font size and font family: execCommand only knows <font>, so swap it for a span
+  function wrapStyle(prop, value) {
+    checkpoint();
+    if (!restore()) return toast("קליקט קודם אויפן טעקסט וואס איר ווילט טוישן.");
+    if (getSelection().isCollapsed) return toast("צייכנט אן דעם טעקסט (מיטן פינגער אדער מיט דער מויז).");
+    if (prop === "fontSize") document.execCommand("fontSize", false, "7");
+    else document.execCommand("fontName", false, "yi-mark");
+    const sel = prop === "fontSize" ? 'font[size="7"]' : 'font[face="yi-mark"]';
+    for (const f of $$(sel)) {
+      const span = document.createElement("span");
+      if (value) span.style[prop] = value;
+      span.append(...f.childNodes);
+      f.replaceWith(span);
+      for (const inner of $$("span", span)) inner.style[prop] = "";
+    }
+    checkpoint();
+  }
+
+  // ---------- toolbar ----------
+  const btn = (label, title, onclick, cls = "") =>
+    h("button", { type: "button", class: "yi-btn " + cls, title, "aria-label": title, onmousedown: (e) => e.preventDefault(), onclick }, label);
+  const sel = (title, options, onchange) => {
+    const s = h("select", { class: "yi-select", title, "aria-label": title, onchange: (e) => { onchange(e.target.value); e.target.selectedIndex = 0; } });
+    for (const [v, l] of options) s.append(new Option(l, v));
+    return s;
+  };
+  const colorPick = (label, title, onpick) => {
+    const input = h("input", { type: "color", value: "#1538b0", oninput: (e) => onpick(e.target.value) });
+    return h("label", { class: "yi-btn yi-color", title }, label, input);
+  };
+
+  const saveBtn = btn("💾 שפארן", "Save", () => save(), "yi-primary");
+  const status = h("span", { class: "yi-status", role: "status" });
+  const fonts = () => [...(B.fonts || []), ...((theme && theme.customFonts) || []).map((f) => f.name)];
+  const fontSelect = sel("Font", [["", "פאנט"]], (v) => v && wrapStyle("fontFamily", v === "default" ? "" : `"${v}"`));
+  function fillFonts() {
+    fontSelect.length = 1;
+    fontSelect.append(new Option("ווי דער רעשט", "default"));
+    for (const f of fonts()) fontSelect.append(new Option(f, f));
+  }
+
+  const bar = h(
+    "div",
+    { class: "yi-bar", dir: "rtl" },
+    h("div", { class: "yi-row" },
+      saveBtn,
+      btn("✕ ענדיגן", "Done, back to the page", () => exit()),
+      h("span", { class: "yi-sep" }),
+      btn("↶", "Undo", undo),
+      btn("↷", "Redo", redo),
+      h("span", { class: "yi-sep" }),
+      sel("Paragraph style", [["", "סטיל"], ["p", "טעקסט"], ["h2", "קעפל גרויס"], ["h3", "קעפל קליין"], ["blockquote", "ציטאט"]], (v) => v && exec("formatBlock", "<" + v + ">")),
+      btn(h("b", {}, "B"), "Bold", () => exec("bold")),
+      btn(h("i", {}, "I"), "Italic", () => exec("italic")),
+      btn(h("u", {}, "U"), "Underline", () => exec("underline")),
+      sel("Text size", [["", "גרייס"], ["0.8em", "קליין"], ["", "נארמאל"], ["1.25em", "גרויס"], ["1.6em", "גאר גרויס"], ["2.2em", "ריזיג"]], (v) => wrapStyle("fontSize", v)),
+      fontSelect,
+      colorPick("A", "Text color", (c) => execCss("foreColor", c)),
+      colorPick("🖍", "Highlight", (c) => execCss("hiliteColor", c)),
+      btn("⇥", "Align right", () => exec("justifyRight")),
+      btn("≡", "Center", () => exec("justifyCenter")),
+      btn("⇤", "Align left", () => exec("justifyLeft")),
+      btn("•", "Bullet list", () => exec("insertUnorderedList")),
+      btn("1.", "Numbered list", () => exec("insertOrderedList")),
+      btn("🔗", "Link", () => linkDialog()),
+      btn("⌫", "Clear formatting", () => exec("removeFormat")),
+      h("span", { class: "yi-sep" }),
+      btn("🖼 בילד", "Add a picture", () => pickImages((files) => files.forEach((f) => insertPicture(f)))),
+      btn("▶ ווידעא", "Add a video", () => videoDialog()),
+      btn("⚙ בלאט", "Page settings", () => pagePanel()),
+      btn("🎨 קאלירן", "Colors and fonts", () => designPanel()),
+      btn("＋ נייער בלאט", "New page", () => newPageDialog()),
+      status
+    )
+  );
+  if (B.mode === "try") bar.prepend(h("div", { class: "yi-try" }, "פרובע: איר קענט אלעס טוישן, אבער שפארן גייט נאך נישט."));
+  if (meta.draft) bar.prepend(h("div", { class: "yi-try yi-draft" }, "דער בלאט איז נאך נישט ארויסגעגעבן. ביים שפארן קענט איר אים ארויסגעבן."));
+  document.body.prepend(bar);
+  const fitBar = () => (document.documentElement.style.setProperty("--yi-bar", bar.offsetHeight + "px"));
+  fitBar();
+  addEventListener("resize", fitBar);
+
+  document.addEventListener("keydown", (e) => {
+    const mod = e.ctrlKey || e.metaKey;
+    if (!mod) return;
+    const k = e.key.toLowerCase();
+    if (k === "s") { e.preventDefault(); save(); }
+    else if (k === "z" && !e.shiftKey && inRegion(e.target)) { e.preventDefault(); undo(); }
+    else if ((k === "y" || (k === "z" && e.shiftKey)) && inRegion(e.target)) { e.preventDefault(); redo(); }
+  });
+
+  let toastTimer;
+  function toast(msg, ms = 4000) {
+    status.textContent = msg;
+    clearTimeout(toastTimer);
+    if (ms) toastTimer = setTimeout(() => (status.textContent = ""), ms);
+  }
+
+  // ---------- dialogs ----------
+  function modal(title, body, actions) {
+    const box = h("div", { class: "yi-modal", role: "dialog", "aria-modal": "true", dir: "rtl" });
+    const close = () => box.remove();
+    const panel = h("div", { class: "yi-panel" }, h("div", { class: "yi-panel-head" }, h("h2", { text: title }), h("button", { type: "button", class: "yi-x", "aria-label": "Close", onclick: close }, "✕")), body);
+    if (actions) panel.append(h("div", { class: "yi-actions" }, actions(close)));
+    box.append(panel);
+    box.addEventListener("mousedown", (e) => { if (e.target === box) close(); });
+    document.body.append(box);
+    const first = panel.querySelector("input, select, textarea");
+    if (first) setTimeout(() => first.focus(), 30);
+    return close;
+  }
+  const field = (label, input, hint) => h("label", { class: "yi-field" }, h("span", { text: label }), input, hint ? h("small", { text: hint }) : null);
+
+  // ---------- links ----------
+  function linkDialog(existing) {
+    checkpoint();
+    const a = existing || (savedRange && closest(savedRange.startContainer, "a"));
+    const url = h("input", { type: "url", dir: "ltr", placeholder: "https://", value: a ? a.getAttribute("href") || "" : "" });
+    const text = h("input", { type: "text", value: a ? a.textContent : savedRange ? savedRange.toString() : "" });
+    const blank = h("input", { type: "checkbox" });
+    if (a && a.target === "_blank") blank.checked = true;
+    const pages = h("select", { onchange: (e) => { if (e.target.value) url.value = e.target.value; } }, new Option("אדער קלויבט א בלאט אויפן זייטל", ""));
+    for (const p of B.articles || []) pages.append(new Option(p.title, p.url));
+    pages.append(new Option("נייעס", "/news"), new Option("ארטיקלען", "/articles"), new Option("היים", "/"));
+    modal(
+      a ? "טוישן דעם לינק" : "א לינק",
+      h("div", {}, field("וואו זאל עס פירן", url, "א פולער לינק, למשל https://..., אדער /news"), pages, field("דער טעקסט", text), h("label", { class: "yi-check" }, blank, " עפענען אין א נייעם טאב")),
+      (close) => [
+        a ? h("button", { type: "button", class: "yi-btn", onclick: () => { a.replaceWith(...a.childNodes); checkpoint(); close(); } }, "אוועקנעמען דעם לינק") : null,
+        h("button", { type: "button", class: "yi-btn yi-primary", onclick: () => {
+          const href = url.value.trim();
+          if (!/^(https?:\/\/|\/|mailto:|tel:|#)/i.test(href)) return toast("דער לינק דארף אנהייבן מיט https:// אדער /");
+          if (a) {
+            a.setAttribute("href", href);
+            if (text.value.trim() && text.value !== a.textContent) a.textContent = text.value;
+            setTarget(a, blank.checked);
+          } else {
+            restore();
+            const s = getSelection();
+            if (!s.rangeCount || !inRegion(s.anchorNode)) { close(); return toast("קליקט קודם אין טעקסט וואו דער לינק זאל זיין."); }
+            const r = s.getRangeAt(0);
+            const link = h("a", { href }, text.value.trim() || r.toString() || href);
+            setTarget(link, blank.checked);
+            r.deleteContents();
+            r.insertNode(link);
+            s.removeAllRanges();
+          }
+          checkpoint();
+          close();
+        } }, "גוט"),
+      ]
+    );
+  }
+  function setTarget(a, blank) {
+    if (blank) { a.target = "_blank"; a.rel = "noopener"; }
+    else { a.removeAttribute("target"); a.removeAttribute("rel"); }
+  }
+  const closest = (node, s) => (node && (node.nodeType === 1 ? node : node.parentElement)?.closest(s)) || null;
+
+  // clicks: links don't navigate while editing; pictures get selected
+  document.addEventListener("click", (e) => {
+    const a = e.target.closest("a");
+    if (a && inRegion(a)) {
+      e.preventDefault();
+      if (!e.target.closest("img")) return linkPop(a);
+    }
+    if (a && !inRegion(a) && !bar.contains(a) && !e.target.closest(".yi-modal, .yi-pop, .yi-imgbar")) {
+      // a link outside the editable parts (lists, side column)
+      if (changed() && !confirm("איר האט נישט געשפארט. ארויסגיין פון דעם בלאט?")) e.preventDefault();
+      else saving = true;
+      return;
+    }
+    const fig = e.target.closest("figure");
+    const img = e.target.closest("img");
+    if (fig && content.contains(fig) && !e.target.closest("figcaption")) {
+      if (img && img.dataset.placeholder) {
+        select(fig);
+        return pickImages((files) => files[0] && replacePicture(fig, files[0]));
+      }
+      return select(fig);
+    }
+    if (img && inRegion(img)) return select(img);
+    if (!e.target.closest(".yi-imgbar, .yi-pop, .yi-modal, .yi-bar")) { deselect(); closeLinkPop(); }
+  }, true);
+
+  let pop = null;
+  function closeLinkPop() { if (pop) pop.remove(); pop = null; }
+  function linkPop(a) {
+    closeLinkPop();
+    const r = a.getBoundingClientRect();
+    pop = h("div", { class: "yi-pop", dir: "rtl" },
+      h("span", { class: "yi-pop-url", dir: "ltr", text: a.getAttribute("href") || "" }),
+      h("button", { type: "button", class: "yi-btn", onclick: () => window.open(a.href, "_blank", "noopener") }, "עפענען"),
+      h("button", { type: "button", class: "yi-btn", onclick: () => { closeLinkPop(); linkDialog(a); } }, "טוישן"),
+      h("button", { type: "button", class: "yi-btn", onclick: () => { checkpoint(); a.replaceWith(...a.childNodes); checkpoint(); closeLinkPop(); } }, "אוועקנעמען"));
+    pop.style.top = Math.min(innerHeight - 60, r.bottom + 6) + "px";
+    pop.style.left = Math.max(8, Math.min(innerWidth - 330, r.left)) + "px";
+    document.body.append(pop);
+  }
+
+  // ---------- pictures ----------
+  function pickImages(cb, accept = "image/*") {
+    const input = h("input", { type: "file", accept, multiple: accept === "image/*", style: "display:none" });
+    input.addEventListener("change", () => { cb([...input.files]); input.remove(); });
+    document.body.append(input);
+    input.click();
+  }
+
+  async function shrink(file) {
+    const url = URL.createObjectURL(file);
+    try {
+      const pic = new Image();
+      pic.src = url;
+      await pic.decode();
+      const f = Math.min(1, 1600 / Math.max(pic.naturalWidth, pic.naturalHeight));
+      const c = document.createElement("canvas");
+      c.width = Math.max(1, Math.round(pic.naturalWidth * f));
+      c.height = Math.max(1, Math.round(pic.naturalHeight * f));
+      const ctx = c.getContext("2d");
+      ctx.drawImage(pic, 0, 0, c.width, c.height);
+      const encode = (type, q) => new Promise((res) => c.toBlob(res, type, q));
+      let blob = await encode("image/webp", 0.85);
+      let ext = "webp";
+      if (!blob || blob.type !== "image/webp") {
+        ctx.globalCompositeOperation = "destination-over";
+        ctx.fillStyle = "#fff";
+        ctx.fillRect(0, 0, c.width, c.height);
+        blob = await encode("image/jpeg", 0.85);
+        ext = "jpg";
+      }
+      return { blob, ext };
+    } finally {
+      URL.revokeObjectURL(url);
+    }
+  }
+
+  function uploadPath(name, ext, dir) {
+    const d = new Date();
+    const base = (name || "").toLowerCase().replace(/\.[a-z0-9]+$/, "").replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "").slice(0, 40) || "picture";
+    const rand = Math.random().toString(36).slice(2, 8);
+    if (dir === "fonts") return `fonts/custom/${base}-${rand}.${ext}`;
+    return `uploads/${d.getFullYear()}/${String(d.getMonth() + 1).padStart(2, "0")}/${base}-${rand}.${ext}`;
+  }
+
+  async function prepare(file) {
+    toast("גרייט צו דאס בילד...", 0);
+    const { blob, ext } = await shrink(file);
+    const id = "u" + Math.random().toString(36).slice(2, 10);
+    uploads.set(id, { blob, path: uploadPath(file.name, ext) });
+    toast("");
+    return { id, src: URL.createObjectURL(blob) };
+  }
+
+  function blockAtCaret() {
+    const s = getSelection();
+    let node = s.rangeCount && content.contains(s.anchorNode) ? s.anchorNode : savedRange && content.contains(savedRange.startContainer) ? savedRange.startContainer : null;
+    if (!node) return null;
+    let el = node.nodeType === 1 ? node : node.parentElement;
+    while (el && el.parentElement !== content && !(el.parentElement && el.parentElement.matches("section, .chapter, .intro-text, blockquote") && content.contains(el.parentElement))) el = el.parentElement;
+    return el && el !== content ? el : null;
+  }
+
+  function placeFigure(fig, where) {
+    checkpoint();
+    const at = where || blockAtCaret();
+    if (at) at.after(fig);
+    else {
+      const h1 = $("h1", content);
+      const dek = $(".dek", content);
+      (dek || h1) ? (dek || h1).after(fig) : content.prepend(fig);
+    }
+    checkpoint();
+    select(fig);
+    fig.scrollIntoView({ block: "center", behavior: "smooth" });
+  }
+
+  async function insertPicture(file, where) {
+    if (!file.type.startsWith("image/")) return;
+    const { id, src } = await prepare(file);
+    const img = h("img", { src, alt: "", "data-upload": id, draggable: "false" });
+    const fig = h("figure", { class: "pic", style: "width:100%" }, img, h("figcaption", {}, "בילד: "));
+    placeFigure(fig, where);
+  }
+
+  async function replacePicture(target, file) {
+    const img = target.tagName === "IMG" ? target : $("img", target);
+    if (!img) return;
+    checkpoint();
+    const { id, src } = await prepare(file);
+    img.src = src;
+    img.dataset.upload = id;
+    delete img.dataset.placeholder;
+    img.removeAttribute("data-placeholder");
+    checkpoint();
+    select(target);
+  }
+
+  // paste: keep the text, drop the outside formatting; pasted pictures become uploads
+  for (const r of regionList) {
+    r.addEventListener("paste", (e) => {
+      const files = [...(e.clipboardData?.files || [])].filter((f) => f.type.startsWith("image/"));
+      if (files.length && r === content) {
+        e.preventDefault();
+        files.forEach((f) => insertPicture(f));
+        return;
+      }
+      const text = e.clipboardData?.getData("text/plain");
+      if (text != null) {
+        e.preventDefault();
+        document.execCommand("insertText", false, text);
+      }
+    });
+    r.addEventListener("drop", (e) => {
+      const files = [...(e.dataTransfer?.files || [])].filter((f) => f.type.startsWith("image/"));
+      if (!files.length || r !== content) return;
+      e.preventDefault();
+      const target = dropTarget(e.clientX, e.clientY);
+      files.forEach((f) => insertPicture(f, target ? target.el : null));
+    });
+  }
+
+  // ---------- the picture toolbar ----------
+  let selected = null;
+  const imgbar = h("div", { class: "yi-imgbar", dir: "rtl", hidden: true });
+  document.body.append(imgbar);
+
+  function deselect() {
+    if (selected) selected.classList.remove("yi-sel");
+    selected = null;
+    imgbar.hidden = true;
+  }
+
+  function select(el) {
+    closeLinkPop();
+    if (selected) selected.classList.remove("yi-sel");
+    selected = el;
+    el.classList.add("yi-sel");
+    getSelection().removeAllRanges();
+    renderImgbar();
+  }
+
+  function renderImgbar() {
+    const el = selected;
+    if (!el) return;
+    const isFig = el.tagName === "FIGURE";
+    const isVideo = isFig && el.classList.contains("video");
+    const img = isFig ? $("img", el) : el;
+    const width = parseInt(el.style.width) || 100;
+    const range = h("input", { type: "range", min: 15, max: 100, step: 5, value: width, oninput: (e) => { el.style.width = e.target.value + "%"; label.textContent = e.target.value + "%"; } , onchange: checkpoint });
+    const label = h("span", { class: "yi-w", text: width + "%" });
+    const layout = (cls, w) => () => {
+      checkpoint();
+      el.classList.remove("float-start", "float-end", "center");
+      if (cls) el.classList.add(cls);
+      if (w) el.style.width = w + "%";
+      checkpoint();
+      renderImgbar();
+    };
+    const on = (c) => (c ? el.classList.contains(c) : !["float-start", "float-end", "center"].some((x) => el.classList.contains(x)));
+    const b = (text, title, fn, active) => h("button", { type: "button", class: "yi-btn" + (active ? " yi-on" : ""), title, "aria-label": title, onmousedown: (e) => e.preventDefault(), onclick: fn }, text);
+    imgbar.replaceChildren(
+      ...(isFig
+        ? [
+            h("span", { class: "yi-lab", text: "גרייס" }), range, label,
+            b("▭", "Full width", layout("", 100), on("") && width === 100),
+            b("◧ רעכטס", "Right, text goes around", layout("float-start", Math.min(width, 50)), on("float-start")),
+            b("▣ אינמיטן", "Center", layout("center", Math.min(width, 70)), on("center")),
+            b("◨ לינקס", "Left, text goes around", layout("float-end", Math.min(width, 50)), on("float-end")),
+            b("▲", "Move up", () => move(-1)),
+            b("▼", "Move down", () => move(1)),
+            dragHandle(el),
+          ]
+        : []),
+      ...(!isVideo && img ? [b("🔄 אנדער בילד", "Replace picture", () => pickImages((f) => f[0] && replacePicture(el, f[0]))), b("✎ באשרייבונג", "Picture description (for blind readers and Google)", () => altDialog(img))] : []),
+      ...(isFig && !$("figcaption", el) ? [b("+ קרעדיט", "Add credit line", () => { checkpoint(); el.append(h("figcaption", {}, "בילד: ")); checkpoint(); renderImgbar(); })] : []),
+      b("🗑", "Delete", () => { checkpoint(); el.remove(); deselect(); checkpoint(); }),
+      b("✕", "Close", deselect)
+    );
+    imgbar.hidden = false;
+  }
+
+  function altDialog(img) {
+    const input = h("input", { type: "text", value: img.getAttribute("alt") || "" });
+    modal("וואס זעט מען אויפן בילד?", field("א קורצע באשרייבונג", input, "מען זעט עס נישט, עס העלפט פאר גוגל און פאר בלינדע לייענער."), (close) => [
+      h("button", { type: "button", class: "yi-btn yi-primary", onclick: () => { checkpoint(); img.setAttribute("alt", input.value.trim()); checkpoint(); close(); } }, "גוט"),
+    ]);
+  }
+
+  // blocks a picture can be moved between
+  const BLOCKS = "p, h1, h2, h3, h4, figure, ul, ol, blockquote, aside, section > *, .intro-text > *, div.actions, hr";
+  function blocks() {
+    return $$(BLOCKS, content).filter((b) => b !== selected && !(selected && selected.contains(b)) && !(b.parentElement && b.parentElement.closest("figure, li")));
+  }
+  function move(dir) {
+    const el = selected;
+    checkpoint();
+    const list = $$(BLOCKS, content).filter((b) => !el.contains(b) && b !== el && !b.closest("figure, li"));
+    const all = [...list, el].sort((a, b) => (a.compareDocumentPosition(b) & Node.DOCUMENT_POSITION_FOLLOWING ? -1 : 1));
+    const i = all.indexOf(el);
+    const other = all[i + dir];
+    if (!other) return;
+    if (dir < 0) other.before(el);
+    else other.after(el);
+    checkpoint();
+    el.scrollIntoView({ block: "nearest", behavior: "smooth" });
+  }
+
+  function dropTarget(x, y) {
+    let best = null;
+    for (const b of blocks()) {
+      const r = b.getBoundingClientRect();
+      if (!r.height) continue;
+      if (y >= r.top && y <= r.bottom && x >= r.left - 40 && x <= r.right + 40) {
+        if (!best || b.contains(best.el) === false) best = { el: b, after: y > r.top + r.height / 2 };
+      }
+    }
+    if (best) return best;
+    // nearest one above or below
+    let dist = Infinity;
+    for (const b of blocks()) {
+      const r = b.getBoundingClientRect();
+      if (!r.height) continue;
+      const d = Math.min(Math.abs(y - r.top), Math.abs(y - r.bottom));
+      if (d < dist) { dist = d; best = { el: b, after: y > r.top + r.height / 2 }; }
+    }
+    return best;
+  }
+
+  function dragHandle(el) {
+    const handle = h("button", { type: "button", class: "yi-btn yi-drag", title: "Drag to move (hold and pull)", "aria-label": "Drag to move" }, "✥ שלעפן");
+    handle.addEventListener("pointerdown", (e) => {
+      e.preventDefault();
+      checkpoint();
+      handle.setPointerCapture(e.pointerId);
+      const line = h("div", { class: "yi-dropline" });
+      document.body.append(line);
+      const ghost = h("div", { class: "yi-ghost" }, "🖼");
+      document.body.append(ghost);
+      let target = null;
+      const moveTo = (ev) => {
+        ghost.style.top = ev.clientY + 8 + "px";
+        ghost.style.left = ev.clientX + 8 + "px";
+        target = dropTarget(ev.clientX, ev.clientY);
+        if (target) {
+          const r = target.el.getBoundingClientRect();
+          line.style.top = (target.after ? r.bottom : r.top) + scrollY - 2 + "px";
+          line.style.left = r.left + scrollX + "px";
+          line.style.width = r.width + "px";
+          line.hidden = false;
+        } else line.hidden = true;
+        if (ev.clientY < 90) scrollBy(0, -14);
+        else if (ev.clientY > innerHeight - 60) scrollBy(0, 14);
+      };
+      const up = () => {
+        handle.removeEventListener("pointermove", moveTo);
+        line.remove();
+        ghost.remove();
+        if (target) {
+          if (target.after) target.el.after(el);
+          else target.el.before(el);
+          checkpoint();
+          select(el);
+        }
+      };
+      handle.addEventListener("pointermove", moveTo);
+      handle.addEventListener("pointerup", up, { once: true });
+      handle.addEventListener("pointercancel", up, { once: true });
+    });
+    return handle;
+  }
+
+  // ---------- video ----------
+  function videoDialog() {
+    checkpoint();
+    const url = h("input", { type: "url", dir: "ltr", placeholder: "https://www.youtube.com/watch?v=..." });
+    modal("א ווידעא", field("א לינק פון YouTube אדער Vimeo", url), (close) => [
+      h("button", { type: "button", class: "yi-btn yi-primary", onclick: () => {
+        const src = embedUrl(url.value.trim());
+        if (!src) return toast("דאס איז נישט קיין YouTube אדער Vimeo לינק.");
+        const fig = h("figure", { class: "pic video", style: "width:100%" }, h("div", { class: "frame" }, h("iframe", { src, title: "video", loading: "lazy", allowfullscreen: true, allow: "accelerometer; encrypted-media; gyroscope; picture-in-picture; fullscreen" })), h("figcaption", {}, ""));
+        close();
+        placeFigure(fig);
+      } }, "אריינלייגן"),
+    ]);
+  }
+  function embedUrl(u) {
+    let m = /(?:youtube\.com\/(?:watch\?(?:.*&)?v=|shorts\/|embed\/|live\/)|youtu\.be\/)([\w-]{6,})/.exec(u);
+    if (m) return "https://www.youtube-nocookie.com/embed/" + m[1];
+    m = /vimeo\.com\/(?:video\/)?(\d+)/.exec(u);
+    if (m) return "https://player.vimeo.com/video/" + m[1];
+    return "";
+  }
+
+  // ---------- page settings ----------
+  function pagePanel() {
+    const rows = [h("p", { class: "yi-muted" }, "דער לינק פון דעם בלאט: ", h("span", { dir: "ltr", text: "yidisrael.com" + pageUrl }))];
+    let date, article;
+    if (meta.type === "news") {
+      date = h("input", { type: "date", value: meta.date || "" });
+      article = h("select", {}, new Option("— קיינער —", ""));
+      for (const a of B.articles || []) article.append(new Option(a.title, a.url));
+      article.value = meta.article || "";
+      rows.push(field("דאטום", date), field("א ארטיקל וואס ערקלערט די נייעס", article, "ער ווייזט זיך אונטער די נייעס מיט \"לייען מער\"."));
+    } else {
+      rows.push(h("p", { class: "yi-muted" }, "דער טיטל און די ערשטע שורה פונעם בלאט ווייזן זיך אויך אין די ליסטעס און אויף וואטסעפ."));
+    }
+    if (meta.draft) rows.push(h("p", { class: "yi-muted" }, "דער בלאט איז נאך נישט ארויסגעגעבן. ביים שפארן קענט איר אים ארויסגעבן."));
+    modal("דער בלאט", h("div", {}, rows), (close) => [
+      h("button", { type: "button", class: "yi-btn yi-primary", onclick: () => {
+        if (date) { meta.date = date.value || meta.date; }
+        if (article) { if (article.value) meta.article = article.value; else delete meta.article; }
+        metaDirty = true;
+        refreshDirty();
+        close();
+        toast("גוט. עס ווערט געשפארט ווען איר דריקט שפארן.");
+      } }, "גוט"),
+    ]);
+  }
+
+  // ---------- colors and fonts ----------
+  const COLOR_LABELS = { paper: "הינטערגרונט", surface: "קעסטלעך", ink: "טעקסט", muted: "גרויער טעקסט", heading: "קעפלעך", accent: "צירונג (שטריכן)", link: "לינקס", line: "ליניעס" };
+  async function loadTheme() {
+    if (theme) return theme;
+    const css = await (await fetch("/site/theme.css", { cache: "no-store" })).text();
+    const m = /\/\*theme (\{[\s\S]*?\}) \*\//.exec(css);
+    theme = m ? JSON.parse(m[1]) : null;
+    if (!theme) throw new Error("no theme");
+    theme.customFonts = theme.customFonts || [];
+    fillFonts();
+    return theme;
+  }
+  loadTheme().catch(() => {});
+  fillFonts();
+
+  function previewTheme() {
+    if (!theme) return;
+    let st = $("#yi-theme-live");
+    if (!st) { st = h("style", { id: "yi-theme-live" }); document.head.append(st); }
+    const vars = (c) => Object.entries(c).map(([k, v]) => `--${k}:${v};`).join("");
+    const faces = theme.customFonts.filter((f) => f.preview).map((f) => `@font-face{font-family:"${f.name}";src:url("${f.preview}");font-weight:${f.weight}}`).join("");
+    const stack = (n) => `"${n}", "Heebo", Arial, sans-serif`;
+    st.textContent = `${faces}:root{--font-body:${stack(theme.bodyFont)};--font-head:${stack(theme.headingFont)};--text-size:${theme.textSize}px;--heading-weight:${theme.headingWeight};${vars(theme.light)}}:root[data-theme="dark"]{${vars(theme.dark)}}`;
+  }
+
+  async function designPanel() {
+    try { await loadTheme(); } catch { return toast("קען נישט לאדן די קאלירן. פרובירט נאכאמאל."); }
+    const before = JSON.stringify(theme);
+    const change = () => { themeDirty = true; previewTheme(); refreshDirty(); };
+    const colorRow = (mode) =>
+      h("div", { class: "yi-colors" }, h("h3", { text: mode === "light" ? "ליכטיג ☀" : "טונקל ☾" }),
+        ...Object.keys(COLOR_LABELS).map((k) => field(COLOR_LABELS[k], h("input", { type: "color", value: theme[mode][k], oninput: (e) => { theme[mode][k] = e.target.value; change(); } }))),
+        h("button", { type: "button", class: "yi-btn", onclick: () => { document.documentElement.setAttribute("data-theme", mode); } }, "ווייז מיר"));
+    const fontSel = (key) => {
+      const s = h("select", { onchange: (e) => { theme[key] = e.target.value; change(); } });
+      for (const f of fonts()) s.append(new Option(f, f));
+      s.value = theme[key];
+      return s;
+    };
+    const size = h("input", { type: "range", min: 14, max: 24, step: 1, value: theme.textSize, oninput: (e) => { theme.textSize = Number(e.target.value); change(); } });
+    const weight = h("select", { onchange: (e) => { theme.headingWeight = Number(e.target.value); change(); } }, ...[[300, "דין"], [400, "נארמאל"], [600, "האלב פעט"], [700, "פעט"], [800, "גאר פעט"]].map(([v, l]) => new Option(l, v)));
+    weight.value = String(theme.headingWeight);
+    const uploadFont = h("button", { type: "button", class: "yi-btn", onclick: () => pickImages(async (files) => {
+      const f = files[0];
+      if (!f) return;
+      const ext = (f.name.split(".").pop() || "").toLowerCase();
+      if (!["woff2", "woff", "otf", "ttf"].includes(ext)) return toast("א פאנט טעקע דארף זיין woff2, woff, otf אדער ttf.");
+      if (f.size > 4_000_000) return toast("דער פאנט איז צו גרויס.");
+      const name = (prompt("א נאמען פארן פאנט:", f.name.replace(/\.[^.]+$/, "")) || "").trim().replace(/[^\p{L}\p{N} ._-]/gu, "").slice(0, 60);
+      if (!name) return;
+      const id = "f" + Math.random().toString(36).slice(2, 10);
+      const path = uploadPath(f.name, ext, "fonts");
+      uploads.set(id, { blob: f, path, font: true });
+      theme.customFonts = theme.customFonts.filter((c) => c.name !== name);
+      theme.customFonts.push({ name, file: "/" + path, weight: 400, preview: URL.createObjectURL(f), upload: id });
+      change();
+      close();
+      designPanel();
+    }, ".woff2,.woff,.otf,.ttf") }, "⬆ נייער פאנט");
+    const close = modal("קאלירן און פאנטן פאר׳ן גאנצן זייטל",
+      h("div", { class: "yi-design" },
+        h("div", { class: "yi-grid2" }, field("פאנט פאר קעפלעך", fontSel("headingFont")), field("פאנט פאר טעקסט", fontSel("bodyFont")), field("גרייס פונעם טעקסט", size), field("ווי פעט די קעפלעך", weight)),
+        uploadFont,
+        h("div", { class: "yi-grid2" }, colorRow("light"), colorRow("dark"))),
+      (c) => [
+        h("button", { type: "button", class: "yi-btn", onclick: () => { theme = JSON.parse(before); themeDirty = before !== JSON.stringify(theme) && themeDirty; previewTheme(); c(); } }, "צוריק ווי פריער"),
+        h("button", { type: "button", class: "yi-btn yi-primary", onclick: () => { c(); if (themeDirty) toast("גוט. עס ווערט געשפארט ווען איר דריקט שפארן."); } }, "גוט"),
+      ]);
+  }
+
+  // ---------- new page ----------
+  function newPageDialog() {
+    if (B.mode === "try") return toast("אין דער פרובע קען מען נאך נישט מאכן נייע בלעטער.");
+    const type = h("select", {}, new Option("נייעס", "news"), new Option("ארטיקל", "article"));
+    const slug = h("input", { type: "text", dir: "ltr", placeholder: "e.g. herzog-meeting" });
+    modal("א נייער בלאט", h("div", {}, field("וואס פאר א בלאט", type), field("א קורצער נאמען אין ענגליש פארן לינק (נישט מוז)", slug, "עס ווערט א טייל פונעם לינק, למשל yidisrael.com/news/herzog-meeting-2026-11-30")), (close) => [
+      h("button", { type: "button", class: "yi-btn yi-primary", onclick: async () => {
+        if (changed() && !confirm("איר האט נישט געשפארט דעם בלאט. ווייטער גיין?")) return;
+        close();
+        toast("מאכט דעם נייעם בלאט...", 0);
+        try {
+          const r = await api("/api/new", { type: type.value, slug: slug.value });
+          saving = true;
+          location.href = "/edit/open?path=" + encodeURIComponent(r.path);
+        } catch (err) { toast(err.message, 9000); }
+      } }, "מאכן"),
+    ]);
+  }
+
+  // ---------- saving ----------
+  async function api(url, body) {
+    const res = await fetch(url, { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify(body), credentials: "same-origin" });
+    let data = {};
+    try { data = await res.json(); } catch {}
+    if (!res.ok) throw new Error(data.error || "עפעס איז נישט געגאנגען (" + res.status + ").");
+    return data;
+  }
+
+  const toBase64 = (blob) => new Promise((res, rej) => {
+    const r = new FileReader();
+    r.onload = () => res(String(r.result).split(",")[1]);
+    r.onerror = rej;
+    r.readAsDataURL(blob);
+  });
+
+  function cleanRegion(region) {
+    const copy = region.cloneNode(true);
+    for (const el of $$(".yi-sel", copy)) el.classList.remove("yi-sel");
+    for (const img of $$("img[data-placeholder]", copy)) (img.closest("figure") || img).remove();
+    for (const el of $$("[draggable]", copy)) el.removeAttribute("draggable");
+    for (const el of $$("[contenteditable]", copy)) el.removeAttribute("contenteditable");
+    for (const el of $$("font", copy)) el.replaceWith(...el.childNodes);
+    for (const sp of $$("span", copy)) if (!sp.attributes.length) sp.replaceWith(...sp.childNodes);
+    const used = new Set();
+    for (const img of $$("img[data-upload]", copy)) {
+      const u = uploads.get(img.dataset.upload);
+      if (u) { img.setAttribute("src", "/" + u.path); used.add(img.dataset.upload); }
+      img.removeAttribute("data-upload");
+    }
+    for (const n of [...copy.childNodes]) if (n.nodeType === 8) n.remove();
+    return { html: copy.innerHTML.replace(/\/edit\/raw\//g, "/").trim(), used };
+  }
+
+  function askPublish() {
+    return new Promise((resolve) => {
+      const close = modal("ארויסגעבן?", h("p", {}, "דער בלאט איז נאך נישט ארויסגעגעבן. ווען איר גיט אים ארויס, ווייזט ער זיך אין די ליסטעס פון נייעס און ארטיקלען."), (c) => [
+        h("button", { type: "button", class: "yi-btn", onclick: () => { c(); resolve(false); } }, "נאר שפארן, נאך נישט ארויסגעבן"),
+        h("button", { type: "button", class: "yi-btn yi-primary", onclick: () => { c(); resolve(true); } }, "ארויסגעבן"),
+      ]);
+      void close;
+    });
+  }
+
+  async function save() {
+    if (saving) return;
+    checkpoint();
+    if (B.mode === "try") return toast("דאס איז א פרובע, דעריבער ווערט נישט געשפארט. ווען דער עדיטאר איז אויפגעשטעלט, שפארט מען אויף yidisrael.com/edit.", 9000);
+    let publish = false;
+    if (meta.draft) publish = await askPublish();
+    saving = true;
+    saveBtn.disabled = true;
+    toast("שפארט...", 0);
+    try {
+      const body = { path: B.path, sha: B.sha };
+      const c = cleanRegion(content);
+      body.content = c.html;
+      const used = new Set(c.used);
+      const now = state();
+      const idx = regionList.indexOf(header);
+      if (header && now[idx] !== initial[idx]) { const r = cleanRegion(header); body.header = r.html; r.used.forEach((u) => used.add(u)); }
+      const fdx = regionList.indexOf(footer);
+      if (footer && now[fdx] !== initial[fdx]) { const r = cleanRegion(footer); body.footer = r.html; r.used.forEach((u) => used.add(u)); }
+      if (metaDirty) body.meta = { date: meta.date || "", article: meta.article || "" };
+      if (themeDirty && theme) {
+        body.theme = { ...theme, customFonts: theme.customFonts.map(({ name, file, weight }) => ({ name, file, weight })) };
+        for (const f of theme.customFonts) if (f.upload) used.add(f.upload);
+      }
+      if (publish) body.publish = true;
+      body.files = [];
+      for (const id of used) {
+        const u = uploads.get(id);
+        if (u) body.files.push({ path: u.path, data: await toBase64(u.blob) });
+      }
+      const r = await api("/api/save", body);
+      B.sha = r.sha || B.sha;
+      // pictures are in GitHub now; show them from there until the site is rebuilt
+      for (const img of $$("img[data-upload]")) {
+        const u = uploads.get(img.dataset.upload);
+        if (u && used.has(img.dataset.upload)) { img.src = "/edit/raw/" + u.path; img.removeAttribute("data-upload"); }
+      }
+      for (const id of used) uploads.delete(id);
+      if (theme) for (const f of theme.customFonts) delete f.upload;
+      if (publish) { delete meta.draft; $$(".yi-draft").forEach((e) => e.remove()); fitBar(); }
+      const s = state();
+      regionList.forEach((_, i) => (initial[i] = s[i]));
+      themeDirty = false;
+      metaDirty = false;
+      refreshDirty();
+      toast(r.draft ? "✓ געשפארט (נאך נישט ארויסגעגעבן)." : "✓ געשפארט. אין א מינוט אדער צוויי ווייזט עס זיך אויפן זייטל.", 12000);
+    } catch (err) {
+      toast("✗ " + err.message, 15000);
+    } finally {
+      saving = false;
+      saveBtn.disabled = false;
+    }
+  }
+
+  function exit() {
+    if (changed() && !confirm("איר האט נישט געשפארט. ארויסגיין אן שפארן?")) return;
+    saving = true;
+    location.href = pageUrl;
+  }
+})();
