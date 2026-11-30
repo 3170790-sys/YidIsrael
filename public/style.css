@@ -262,3 +262,21 @@ figure { margin: 0; }
   .site-search input { width: 100%; flex: 1; }
   .mast-inner { flex-wrap: wrap; }
 }
+
+/* home page banner: the picture runs across the whole top, the name and text sit on its white part */
+.home-intro:has(.hero-pic) { position: relative; display: flex; align-items: center; min-height: clamp(300px, 31vw, 440px); padding: 28px 0; margin-bottom: 30px; border-bottom: 0; border-radius: 12px; overflow: hidden; background: #fff; }
+.home-intro .hero-pic { position: absolute !important; inset: 0; margin: 0 !important; width: 100% !important; height: 100%; }
+.home-intro .hero-pic img { width: 100%; height: 100%; max-height: none; aspect-ratio: auto; object-fit: cover; object-position: left center; border-radius: 0; }
+.home-intro .hero-pic figcaption { display: none; }
+.home-intro:has(.hero-pic) .intro-text { position: relative; z-index: 1; width: 42%; margin-inline-start: 3%; }
+.home-intro:has(.hero-pic) h1 { color: #1538b0; margin: 0; line-height: 1.05; }
+.home-intro:has(.hero-pic) .dek { color: #33415e; margin-top: 14px; }
+.home-intro:has(.hero-pic) .actions a { border-color: #1538b0; color: #1538b0; background: #fff; }
+.home-intro:has(.hero-pic) .actions a:first-child { background: #1538b0; color: #fff; }
+@media (max-width: 860px) {
+  /* on a phone: the picture on top showing the people, the text under it */
+  .home-intro:has(.hero-pic) { display: block; min-height: 0; padding: 0 0 20px; border-radius: 10px; }
+  .home-intro .hero-pic { position: static !important; height: auto; }
+  .home-intro .hero-pic img { aspect-ratio: 16 / 10; height: auto; object-position: 0% center; }
+  .home-intro:has(.hero-pic) .intro-text { width: auto; margin: 0; padding: 16px 18px 0; }
+}
