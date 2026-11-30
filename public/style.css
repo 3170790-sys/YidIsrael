@@ -192,7 +192,7 @@ figure { margin: 0; }
 .footer { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px 20px; padding-block: 20px 30px; font-size: .9rem; }
 
 @media (max-width: 1020px) {
-  .layout { grid-template-columns: 1fr; gap: 30px; }
+  .layout { grid-template-columns: minmax(0, 1fr); gap: 30px; }
   .side { position: static; }
   .ngrid-wide, .agrid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
@@ -302,10 +302,11 @@ figure { margin: 0; }
 .hbar.is-key .hbar-label { color: var(--heading); }
 .vbars { display: flex; direction: ltr; align-items: flex-end; gap: 3px; height: 210px; padding-top: 6px; }
 .vbar { flex: 1 1 0; min-width: 0; height: 100%; display: flex; flex-direction: column; justify-content: flex-end; align-items: center; }
+.vbar-col { flex: 1 1 auto; min-height: 0; width: 100%; display: flex; flex-direction: column; justify-content: flex-end; align-items: center; }
 .vbar-val { font-size: .6rem; font-weight: 700; color: var(--ink); margin-bottom: 2px; writing-mode: vertical-rl; transform: rotate(180deg); white-space: nowrap; }
 .vbar-fill { display: block; width: 100%; min-height: 2px; border-radius: 3px 3px 0 0; background: var(--heading); opacity: .8; }
 .vbar.is-key .vbar-fill { background: var(--accent); opacity: 1; }
-.vbar-year { font-size: .62rem; color: var(--muted); margin-top: 4px; writing-mode: vertical-rl; transform: rotate(180deg); white-space: nowrap; height: 3.6em; }
+.vbar-year { font-size: .62rem; color: var(--muted); margin-top: 4px; writing-mode: vertical-rl; transform: rotate(180deg); white-space: nowrap; height: 3.4em; flex: none; }
 .stack-wrap { position: relative; padding-top: 22px; }
 .stack { display: flex; height: 46px; border-radius: 6px; overflow: hidden; }
 .stack > span { display: flex; align-items: center; justify-content: center; color: #fff; font-weight: 700; font-size: .95rem; white-space: nowrap; overflow: hidden; }
