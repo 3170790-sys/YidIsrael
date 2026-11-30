@@ -334,7 +334,7 @@ async function openPage(request, env) {
     folders: manifest.filter((p) => p.type === "folder").map((p) => ({ url: p.url, title: p.title, articles: p.articles || [] })),
     fonts: Object.keys(FONTS),
   };
-  const inject = `<link rel="stylesheet" href="/editor/editor.css"><script>window.YI_EDIT=${JSON.stringify(boot).replace(/</g, "\\u003c")};</script><script src="/editor/editor.js" defer></script><meta name="robots" content="noindex">`;
+  const inject = `<link rel="stylesheet" href="/editor/editor.css?v=2026113001"><script>window.YI_EDIT=${JSON.stringify(boot).replace(/</g, "\\u003c")};</script><script src="/editor/editor.js?v=2026113001" defer></script><meta name="robots" content="noindex">`;
   html = html.replace("</head>", inject + "</head>");
   return new Response(html, { headers: { "content-type": "text/html; charset=utf-8", "cache-control": "no-store", "x-robots-tag": "noindex" } });
 }

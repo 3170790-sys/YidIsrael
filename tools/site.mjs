@@ -248,7 +248,7 @@ export function parseTheme(css) {
 
 // ---- cleaning HTML that comes from the editor ------------------------------
 
-const VIDEO_SRC = /^https:\/\/(www\.youtube-nocookie\.com\/embed\/|www\.youtube\.com\/embed\/|player\.vimeo\.com\/video\/)[\w-]+(\?[\w=&;.-]*)?$/;
+const VIDEO_SRC = /^https:\/\/(www\.youtube-nocookie\.com\/embed\/[\w-]+|www\.youtube\.com\/embed\/[\w-]+|player\.vimeo\.com\/video\/\d+|drive\.google\.com\/file\/d\/[\w-]+\/preview)(\?[\w=&;.-]*)?$/;
 
 export function cleanHtml(html) {
   let s = String(html || "");
@@ -258,7 +258,7 @@ export function cleanHtml(html) {
   s = s.replace(/<iframe\b[^>]*>(?:\s*<\/iframe\s*>)?/gi, (tag) => {
     const src = attr(tag, "src");
     if (!VIDEO_SRC.test(src)) return "";
-    return `<iframe src="${esc(src)}" title="${esc(attr(tag, "title") || "video")}" loading="lazy" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture; fullscreen" allowfullscreen></iframe>`;
+    return `<iframe src="${esc(src)}" title="${esc(attr(tag, "title") || "video")}" loading="lazy" allow="autoplay; accelerometer; encrypted-media; gyroscope; picture-in-picture; fullscreen" allowfullscreen></iframe>`;
   });
   s = s.replace(/<([a-z][a-z0-9]*)\b([^>]*)>/gi, (all, tag, rest) => {
     if (tag.toLowerCase() === "iframe") return all;

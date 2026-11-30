@@ -716,22 +716,40 @@
   // ---------- video ----------
   function videoDialog() {
     checkpoint();
-    const url = h("input", { type: "url", dir: "ltr", placeholder: "https://www.youtube.com/watch?v=..." });
-    modal("Add a video", field("YouTube or Vimeo link", url), (close) => [
+    const url = h("input", { type: "text", dir: "ltr", placeholder: "Paste a YouTube, Vimeo or Google Drive link" });
+    const tip = h("p", { class: "yi-muted" }, "Google Drive: in Drive, tap Share, set General access to \"Anyone with the link\", then Copy link and paste it here. Otherwise readers can't play it.");
+    modal("Add a video", h("div", {}, field("YouTube, Vimeo or Google Drive link", url), tip), (close) => [
       h("button", { type: "button", class: "yi-btn yi-primary", onclick: () => {
         const src = embedUrl(url.value.trim());
-        if (!src) return toast("That is not a YouTube or Vimeo link.");
-        const fig = h("figure", { class: "pic video", style: "width:100%" }, h("div", { class: "frame" }, h("iframe", { src, title: "video", loading: "lazy", allowfullscreen: true, allow: "accelerometer; encrypted-media; gyroscope; picture-in-picture; fullscreen" })), h("figcaption", {}, ""));
+        if (!src) return toast("That is not a YouTube, Vimeo or Google Drive video link.");
+        const fig = h("figure", { class: "pic video", style: "width:100%" }, h("div", { class: "frame" }, h("iframe", { src, title: "video", loading: "lazy", allowfullscreen: true, allow: "autoplay; accelerometer; encrypted-media; gyroscope; picture-in-picture; fullscreen" })), h("figcaption", {}, ""));
         close();
         placeFigure(fig);
       } }, "Insert"),
     ]);
   }
   function embedUrl(u) {
+    // a pasted embed code: take the link out of it
+    const code = /\ssrc\s*=\s*["']([^"']+)["']/i.exec(u);
+    if (code) u = code[1].replace(/&amp;/g, "&");
     let m = /(?:youtube\.com\/(?:watch\?(?:.*&)?v=|shorts\/|embed\/|live\/)|youtu\.be\/)([\w-]{6,})/.exec(u);
     if (m) return "https://www.youtube-nocookie.com/embed/" + m[1];
-    m = /vimeo\.com\/(?:video\/)?(\d+)/.exec(u);
-    if (m) return "https://player.vimeo.com/video/" + m[1];
+    // Vimeo: vimeo.com/ID, vimeo.com/ID/HASH (unlisted), player.vimeo.com/video/ID?h=HASH,
+    // vimeo.com/channels/x/ID, vimeo.com/showcase/x/video/ID, vimeo.com/manage/videos/ID ...
+    if (/(^|[\/.])vimeo\.com\//i.test(u)) {
+      const path = u.replace(/^[a-z]+:\/\//i, "").replace(/^[^\/]*/, "").split(/[?#]/)[0];
+      const parts = path.split("/").filter(Boolean);
+      const v = parts.findIndex((p) => /^videos?$/i.test(p) && /^\d{3,}$/.test(parts[parts.indexOf(p) + 1] || ""));
+      const i = v >= 0 && /^\d{3,}$/.test(parts[v + 1] || "") ? v + 1 : parts.findIndex((p) => /^\d{3,}$/.test(p));
+      if (i >= 0) {
+        const hm = /[?&]h=([0-9a-f]{6,})/i.exec(u);
+        const hash = hm ? hm[1] : /^[0-9a-f]{6,}$/i.test(parts[i + 1] || "") ? parts[i + 1] : "";
+        return "https://player.vimeo.com/video/" + parts[i] + (hash ? "?h=" + hash : "");
+      }
+    }
+    // Google Drive: drive.google.com/file/d/ID/view, .../open?id=ID, .../uc?id=ID
+    m = /(?:drive|docs)\.google\.com\/(?:a\/[^\/]+\/)?(?:file\/d\/|(?:open|uc)\?(?:.*&)?id=)([\w-]{10,})/.exec(u);
+    if (m) return "https://drive.google.com/file/d/" + m[1] + "/preview";
     return "";
   }
 
