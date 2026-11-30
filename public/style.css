@@ -353,6 +353,13 @@ ol.steps li { margin-bottom: .55em; }
 .fcard a { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); color: inherit; text-decoration: none; }
 .fcard .thumb { aspect-ratio: auto; min-height: 220px; height: 100%; }
 .fcard-text { display: flex; flex-direction: column; gap: 6px; padding: 20px 22px; align-self: center; }
+/* the first folder is big; the others two in a row */
+.fgrid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.fcard:first-child { grid-column: 1 / -1; }
+.fcard:not(:first-child) a { grid-template-columns: 1fr; align-content: start; }
+.fcard:not(:first-child) .thumb { min-height: 0; aspect-ratio: 16 / 9; }
+.fcard:not(:first-child) .fcard-text { align-self: start; padding: 14px 16px 18px; }
+.fcard:not(:first-child) h3 { font-size: calc(1.35rem * var(--head-scale, 1)); }
 .fcard-label { display: inline-flex; align-items: center; gap: 6px; font-size: .85rem; font-weight: 700; color: var(--heading); }
 .fcard h3 { font-size: calc(clamp(1.4rem, 2.4vw, 2rem) * var(--head-scale, 1)); margin: 0; }
 .fcard p { color: var(--muted); font-size: .95rem; margin: 0; }
@@ -418,6 +425,7 @@ ol.steps li { margin-bottom: .55em; }
 .read-mark.is-read .rm-off { display: none; }
 .read-mark.is-read .rm-box::before { content: "✓"; }
 @media (max-width: 700px) {
+  .fgrid { grid-template-columns: 1fr; }
   .fcard a { grid-template-columns: 1fr; }
   .fcard .thumb { min-height: 0; aspect-ratio: 16 / 9; }
   .fcard-text { padding: 14px 16px 18px; }

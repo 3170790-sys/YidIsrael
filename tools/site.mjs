@@ -140,8 +140,8 @@ export function sortManifest(list) {
 export const newsOf = (manifest) => manifest.filter((p) => p.type === "news" && !p.draft && !p.flash).sort(byNewest);
 export const flashOf = (manifest) => manifest.filter((p) => p.type === "news" && !p.draft && p.flash).sort(byNewest);
 export const articlesOf = (manifest) => manifest.filter((p) => p.type === "article" && !p.draft).sort((a, b) => (a.n || 0) - (b.n || 0) || a.path.localeCompare(b.path));
-// folders: newest folder first
-export const foldersOf = (manifest) => manifest.filter((p) => p.type === "folder" && !p.draft).sort((a, b) => (b.n || 0) - (a.n || 0) || a.path.localeCompare(b.path));
+// folders, in order of n (folder 1 first)
+export const foldersOf = (manifest) => manifest.filter((p) => p.type === "folder" && !p.draft).sort((a, b) => (a.n || 0) - (b.n || 0) || a.path.localeCompare(b.path));
 // the articles of one folder, in its order (drafts left out, except the page being shown)
 export const folderMembers = (folder, manifest, path = "") =>
   (folder.articles || []).map((u) => manifest.find((p) => p.url === u && p.type === "article")).filter((p) => p && (!p.draft || p.path === path));

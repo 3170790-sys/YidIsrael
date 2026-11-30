@@ -696,6 +696,59 @@
   "flash": false
  },
  {
+  "path": "folders/draft.html",
+  "url": "/folders/draft",
+  "type": "folder",
+  "title": "חרדים און דער גיוס",
+  "dek": "די געזעצן, די באשלוסן פון בג״ץ און די מעצרים פון ישיבה בחורים.",
+  "date": "",
+  "n": 5,
+  "image": "/uploads/2026/11/8763c720-13a9-11f1-9bd7-9d3f1359afb4-h53-ztpyz1.webp",
+  "imageAlt": "",
+  "article": "",
+  "articles": [
+   "/draft"
+  ],
+  "draft": false,
+  "flash": false
+ },
+ {
+  "path": "folders/courts.html",
+  "url": "/folders/courts",
+  "type": "folder",
+  "title": "בג״ץ און די געריכטן",
+  "dek": "וואס דער העכסטער געריכט טוט, און די גרויסע משפטים וואס קומען ארויף אין די נייעס.",
+  "date": "",
+  "n": 4,
+  "image": "/assets/jerusalem.jpg",
+  "imageAlt": "א בליק אויף ירושלים פונעם העכסטן געריכט",
+  "article": "",
+  "articles": [
+   "/courts",
+   "/netanyahu"
+  ],
+  "draft": false,
+  "flash": false
+ },
+ {
+  "path": "folders/how-israel-works.html",
+  "url": "/folders/how-israel-works",
+  "type": "folder",
+  "title": "ווי אזוי ארבעט מדינת ישראל",
+  "dek": "ווי אזוי די כנסת, די רעגירונג און די אנדערע טיילן פון מדינת ישראל ארבעטן.",
+  "date": "",
+  "n": 3,
+  "image": "/assets/knesset.jpg",
+  "imageAlt": "דער בנין פון דער כנסת אין ירושלים",
+  "article": "",
+  "articles": [
+   "/knesset",
+   "/government"
+  ],
+  "draft": false,
+  "flash": false
+ },
+ {
   "path": "folders/elections-2026.html",
   "url": "/folders/elections-2026",
   "type": "folder",
