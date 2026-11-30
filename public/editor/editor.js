@@ -800,12 +800,16 @@
       );
     }
     add.addEventListener("change", () => { if (add.value) { list.push(add.value); draw(); } });
+    const notDone = h("input", { type: "checkbox" });
+    notDone.checked = !!meta.inProgress;
     draw();
     modal("Folder articles",
-      h("div", {}, h("p", { class: "yi-muted" }, "Readers see the articles in this order. Number 1 is read first."), rowsBox, field("Add an article", add, "It goes at the end. Move it up with ↑.")),
+      h("div", {}, h("p", { class: "yi-muted" }, "Readers see the articles in this order. Number 1 is read first."), rowsBox, field("Add an article", add, "It goes at the end. Move it up with ↑."),
+        h("label", { class: "yi-check" }, notDone, ' Not done yet (shows "נאך נישט פארטיג", because more articles are coming). Untick it when the folder is done.')),
       (close) => [
         h("button", { type: "button", class: "yi-btn yi-primary", onclick: () => {
           meta.articles = list;
+          if (notDone.checked) meta.inProgress = true; else delete meta.inProgress;
           metaDirty = true;
           refreshDirty();
           close();
@@ -990,7 +994,7 @@
       if (header && now[idx] !== initial[idx]) { const r = cleanRegion(header); body.header = r.html; r.used.forEach((u) => used.add(u)); }
       const fdx = regionList.indexOf(footer);
       if (footer && now[fdx] !== initial[fdx]) { const r = cleanRegion(footer); body.footer = r.html; r.used.forEach((u) => used.add(u)); }
-      if (metaDirty) body.meta = { date: meta.date || "", article: meta.article || "", flash: !!meta.flash, ...(meta.type === "folder" ? { articles: meta.articles || [] } : {}) };
+      if (metaDirty) body.meta = { date: meta.date || "", article: meta.article || "", flash: !!meta.flash, ...(meta.type === "folder" ? { articles: meta.articles || [], inProgress: !!meta.inProgress } : {}) };
       if (themeDirty && theme) {
         body.theme = { ...theme, customFonts: theme.customFonts.map(({ name, file, weight }) => ({ name, file, weight })) };
         for (const f of theme.customFonts) if (f.upload) used.add(f.upload);

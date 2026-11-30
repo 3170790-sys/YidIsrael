@@ -709,6 +709,7 @@
   "articles": [
    "/draft"
   ],
+  "inProgress": true,
   "draft": false,
   "flash": false
  },
@@ -727,6 +728,7 @@
    "/courts",
    "/netanyahu"
   ],
+  "inProgress": true,
   "draft": false,
   "flash": false
  },
@@ -745,6 +747,7 @@
    "/knesset",
    "/government"
   ],
+  "inProgress": true,
   "draft": false,
   "flash": false
  },

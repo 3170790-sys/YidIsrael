@@ -428,6 +428,11 @@ async function save(request, env) {
     const known = new Set(oldManifest.filter((p) => p.type === "article").map((p) => p.url));
     meta.articles = folderUrls(m.articles).filter((u) => known.has(u));
   }
+  // "not done yet": more articles are still coming to this folder
+  if (meta.type === "folder" && typeof m.inProgress === "boolean") {
+    if (m.inProgress) meta.inProgress = true;
+    else delete meta.inProgress;
+  }
   if (body.publish) delete meta.draft;
 
   const content = typeof body.content === "string" ? cleanHtml(fixRaw(body.content)) : parsed.content;

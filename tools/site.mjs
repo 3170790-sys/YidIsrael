@@ -33,6 +33,8 @@ export const LABELS = {
   startReading: "הייב אן ליינען",
   markRead: "איך האב עס געליינט",
   isRead: "דו האסט עס געליינט",
+  notDone: "נאך נישט פארטיג",
+  notDoneLong: "דער פאלדער איז נאך נישט פארטיג. עס קומען נאך ארטיקלען.",
   readTip: "ווען דו ענדיגסט א ארטיקל, דריק אונטן אויף „איך האב עס געליינט“, און דא וועסטו זען וויפיל דו האסט שוין געליינט.",
 };
 
@@ -119,7 +121,7 @@ export function pageInfo(path, meta, content) {
     image: img ? attr(img[0], "src") : "",
     imageAlt: img ? attr(img[0], "alt") : "",
     article: meta.article ? normUrl(meta.article) : "",
-    ...(meta.type === "folder" ? { articles: folderUrls(meta.articles) } : {}),
+    ...(meta.type === "folder" ? { articles: folderUrls(meta.articles), ...(meta.inProgress ? { inProgress: true } : {}) } : {}),
     draft: !!meta.draft,
     flash: !!meta.flash,
     ...(meta.flash ? { text: flashText.slice(0, 700) } : {}),
@@ -381,6 +383,7 @@ function articleCard(it) {
 // The numbers "you read 2 of 5" and the ticks are filled in by /site/site.js,
 // from what this browser marked as read (kept only in the reader's own browser).
 const FOLDER_ICON = '<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M3 6.5A2.5 2.5 0 0 1 5.5 4h4.2l2 2.2h6.8A2.5 2.5 0 0 1 21 8.7v8.8a2.5 2.5 0 0 1-2.5 2.5h-13A2.5 2.5 0 0 1 3 17.5z"/></svg>';
+const notDoneBadge = (f) => (f.inProgress ? `<span class="not-done">${LABELS.notDone}</span>` : "");
 const TICK = '<span class="read-tick" aria-hidden="true"></span>';
 const urlsAttr = (members) => esc(JSON.stringify(members.map((m) => m.url)));
 const progress = (members) =>
@@ -388,12 +391,12 @@ const progress = (members) =>
 
 function folderCard(f, manifest) {
   const members = folderMembers(f, manifest);
-  return `<article class="fcard"><a href="${esc(f.url)}">${thumb(f, LABELS.folder)}<span class="fcard-text"><span class="fcard-label">${FOLDER_ICON}${LABELS.folder} · ${esc(LABELS.count(members.length))}</span><h3>${esc(f.title)}</h3>${f.dek ? `<p>${esc(f.dek)}</p>` : ""}${progress(members)}</span></a></article>`;
+  return `<article class="fcard"><a href="${esc(f.url)}">${thumb(f, LABELS.folder)}<span class="fcard-text"><span class="fcard-label">${FOLDER_ICON}${LABELS.folder} · ${esc(LABELS.count(members.length))}${notDoneBadge(f)}</span><h3>${esc(f.title)}</h3>${f.dek ? `<p>${esc(f.dek)}</p>` : ""}${progress(members)}</span></a></article>`;
 }
 
 function folderMini(f, manifest) {
   const members = folderMembers(f, manifest);
-  return `<li class="mini-folder"><a href="${esc(f.url)}">${thumb(f, LABELS.folder)}<span class="mini-text"><strong>${esc(f.title)}</strong><span class="mini-count">${FOLDER_ICON}${esc(LABELS.count(members.length))}</span></span></a></li>`;
+  return `<li class="mini-folder"><a href="${esc(f.url)}">${thumb(f, LABELS.folder)}<span class="mini-text"><strong>${esc(f.title)}</strong><span class="mini-count">${FOLDER_ICON}${esc(LABELS.count(members.length))}${notDoneBadge(f)}</span></span></a></li>`;
 }
 
 // the list of a folder's articles, with ticks; "here" marks the article being read
@@ -411,7 +414,7 @@ function folderBox(folder, members, url) {
   const nav = prev || next
     ? `<div class="fb-nav">${prev ? `<a class="fb-prev" href="${esc(prev.url)}"><span>${LABELS.prevPart}</span><strong>${esc(prev.title)}</strong></a>` : "<span></span>"}${next ? `<a class="fb-next" href="${esc(next.url)}"><span>${LABELS.nextPart}</span><strong>${esc(next.title)}</strong></a>` : ""}</div>`
     : "";
-  return `<section class="folder-box" aria-label="${esc(folder.title)}">${nav}<div class="fb-head"><a href="${esc(folder.url)}">${FOLDER_ICON}<strong>${esc(folder.title)}</strong></a>${progress(members)}</div>${folderList(members, url)}</section>`;
+  return `<section class="folder-box" aria-label="${esc(folder.title)}">${nav}<div class="fb-head"><a href="${esc(folder.url)}">${FOLDER_ICON}<strong>${esc(folder.title)}</strong>${notDoneBadge(folder)}</a>${progress(members)}</div>${folderList(members, url)}</section>`;
 }
 
 const readButton = (url) =>
@@ -538,8 +541,9 @@ ${side(latest, "side-story")}
 ${back}
 <div class="layout">
 <div class="main-col folder-page">
-<p class="kicker"><a href="/articles">${FOLDER_ICON}${LABELS.folder}</a><span>${esc(LABELS.count(members.length))}</span></p>
+<p class="kicker"><a href="/articles">${FOLDER_ICON}${LABELS.folder}</a><span>${esc(LABELS.count(members.length))}</span>${notDoneBadge(info)}</p>
 ${contentBlock("folder-intro", content)}
+${info.inProgress ? `<p class="not-done-note">${LABELS.notDoneLong}</p>` : ""}
 <div class="folder-progress">${progress(members)}${start}</div>
 <p class="read-help">${LABELS.readTip}</p>
 ${folderList(members)}
