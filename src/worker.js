@@ -23,6 +23,9 @@ import {
   normUrl,
   newPageContent,
   LIST_PAGES,
+  searchEntry,
+  updateSearch,
+  searchJson,
   esc,
   FONTS,
 } from "../tools/site.mjs";
@@ -375,6 +378,12 @@ async function save(request, env) {
     if (p) out.push({ path: "public/" + lp, text: renderPage(lp, p.meta, p.content, ctx) });
   }
   out.push({ path: "public/site/manifest.json", text: JSON.stringify(manifest, null, 1) + "\n" });
+  // keep the search index up to date with this page's words
+  const info = manifest.find((p) => p.path === path);
+  const sf = await getFile(env, "public/site/search.json");
+  let searchList = [];
+  try { searchList = sf ? JSON.parse(sf.text) : []; } catch (e) {}
+  out.push({ path: "public/site/search.json", text: searchJson(updateSearch(searchList, info.url, searchEntry(info, content))) });
   if (siteChanged) out.push({ path: "site/site.json", text: JSON.stringify(site, null, 2) + "\n" });
 
   if (body.theme && typeof body.theme === "object") {

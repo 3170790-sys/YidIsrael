@@ -21,7 +21,12 @@ export const LABELS = {
   flash: "בליץ נייעס",
   allFlash: "אלע בליץ נייעס",
   back: "צוריק",
+  search: "זוכן",
+  searchPlaceholder: "זוכט א נאמען אדער ווערטער",
 };
+
+// short form of a long text, cut at a word, for titles and side lists
+export const cutWords = (t, max) => (t.length > max ? t.slice(0, max - 1).replace(/\s+\S*$/, "").replace(/[\s,.:;\-–]+$/, "") + "…" : t);
 
 // "2026-11-29" -> "29 נאוועמבער 2026", "2026-11-29T18:34" -> "29 נאוועמבער 2026 · 6:34 PM"
 export function fmtTime(iso) {
@@ -86,8 +91,10 @@ export const metaComment = (meta) =>
 
 export function pageInfo(path, meta, content) {
   const h1 = /<h1\b[^>]*>([\s\S]*?)<\/h1>/i.exec(content);
-  const title = meta.title || (h1 ? stripTags(h1[1]) : "");
   const afterH1 = h1 ? content.slice(h1.index + h1[0].length) : content;
+  const flashText = meta.flash ? stripTags(afterH1.replace(/<figure\b[\s\S]*?<\/figure>/gi, " ")).replace(/\s+/g, " ").trim() : "";
+  // a flash update's heading is just the label, so its title is the start of its text
+  const title = meta.title || (flashText ? cutWords(flashText, 90) : h1 ? stripTags(h1[1]) : "");
   const dekM = /<p\b[^>]*class="[^"]*\bdek\b[^"]*"[^>]*>([\s\S]*?)<\/p>/i.exec(content) || /<p\b[^>]*>([\s\S]*?)<\/p>/i.exec(afterH1);
   const img = (content.match(/<img\b[^>]*>/gi) || []).map((t) => [t]).find((m) => !/data-placeholder/i.test(m[0]));
   return {
@@ -103,14 +110,14 @@ export function pageInfo(path, meta, content) {
     article: meta.article ? normUrl(meta.article) : "",
     draft: !!meta.draft,
     flash: !!meta.flash,
-    ...(meta.flash ? { text: stripTags(afterH1.replace(/<figure\b[\s\S]*?<\/figure>/gi, " ")).slice(0, 700) } : {}),
+    ...(meta.flash ? { text: flashText.slice(0, 700) } : {}),
   };
 }
 
 const byNewest = (a, b) => (b.date || "").localeCompare(a.date || "") || (b.n || 0) - (a.n || 0);
 
 export function sortManifest(list) {
-  const order = { home: 0, "news-list": 1, "flash-list": 1, "article-list": 2, news: 3, article: 4, page: 5 };
+  const order = { home: 0, "news-list": 1, "flash-list": 1, "article-list": 2, search: 2, news: 3, article: 4, page: 5 };
   return [...list].sort((a, b) => (order[a.type] ?? 9) - (order[b.type] ?? 9) || byNewest(a, b) || a.path.localeCompare(b.path));
 }
 
@@ -264,8 +271,10 @@ const absUrl = (u) => (/^https?:\/\//.test(u) ? u : SITE_URL + (u.startsWith("/"
 function headHtml(path, meta, info, site) {
   const isHome = path === "index.html";
   const title = isHome || !info.title ? site.name : `${info.title} | ${site.name}`;
-  const desc = info.dek || site.description;
-  const image = info.image ? absUrl(info.image) : SITE_URL + site.shareImage;
+  const desc = isHome ? site.description : info.dek || site.description;
+  const ownImage = !isHome && info.image;
+  const image = ownImage ? absUrl(info.image) : SITE_URL + site.shareImage;
+  const ogTitle = isHome ? site.name : info.title || site.name;
   const lines = [
     '<meta charset="utf-8">',
     '<meta name="viewport" content="width=device-width, initial-scale=1">',
@@ -274,12 +283,17 @@ function headHtml(path, meta, info, site) {
     `<link rel="canonical" href="${esc(SITE_URL + info.url)}">`,
     `<meta property="og:site_name" content="${esc(site.name)}">`,
     `<meta property="og:type" content="${meta.type === "news" || meta.type === "article" ? "article" : "website"}">`,
-    `<meta property="og:title" content="${esc(info.title || site.name)}">`,
+    `<meta property="og:title" content="${esc(ogTitle)}">`,
     `<meta property="og:description" content="${esc(desc)}">`,
     `<meta property="og:url" content="${esc(SITE_URL + info.url)}">`,
     `<meta property="og:image" content="${esc(image)}">`,
-    `<meta property="og:image:alt" content="${esc(info.image ? info.imageAlt || info.title : site.shareImageAlt)}">`,
+    ...(ownImage ? [] : ['<meta property="og:image:width" content="1200">', '<meta property="og:image:height" content="630">']),
+    `<meta property="og:image:alt" content="${esc(ownImage ? info.imageAlt || info.title : site.shareImageAlt)}">`,
+    `<meta property="og:locale" content="yi">`,
     '<meta name="twitter:card" content="summary_large_image">',
+    `<meta name="twitter:title" content="${esc(ogTitle)}">`,
+    `<meta name="twitter:description" content="${esc(desc)}">`,
+    `<meta name="twitter:image" content="${esc(image)}">`,
     ...(meta.draft ? ['<meta name="robots" content="noindex">'] : []),
     `<meta name="yi:path" content="${esc(path)}">`,
     `<link rel="icon" href="${esc(site.icon)}">`,
@@ -294,6 +308,7 @@ function headHtml(path, meta, info, site) {
 }
 
 const SUN = '<svg class="i-sun" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><circle cx="12" cy="12" r="4.5" fill="currentColor"/><g stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/></g></svg>';
+const SEARCH_ICON = '<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="2.4"/><path d="M15.5 15.5L21 21" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg>';
 const MOON = '<svg class="i-moon" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="currentColor" d="M20.5 14.6A8.5 8.5 0 0 1 9.4 3.5a8.5 8.5 0 1 0 11.1 11.1z"/></svg>';
 
 function sectionOf(type) {
@@ -314,7 +329,7 @@ function markCurrent(nav, section) {
 }
 
 const headerHtml = (site, type) =>
-  `<header class="mast"><div class="wrap mast-inner"><div class="mast-part" data-part="header">\n${markCurrent(site.header, sectionOf(type))}\n</div><button class="theme-toggle" type="button" aria-label="${LABELS.theme}" title="${LABELS.theme}">${SUN}${MOON}</button></div></header>`;
+  `<header class="mast"><div class="wrap mast-inner"><div class="mast-part" data-part="header">\n${markCurrent(site.header, sectionOf(type))}\n</div><form class="site-search" action="/search" role="search"><input type="search" name="q" placeholder="${LABELS.searchPlaceholder}" aria-label="${LABELS.search}" enterkeyhint="search"><button type="submit" aria-label="${LABELS.search}" title="${LABELS.search}">${SEARCH_ICON}</button></form><button class="theme-toggle" type="button" aria-label="${LABELS.theme}" title="${LABELS.theme}">${SUN}${MOON}</button></div></header>`;
 
 const footerHtml = (site) => `<footer class="site-footer"><div class="wrap footer" data-part="footer">\n${site.footer}\n</div></footer>`;
 
@@ -344,8 +359,8 @@ const joinButton = (site) =>
 
 function flashItem(it, full = false) {
   const text = it.text || (it.dek && it.dek !== it.title ? it.dek : it.title);
-  const short = !full && text.length > 190 ? text.slice(0, 185).replace(/\s+\S*$/, "") + "…" : text;
-  return `<li><a href="${esc(it.url)}">${timeTag(it.date)}<span>${esc(short)}</span></a></li>`;
+  const cut = !full && text.length > 400;
+  return `<li><a href="${esc(it.url)}">${timeTag(it.date)}<span>${esc(cut ? cutWords(text, 380) : text)}</span>${cut ? `<em class="more">${LABELS.readMore}</em>` : ""}</a></li>`;
 }
 
 const flashBox = (flash, path, count = 8) => {
@@ -367,7 +382,7 @@ export function renderPage(path, meta, content, ctx) {
   const articleBox = (exclude, count = 8) =>
     sideBox(LABELS.articles, ["/articles", LABELS.allArticles], `<ul class="mini mini-plain">${articles.filter((a) => a.path !== exclude).slice(0, count).map((a) => miniItem(a, LABELS.article)).join("")}</ul>`);
   // the side column: flash updates on top, articles under them
-  const side = (extra = "") => `<aside class="side">\n${join}\n${flashBox(flash, path)}\n${articleBox(path)}\n${extra}</aside>`;
+  const side = (extra = "", cls = "") => `<aside class="side${cls ? " " + cls : ""}">\n${join}\n${flashBox(flash, path)}\n${articleBox(path)}\n${extra}</aside>`;
   const back = `<p class="back"><a href="/news" data-back>${LABELS.back}</a></p>`;
   let body;
 
@@ -385,9 +400,13 @@ ${lead ? newsCard(lead, true) : ""}
 ${side()}
 </div>
 </main>`;
-  } else if (type === "news-list" || type === "flash-list" || type === "article-list") {
+  } else if (type === "news-list" || type === "flash-list" || type === "article-list" || type === "search") {
     let list;
-    if (type === "news-list") list = `<div class="ngrid">${news.map((n, i) => newsCard(n, i === 0)).join("")}</div>`;
+    if (type === "search")
+      list = `<form class="search-form" action="/search" role="search"><input type="search" name="q" placeholder="${LABELS.searchPlaceholder}" aria-label="${LABELS.search}" enterkeyhint="search"><button type="submit">${LABELS.search}</button></form>
+<p class="search-help">איין ווארט געפינט דאס גאנצע ווארט. צוויי ווערטער אדער מער געפינען זיי צוזאמען, אין דעם סדר.</p>
+<div class="search-results" id="search-results" aria-live="polite"></div>`;
+    else if (type === "news-list") list = `<div class="ngrid">${news.map((n, i) => newsCard(n, i === 0)).join("")}</div>`;
     else if (type === "flash-list") list = `<ul class="flash-list flash-full">${flash.map((f) => flashItem(f, true)).join("")}</ul>`;
     else list = `<div class="agrid">${articles.map(articleCard).join("")}</div>`;
     const sideHtml = type === "flash-list"
@@ -424,12 +443,12 @@ ${sideHtml}
     body = `<main id="main" class="wrap">
 ${back}
 <div class="layout">
-<article class="story story-${type}">
+<article class="story story-${type}${info.flash ? " story-flash" : ""}">
 ${kicker}
 ${contentBlock("story-content", content)}
 ${after}
 </article>
-${side(latest)}
+${side(latest, "side-story")}
 </div>
 </main>`;
   } else {
@@ -461,7 +480,22 @@ export function updateManifest(manifest, entry) {
   return sortManifest([...rest, entry]);
 }
 
-export const LIST_PAGES = ["index.html", "news.html", "flash.html", "articles.html"];
+export const LIST_PAGES = ["index.html", "news.html", "flash.html", "articles.html", "search.html"];
+
+// ---- search ------------------------------------------------------------------
+// public/site/search.json: one entry per published news item, flash update and
+// article, with its whole text (picture credits left out). The search page reads it.
+export function searchEntry(info, content) {
+  if (info.draft || (info.type !== "news" && info.type !== "article")) return null;
+  const text = stripTags(content.replace(/<figure\b[\s\S]*?<\/figure>/gi, " ").replace(/<h1\b[\s\S]*?<\/h1>/i, " ")).replace(/\s+/g, " ").trim();
+  return { u: info.url, t: info.title, d: info.date || "", k: info.type === "article" ? "a" : info.flash ? "f" : "n", x: text };
+}
+export function updateSearch(list, url, entry) {
+  const rest = (list || []).filter((e) => e.u !== url);
+  if (entry) rest.push(entry);
+  return rest.sort((a, b) => (b.d || "").localeCompare(a.d || "") || a.u.localeCompare(b.u));
+}
+export const searchJson = (list) => JSON.stringify(list) + "\n";
 
 // Templates for a new page made from the editor.
 export function newPageContent(type) {

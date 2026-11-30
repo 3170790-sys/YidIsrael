@@ -4,7 +4,7 @@
 import { readFileSync, writeFileSync, readdirSync, statSync, existsSync } from "node:fs";
 import { join, relative, dirname } from "node:path";
 import { fileURLToPath } from "node:url";
-import { parsePage, pageInfo, renderPage, sortManifest, renderTheme, parseTheme } from "./site.mjs";
+import { parsePage, pageInfo, renderPage, sortManifest, renderTheme, parseTheme, searchEntry, updateSearch, searchJson } from "./site.mjs";
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
 const PUBLIC = join(ROOT, "public");
@@ -37,6 +37,14 @@ for (const p of pages) {
   }
 }
 writeFileSync(join(PUBLIC, "site/manifest.json"), JSON.stringify(manifest, null, 1) + "\n");
+
+// the search page's index: every published news item, flash update and article
+let search = [];
+for (const p of pages) {
+  const info = manifest.find((m) => m.path === p.path);
+  search = updateSearch(search, info.url, searchEntry(info, p.content));
+}
+writeFileSync(join(PUBLIC, "site/search.json"), searchJson(search));
 
 const themeFile = join(PUBLIC, "site/theme.css");
 const theme = existsSync(themeFile) ? readFileSync(themeFile, "utf8") : "";

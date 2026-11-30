@@ -232,3 +232,33 @@ figure { margin: 0; }
   .mast { position: static; }
   nav { gap: 6px 16px; }
 }
+
+/* flash update page: the label small, the update itself is the main text */
+.story-flash .story-content h1 { font-size: 1rem; line-height: 1.4; color: var(--heading); margin: 0 0 8px; }
+.story-flash .story-content p { font-size: 1.25em; line-height: 1.65; }
+.flash-list .more { display: block; font-style: normal; font-size: .85rem; font-weight: 700; color: var(--heading); margin-top: 2px; }
+/* on a phone the side column comes under the story, which has its own WhatsApp button */
+@media (max-width: 1020px) { .side-story .side-join { display: none; } }
+
+/* search */
+.site-search { display: flex; align-items: center; border: 1px solid var(--line); border-radius: 20px; background: var(--paper); overflow: hidden; }
+.site-search input { width: 190px; border: 0; background: transparent; color: var(--ink); font: inherit; font-size: .95rem; padding: 7px 12px; outline: none; }
+.site-search button, .search-form button { border: 0; background: transparent; color: var(--heading); padding: 6px 10px; cursor: pointer; display: flex; align-items: center; }
+.site-search:focus-within { border-color: var(--accent); }
+.search-form { display: flex; gap: 8px; margin: 6px 0 8px; }
+.search-form input { flex: 1; min-width: 0; font: inherit; font-size: 1.1rem; padding: 10px 14px; border: 1px solid var(--line); border-radius: 8px; background: var(--paper); color: var(--ink); }
+.search-form button { border: 1px solid var(--line); border-radius: 8px; background: var(--surface); font-weight: 700; padding: 10px 18px; font-size: 1rem; }
+.search-help { font-size: .9rem; color: var(--muted, var(--ink)); margin: 0 0 18px; }
+.search-count { font-weight: 700; margin: 0 0 10px; }
+.search-list { list-style: none; margin: 0; padding: 0; }
+.search-list a { display: block; padding: 14px 0; border-bottom: 1px solid var(--line); color: var(--ink); text-decoration: none; line-height: 1.55; }
+.search-list strong { display: block; color: var(--heading); font-size: 1.1rem; margin: 2px 0 4px; }
+.search-list a:hover strong { text-decoration: underline; }
+.search-meta { font-size: .82rem; color: var(--heading); }
+.search-snip { display: block; font-size: .95rem; }
+.search-list mark { background: var(--accent); color: #062651; padding: 0 2px; border-radius: 3px; }
+@media (max-width: 700px) {
+  .site-search { order: 3; flex-basis: 100%; margin: 4px 0 10px; }
+  .site-search input { width: 100%; flex: 1; }
+  .mast-inner { flex-wrap: wrap; }
+}
