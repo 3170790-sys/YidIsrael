@@ -475,4 +475,4 @@ ol.steps li { margin-bottom: .55em; }
 .flash-list .vid-tag { margin-inline-end: 6px; font-size: .72rem; }
 .flash-list a:hover .vid-tag { text-decoration: none; }
 .mini-text .vid-tag { align-self: flex-start; margin-top: 3px; }
-.mini .thumb .vid-badge { font-size: 0; padding: 4px; inset-inline-start: 4px; bottom: 4px; }
+.mini .thumb .vid-badge { display: none; }
