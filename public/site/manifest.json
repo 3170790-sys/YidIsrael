@@ -116,6 +116,34 @@
   "flash": false
  },
  {
+  "path": "news/lieberman-end-netanyahu-2026-11-30.html",
+  "url": "/news/lieberman-end-netanyahu-2026-11-30",
+  "type": "news",
+  "title": "ליבערמאן: \"דער ציל איז צו ענדיגן מיט נתניהו\"",
+  "dek": "אביגדור ליבערמאן האט געזאגט, לויט ynet און טיימס אוו איזראעל, אז א רעגירונג מיט נתניהו קומט נישט אין באטראכט, ווייל נתניהו וואלט צעבראכן יעדע אזא רעגירונג אין צוויי אדער דריי חדשים. ער גלייבט אז בענעט וועט זיך אנשליסן.",
+  "date": "2026-11-30T19:26",
+  "n": 89,
+  "image": "/assets/news/2026-11-30/lieberman-end-netanyahu.jpg",
+  "imageAlt": "ליבערמאן: \"דער ציל איז צו ענדיגן מיט נתניהו\"",
+  "article": "/elections-2026",
+  "draft": false,
+  "flash": false
+ },
+ {
+  "path": "news/eisenkot-reserve-plan-48-2026-11-30.html",
+  "url": "/news/eisenkot-reserve-plan-48-2026-11-30",
+  "type": "news",
+  "title": "אייזנקאט'ס רעזערוו פלאן: א רעגירונג פון 48 זיצן, מיט רע\"ם",
+  "dek": "לויט ynet, ארבעט אייזנקאט אויף צוויי וועגן: א רעגירונג מיט דער שטיצע פון יהדות התורה, און א רעזערוו פלאן אויב די שמועסן מיט די חרדים פאלן אדורך.",
+  "date": "2026-11-30T19:17",
+  "n": 88,
+  "image": "/assets/news/2026-11-30/eisenkot-reserve-plan-48.jpg",
+  "imageAlt": "אייזנקאט'ס רעזערוו פלאן: א רעגירונג פון 48 זיצן, מיט רע\"ם",
+  "article": "/elections-2026",
+  "draft": false,
+  "flash": false
+ },
+ {
   "path": "news/blitz-utj-knesset-committee-offer-2026-11-30.html",
   "url": "/news/blitz-utj-knesset-committee-offer-2026-11-30",
   "type": "news",
