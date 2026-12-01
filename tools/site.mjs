@@ -36,9 +36,9 @@ export const LABELS = {
   notDone: "נאך נישט פארטיג",
   notDoneLong: "דער פאלדער איז נאך נישט פארטיג. עס קומען נאך ארטיקלען.",
   video: "ווידעא",
-  cartoons: "קארטאאנס",
-  cartoon: "קארטאן",
-  noCartoons: "עס זענען נאך נישט קיין קארטאאנס. באלד קומען די ערשטע.",
+  cartoons: "קריקאטורן",
+  cartoon: "קריקאטור",
+  noCartoons: "עס זענען נאך נישט קיין קריקאטורן. באלד קומען די ערשטע.",
   readTip: "ווען דו ענדיגסט א ארטיקל, דריק אונטן אויף „איך האב עס געליינט“, און דא וועסטו זען וויפיל דו האסט שוין געליינט.",
 };
 
@@ -652,9 +652,9 @@ export function newPageContent(type) {
 <p class="dek">א קורצע שורה וואס די ארטיקלען אין דעם פאלדער ערקלערן.</p>
 <figure class="pic lead" style="width:100%"><img src="/assets/placeholder.svg" alt="" data-placeholder="1"><figcaption>בילד: </figcaption></figure>`;
   if (type === "cartoon")
-    return `<h1>נייער קארטאן</h1>
-<figure class="pic lead" style="width:100%"><img src="/assets/placeholder.svg" alt="" data-placeholder="1"><figcaption class="credit">קארטאן: (דער צייכענער) · (וואו עס איז ארויס)</figcaption></figure>
-<p>א קורצע ערקלערונג פון דעם קארטאן.</p>`;
+    return `<h1>נייער קריקאטור</h1>
+<figure class="pic lead" style="width:100%"><img src="/assets/placeholder.svg" alt="" data-placeholder="1"><figcaption class="credit">קריקאטור: (דער צייכענער) · (וואו עס איז ארויס)</figcaption></figure>
+<p>א קורצע ערקלערונג פון דעם קריקאטור.</p>`;
   if (type === "news")
     return `<h1>נייער טיטל</h1>
 <p class="dek">א קורצע שורה וואס זאגט וואס איז געשען.</p>
