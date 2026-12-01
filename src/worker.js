@@ -417,6 +417,11 @@ async function save(request, env) {
   const meta = { ...parsed.meta };
   const m = body.meta || {};
   if ((meta.type === "news" || meta.type === "cartoon") && isDate(m.date)) meta.date = m.date;
+  // which side a cartoon comes from (right or left); empty takes it off
+  if (meta.type === "cartoon" && typeof m.side === "string") {
+    if (m.side === "right" || m.side === "left") meta.side = m.side;
+    else delete meta.side;
+  }
   if (meta.type === "news" && typeof m.flash === "boolean") {
     if (m.flash) meta.flash = true;
     else delete meta.flash;

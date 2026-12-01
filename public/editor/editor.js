@@ -756,7 +756,7 @@
   // ---------- page settings ----------
   function pagePanel() {
     const rows = [h("p", { class: "yi-muted" }, "Page address: ", h("span", { dir: "ltr", text: "yidisrael.com" + pageUrl }))];
-    let date, article, flash;
+    let date, article, flash, side;
     if (meta.type === "news") {
       const v = /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}$/.test(meta.date || "") ? meta.date : meta.date ? meta.date + "T12:00" : "";
       date = h("input", { type: "datetime-local", value: v });
@@ -773,8 +773,11 @@
     } else if (meta.type === "cartoon") {
       const v = /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}$/.test(meta.date || "") ? meta.date : meta.date ? meta.date + "T12:00" : "";
       date = h("input", { type: "datetime-local", value: v });
+      side = h("select", {}, new Option("— Not set —", ""), new Option("From the right (blue circle)", "right"), new Option("From the left (red circle)", "left"));
+      side.value = meta.side === "right" || meta.side === "left" ? meta.side : "";
       rows.push(
         field("Date and time", date, "The cartoons page shows the newest first."),
+        field("Which side is it from?", side, "Shows a blue circle for the right or a red circle for the left, next to the date."),
         h("p", { class: "yi-muted" }, "Put the cartoon picture at the top, the cartoonist and where it came from in the small line under it, and a short explanation under that.")
       );
     } else {
@@ -792,6 +795,7 @@
         if (date && date.value) meta.date = date.value;
         if (flash) { if (flash.checked) meta.flash = true; else delete meta.flash; }
         if (article) { if (article.value) meta.article = article.value; else delete meta.article; }
+        if (side) { if (side.value) meta.side = side.value; else delete meta.side; }
         metaDirty = true;
         refreshDirty();
         close();
@@ -1019,7 +1023,7 @@
       if (header && now[idx] !== initial[idx]) { const r = cleanRegion(header); body.header = r.html; r.used.forEach((u) => used.add(u)); }
       const fdx = regionList.indexOf(footer);
       if (footer && now[fdx] !== initial[fdx]) { const r = cleanRegion(footer); body.footer = r.html; r.used.forEach((u) => used.add(u)); }
-      if (metaDirty) body.meta = { date: meta.date || "", article: meta.article || "", flash: !!meta.flash, ...(meta.type === "folder" ? { articles: meta.articles || [], inProgress: !!meta.inProgress } : {}) };
+      if (metaDirty) body.meta = { date: meta.date || "", article: meta.article || "", flash: !!meta.flash, ...(meta.type === "cartoon" ? { side: meta.side || "" } : {}), ...(meta.type === "folder" ? { articles: meta.articles || [], inProgress: !!meta.inProgress } : {}) };
       if (themeDirty && theme) {
         body.theme = { ...theme, customFonts: theme.customFonts.map(({ name, file, weight }) => ({ name, file, weight })) };
         for (const f of theme.customFonts) if (f.upload) used.add(f.upload);

@@ -6,6 +6,10 @@ export const SITE_URL = "https://yidisrael.com";
 
 const MONTHS = ["יאנואר", "פעברואר", "מערץ", "אפריל", "מיי", "יוני", "יולי", "אויגוסט", "סעפטעמבער", "אקטאבער", "נאוועמבער", "דעצעמבער"];
 
+// the two sides a cartoon can come from
+export const SIDES = { right: "פון רעכטס", left: "פון לינקס" };
+export const isSide = (v) => v === "right" || v === "left";
+
 export const LABELS = {
   news: "נייעס",
   latestNews: "לעצטע נייעס",
@@ -36,9 +40,9 @@ export const LABELS = {
   notDone: "נאך נישט פארטיג",
   notDoneLong: "דער פאלדער איז נאך נישט פארטיג. עס קומען נאך ארטיקלען.",
   video: "ווידעא",
-  cartoons: "קריקאטורן",
-  cartoon: "קריקאטור",
-  noCartoons: "עס זענען נאך נישט קיין קריקאטורן. באלד קומען די ערשטע.",
+  cartoons: "קאריקאטורן",
+  cartoon: "קאריקאטור",
+  noCartoons: "עס זענען נאך נישט קיין קאריקאטורן. באלד קומען די ערשטע.",
   readTip: "ווען דו ענדיגסט א ארטיקל, דריק אונטן אויף „איך האב עס געליינט“, און דא וועסטו זען וויפיל דו האסט שוין געליינט.",
 };
 
@@ -129,6 +133,7 @@ export function pageInfo(path, meta, content) {
     article: meta.article ? normUrl(meta.article) : "",
     ...(meta.type === "folder" ? { articles: folderUrls(meta.articles), ...(meta.inProgress ? { inProgress: true } : {}) } : {}),
     ...(meta.type === "cartoon" ? cartoonParts(content) : {}),
+    ...(meta.type === "cartoon" && isSide(meta.side) ? { side: meta.side } : {}),
     ...videoParts(content),
     draft: !!meta.draft,
     flash: !!meta.flash,
@@ -453,13 +458,17 @@ function folderBox(folder, members, url) {
 const readButton = (url) =>
   `<button class="read-mark" type="button" data-read-toggle="${esc(url)}" aria-pressed="false"><span class="rm-box" aria-hidden="true"></span><span class="rm-off">${LABELS.markRead}</span><span class="rm-on">${LABELS.isRead}</span></button>`;
 
+// which side a cartoon comes from: a small colored circle and a word (blue = right, red = left)
+const sideTag = (side) => (isSide(side) ? `<span class="lean lean-${side}"><i aria-hidden="true"></i>${SIDES[side]}</span>` : "");
+const sideLegend = () => `<p class="lean-legend">${sideTag("right")}${sideTag("left")}</p>`;
+
 // one cartoon on the cartoons page: the picture, the credit small under it, and the explanation
 function cartoonItem(c) {
   const pic = c.image
     ? `<a class="cartoon-pic" href="${esc(c.url)}"><img src="${esc(c.image)}" alt="${esc(c.imageAlt || c.title)}" loading="lazy"></a>`
     : "";
   const text = (c.text || "").split("\n").filter(Boolean).map((t) => `<p>${esc(t)}</p>`).join("");
-  return `<article class="cartoon"><div class="cartoon-head">${timeTag(c.date)}<h2><a href="${esc(c.url)}">${esc(c.title)}</a></h2></div>${pic}${c.credit ? `<p class="cartoon-credit">${esc(c.credit)}</p>` : ""}${text ? `<div class="cartoon-text">${text}</div>` : ""}</article>`;
+  return `<article class="cartoon"><div class="cartoon-head"><div class="cartoon-meta">${timeTag(c.date)}${sideTag(c.side)}</div><h2><a href="${esc(c.url)}">${esc(c.title)}</a></h2></div>${pic}${c.credit ? `<p class="cartoon-credit">${esc(c.credit)}</p>` : ""}${text ? `<div class="cartoon-text">${text}</div>` : ""}</article>`;
 }
 
 const joinButton = (site) =>
@@ -539,7 +548,7 @@ ${side()}
 <div class="layout">
 <div class="main-col">
 ${contentBlock("list-intro", content)}
-${list}
+${type === "cartoon-list" ? sideLegend() : ""}${list}
 </div>
 ${sideHtml}
 </div>
@@ -550,7 +559,7 @@ ${sideHtml}
     const members = folder ? folderMembers(folder, manifest, path) : [];
     const part = members.findIndex((m) => m.path === path);
     const kicker = type === "cartoon"
-      ? `<p class="kicker"><a href="/cartoons">${LABELS.cartoons}</a>${timeTag(meta.date)}</p>`
+      ? `<p class="kicker"><a href="/cartoons">${LABELS.cartoons}</a>${timeTag(meta.date)}${sideTag(meta.side)}</p>`
       : isNews
       ? `<p class="kicker"><a href="${info.flash ? "/flash" : "/news"}">${info.flash ? LABELS.flash : LABELS.news}</a>${timeTag(meta.date)}${videoTag(info)}</p>`
       : folder && part >= 0
@@ -652,9 +661,9 @@ export function newPageContent(type) {
 <p class="dek">א קורצע שורה וואס די ארטיקלען אין דעם פאלדער ערקלערן.</p>
 <figure class="pic lead" style="width:100%"><img src="/assets/placeholder.svg" alt="" data-placeholder="1"><figcaption>בילד: </figcaption></figure>`;
   if (type === "cartoon")
-    return `<h1>נייער קריקאטור</h1>
-<figure class="pic lead" style="width:100%"><img src="/assets/placeholder.svg" alt="" data-placeholder="1"><figcaption class="credit">קריקאטור: (דער צייכענער) · (וואו עס איז ארויס)</figcaption></figure>
-<p>א קורצע ערקלערונג פון דעם קריקאטור.</p>`;
+    return `<h1>נייער קאריקאטור</h1>
+<figure class="pic lead" style="width:100%"><img src="/assets/placeholder.svg" alt="" data-placeholder="1"><figcaption class="credit">קאריקאטור: (דער צייכענער) · (וואו עס איז ארויס)</figcaption></figure>
+<p>א קורצע ערקלערונג פון דעם קאריקאטור.</p>`;
   if (type === "news")
     return `<h1>נייער טיטל</h1>
 <p class="dek">א קורצע שורה וואס זאגט וואס איז געשען.</p>

@@ -476,3 +476,12 @@ ol.steps li { margin-bottom: .55em; }
 .flash-list a:hover .vid-tag { text-decoration: none; }
 .mini-text .vid-tag { align-self: flex-start; margin-top: 3px; }
 .mini .thumb .vid-badge { display: none; }
+
+/* which side a cartoon comes from: blue circle = right, red circle = left */
+.cartoon-meta { display: flex; align-items: center; flex-wrap: wrap; gap: 10px; margin-bottom: 4px; }
+.cartoon-meta time { margin-bottom: 0 !important; }
+.lean { display: inline-flex; align-items: center; gap: 6px; font-size: .85rem; font-weight: 700; color: var(--heading); white-space: nowrap; }
+.lean i { display: inline-block; width: 12px; height: 12px; border-radius: 50%; flex: none; }
+.lean-right i { background: #1f5fd6; }
+.lean-left i { background: #d62b2b; }
+.lean-legend { display: flex; flex-wrap: wrap; gap: 18px; margin: -4px 0 18px; color: var(--muted); }
