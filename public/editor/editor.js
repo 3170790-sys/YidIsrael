@@ -770,6 +770,13 @@
         h("label", { class: "yi-check" }, flash, " Flash update (shows in the flash column on the side, not in the main news list)"),
         field("Article that explains this news", article, 'Shows under the news as "לייען מער".')
       );
+    } else if (meta.type === "cartoon") {
+      const v = /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}$/.test(meta.date || "") ? meta.date : meta.date ? meta.date + "T12:00" : "";
+      date = h("input", { type: "datetime-local", value: v });
+      rows.push(
+        field("Date and time", date, "The cartoons page shows the newest first."),
+        h("p", { class: "yi-muted" }, "Put the cartoon picture at the top, the cartoonist and where it came from in the small line under it, and a short explanation under that.")
+      );
     } else {
       rows.push(h("p", { class: "yi-muted" }, "The page's headline and first line also show in the lists and when the link is shared on WhatsApp."));
       if (meta.type === "folder")
@@ -930,7 +937,7 @@
 
   // ---------- new page ----------
   function newPageDialog() {
-    const type = h("select", {}, new Option("News", "news"), new Option("Flash update", "flash"), new Option("Article", "article"), new Option("Folder (a few articles on one subject)", "folder"));
+    const type = h("select", {}, new Option("News", "news"), new Option("Flash update", "flash"), new Option("Article", "article"), new Option("Folder (a few articles on one subject)", "folder"), new Option("Cartoon", "cartoon"));
     const slug = h("input", { type: "text", dir: "ltr", placeholder: "e.g. herzog-meeting" });
     modal("New page", h("div", {}, field("Kind of page", type), field("Short English name for the address (optional)", slug, "It becomes part of the link, for example yidisrael.com/news/herzog-meeting-2026-11-30")), (close) => [
       h("button", { type: "button", class: "yi-btn yi-primary", onclick: async () => {

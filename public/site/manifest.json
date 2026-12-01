@@ -56,6 +56,20 @@
   "flash": false
  },
  {
+  "path": "cartoons.html",
+  "url": "/cartoons",
+  "type": "cartoon-list",
+  "title": "קארטאאנס",
+  "dek": "פאליטישע קארטאאנס פון ישראל, יעדער איינער מיט א קורצע ערקלערונג.",
+  "date": "",
+  "n": 0,
+  "image": "",
+  "imageAlt": "",
+  "article": "",
+  "draft": false,
+  "flash": false
+ },
+ {
   "path": "search.html",
   "url": "/search",
   "type": "search",

@@ -35,6 +35,9 @@ export const LABELS = {
   isRead: "דו האסט עס געליינט",
   notDone: "נאך נישט פארטיג",
   notDoneLong: "דער פאלדער איז נאך נישט פארטיג. עס קומען נאך ארטיקלען.",
+  cartoons: "קארטאאנס",
+  cartoon: "קארטאן",
+  noCartoons: "עס זענען נאך נישט קיין קארטאאנס. באלד קומען די ערשטע.",
   readTip: "ווען דו ענדיגסט א ארטיקל, דריק אונטן אויף „איך האב עס געליינט“, און דא וועסטו זען וויפיל דו האסט שוין געליינט.",
 };
 
@@ -124,10 +127,19 @@ export function pageInfo(path, meta, content) {
     imageAlt: img ? attr(img[0], "alt") : "",
     article: meta.article ? normUrl(meta.article) : "",
     ...(meta.type === "folder" ? { articles: folderUrls(meta.articles), ...(meta.inProgress ? { inProgress: true } : {}) } : {}),
+    ...(meta.type === "cartoon" ? cartoonParts(content) : {}),
     draft: !!meta.draft,
     flash: !!meta.flash,
     ...(meta.flash ? { text: flashText.slice(0, 700) } : {}),
   };
+}
+
+// a cartoon's credit (the small line under its picture) and its explanation, for the cartoons page
+function cartoonParts(content) {
+  const cap = /<figcaption\b[^>]*>([\s\S]*?)<\/figcaption>/i.exec(content);
+  const rest = content.replace(/<h1\b[\s\S]*?<\/h1>/i, " ").replace(/<figure\b[\s\S]*?<\/figure>/gi, " ");
+  const paras = (rest.match(/<p\b[^>]*>[\s\S]*?<\/p>/gi) || []).map(stripTags).filter(Boolean);
+  return { credit: cap ? stripTags(cap[1]).slice(0, 200) : "", text: paras.join("\n").slice(0, 1200) };
 }
 
 // the article addresses in a folder, cleaned, in order, each once
@@ -136,13 +148,14 @@ export const folderUrls = (list) => [...new Set((Array.isArray(list) ? list : []
 const byNewest = (a, b) => (b.date || "").localeCompare(a.date || "") || (b.n || 0) - (a.n || 0);
 
 export function sortManifest(list) {
-  const order = { home: 0, "news-list": 1, "flash-list": 1, "article-list": 2, search: 2, news: 3, folder: 4, article: 5, page: 6 };
+  const order = { home: 0, "news-list": 1, "flash-list": 1, "article-list": 2, "cartoon-list": 2, search: 2, news: 3, cartoon: 3, folder: 4, article: 5, page: 6 };
   return [...list].sort((a, b) => (order[a.type] ?? 9) - (order[b.type] ?? 9) || byNewest(a, b) || a.path.localeCompare(b.path));
 }
 
 // "news" is the regular news; flash updates (meta.flash) are listed on their own.
 export const newsOf = (manifest) => manifest.filter((p) => p.type === "news" && !p.draft && !p.flash).sort(byNewest);
 export const flashOf = (manifest) => manifest.filter((p) => p.type === "news" && !p.draft && p.flash).sort(byNewest);
+export const cartoonsOf = (manifest) => manifest.filter((p) => p.type === "cartoon" && !p.draft).sort(byNewest);
 export const articlesOf = (manifest) => manifest.filter((p) => p.type === "article" && !p.draft).sort((a, b) => (a.n || 0) - (b.n || 0) || a.path.localeCompare(b.path));
 // folders, in order of n (folder 1 first)
 export const foldersOf = (manifest) => manifest.filter((p) => p.type === "folder" && !p.draft).sort((a, b) => (a.n || 0) - (b.n || 0) || a.path.localeCompare(b.path));
@@ -342,6 +355,7 @@ function sectionOf(type) {
   if (type === "flash-list") return "/flash";
   if (type === "news" || type === "news-list") return "/news";
   if (type === "article" || type === "article-list" || type === "folder") return "/articles";
+  if (type === "cartoon" || type === "cartoon-list") return "/cartoons";
   if (type === "home") return "/";
   return "";
 }
@@ -422,6 +436,15 @@ function folderBox(folder, members, url) {
 const readButton = (url) =>
   `<button class="read-mark" type="button" data-read-toggle="${esc(url)}" aria-pressed="false"><span class="rm-box" aria-hidden="true"></span><span class="rm-off">${LABELS.markRead}</span><span class="rm-on">${LABELS.isRead}</span></button>`;
 
+// one cartoon on the cartoons page: the picture, the credit small under it, and the explanation
+function cartoonItem(c) {
+  const pic = c.image
+    ? `<a class="cartoon-pic" href="${esc(c.url)}"><img src="${esc(c.image)}" alt="${esc(c.imageAlt || c.title)}" loading="lazy"></a>`
+    : "";
+  const text = (c.text || "").split("\n").filter(Boolean).map((t) => `<p>${esc(t)}</p>`).join("");
+  return `<article class="cartoon"><div class="cartoon-head">${timeTag(c.date)}<h2><a href="${esc(c.url)}">${esc(c.title)}</a></h2></div>${pic}${c.credit ? `<p class="cartoon-credit">${esc(c.credit)}</p>` : ""}${text ? `<div class="cartoon-text">${text}</div>` : ""}</article>`;
+}
+
 const joinButton = (site) =>
   `<a class="whatsapp-join" href="${esc(site.whatsapp)}"><img src="/assets/whatsapp.svg" width="22" height="22" alt="">${LABELS.join}</a>`;
 
@@ -457,7 +480,8 @@ export function renderPage(path, meta, content, ctx) {
   };
   // the side column: flash updates on top, articles under them
   const side = (extra = "", cls = "") => `<aside class="side${cls ? " " + cls : ""}">\n${join}\n${flashBox(flash, path)}\n${articleBox(path)}\n${extra}</aside>`;
-  const back = `<p class="back"><a href="${type === "article" || type === "folder" ? "/articles" : "/news"}" data-back>${LABELS.back}</a></p>`;
+  const backTo = type === "article" || type === "folder" ? "/articles" : type === "cartoon" ? "/cartoons" : "/news";
+  const back = `<p class="back"><a href="${backTo}" data-back>${LABELS.back}</a></p>`;
   let body;
 
   if (type === "home") {
@@ -474,14 +498,17 @@ ${lead ? newsCard(lead, true) : ""}
 ${side()}
 </div>
 </main>`;
-  } else if (type === "news-list" || type === "flash-list" || type === "article-list" || type === "search") {
+  } else if (type === "news-list" || type === "flash-list" || type === "article-list" || type === "cartoon-list" || type === "search") {
     let list;
     if (type === "search")
       list = `<form class="search-form" action="/search" role="search"><input type="search" name="q" placeholder="${LABELS.searchPlaceholder}" aria-label="${LABELS.search}" enterkeyhint="search"><button type="submit">${LABELS.search}</button></form>
 <p class="search-help">איין ווארט געפינט דאס גאנצע ווארט. צוויי ווערטער אדער מער געפינען זיי צוזאמען, אין דעם סדר.</p>
 <div class="search-results" id="search-results" aria-live="polite"></div>`;
     else if (type === "news-list") list = `<div class="ngrid">${news.map((n, i) => newsCard(n, i === 0)).join("")}</div>`;
-    else if (type === "flash-list") list = `<ul class="flash-list flash-full">${flash.map((f) => flashItem(f, true)).join("")}</ul>`;
+    else if (type === "cartoon-list") {
+      const cartoons = cartoonsOf(manifest);
+      list = cartoons.length ? `<div class="cartoon-list">${cartoons.map(cartoonItem).join("")}</div>` : `<p class="empty-note">${LABELS.noCartoons}</p>`;
+    } else if (type === "flash-list") list = `<ul class="flash-list flash-full">${flash.map((f) => flashItem(f, true)).join("")}</ul>`;
     else
       list =
         (folders.length ? `<div class="section-head"><h2>${LABELS.folders}</h2></div><div class="fgrid">${folders.map((f) => folderCard(f, manifest)).join("")}</div>` : "") +
@@ -500,12 +527,14 @@ ${list}
 ${sideHtml}
 </div>
 </main>`;
-  } else if (type === "news" || type === "article") {
-    const isNews = type === "news";
+  } else if (type === "news" || type === "article" || type === "cartoon") {
+    const isNews = type === "news" || type === "cartoon";
     const folder = isNews ? null : folderOfArticle(info.url, manifest);
     const members = folder ? folderMembers(folder, manifest, path) : [];
     const part = members.findIndex((m) => m.path === path);
-    const kicker = isNews
+    const kicker = type === "cartoon"
+      ? `<p class="kicker"><a href="/cartoons">${LABELS.cartoons}</a>${timeTag(meta.date)}</p>`
+      : isNews
       ? `<p class="kicker"><a href="${info.flash ? "/flash" : "/news"}">${info.flash ? LABELS.flash : LABELS.news}</a>${timeTag(meta.date)}</p>`
       : folder && part >= 0
         ? `<p class="kicker kicker-folder"><a href="${esc(folder.url)}">${FOLDER_ICON}${esc(folder.title)}</a><span>${esc(LABELS.part(part + 1, members.length))}</span></p>`
@@ -582,15 +611,15 @@ export function updateManifest(manifest, entry) {
   return sortManifest([...rest, entry]);
 }
 
-export const LIST_PAGES = ["index.html", "news.html", "flash.html", "articles.html", "search.html"];
+export const LIST_PAGES = ["index.html", "news.html", "flash.html", "articles.html", "cartoons.html", "search.html"];
 
 // ---- search ------------------------------------------------------------------
 // public/site/search.json: one entry per published news item, flash update and
 // article, with its whole text (picture credits left out). The search page reads it.
 export function searchEntry(info, content) {
-  if (info.draft || (info.type !== "news" && info.type !== "article")) return null;
+  if (info.draft || !["news", "article", "cartoon"].includes(info.type)) return null;
   const text = stripTags(content.replace(/<figure\b[\s\S]*?<\/figure>/gi, " ").replace(/<h1\b[\s\S]*?<\/h1>/i, " ")).replace(/\s+/g, " ").trim();
-  return { u: info.url, t: info.title, d: info.date || "", k: info.type === "article" ? "a" : info.flash ? "f" : "n", x: text };
+  return { u: info.url, t: info.title, d: info.date || "", k: info.type === "article" ? "a" : info.type === "cartoon" ? "c" : info.flash ? "f" : "n", x: text };
 }
 export function updateSearch(list, url, entry) {
   const rest = (list || []).filter((e) => e.u !== url);
@@ -605,6 +634,10 @@ export function newPageContent(type) {
     return `<h1>נייער פאלדער</h1>
 <p class="dek">א קורצע שורה וואס די ארטיקלען אין דעם פאלדער ערקלערן.</p>
 <figure class="pic lead" style="width:100%"><img src="/assets/placeholder.svg" alt="" data-placeholder="1"><figcaption>בילד: </figcaption></figure>`;
+  if (type === "cartoon")
+    return `<h1>נייער קארטאן</h1>
+<figure class="pic lead" style="width:100%"><img src="/assets/placeholder.svg" alt="" data-placeholder="1"><figcaption class="credit">קארטאן: (דער צייכענער) · (וואו עס איז ארויס)</figcaption></figure>
+<p>א קורצע ערקלערונג פון דעם קארטאן.</p>`;
   if (type === "news")
     return `<h1>נייער טיטל</h1>
 <p class="dek">א קורצע שורה וואס זאגט וואס איז געשען.</p>

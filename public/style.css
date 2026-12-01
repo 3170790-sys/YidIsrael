@@ -445,3 +445,22 @@ ol.steps li { margin-bottom: .55em; }
 :root[data-theme="dark"] .not-done { background: #3a2e12; color: #f3cf7a; }
 .not-done-note { margin: 12px 0 0; padding: 10px 14px; border-radius: 8px; background: #fff3d6; color: #6b4600; border-inline-start: 4px solid #e1b34d; font-size: .95rem; }
 :root[data-theme="dark"] .not-done-note { background: #3a2e12; color: #f3cf7a; }
+/* cartoons page: each cartoon in full, newest first */
+.cartoon-list { display: grid; gap: 28px; margin-top: 8px; }
+.cartoon { padding-bottom: 24px; border-bottom: 1px solid var(--line); }
+.cartoon:last-child { border-bottom: 0; }
+.cartoon-head time { display: block; color: var(--muted); font-size: .85rem; margin-bottom: 4px; }
+.cartoon-head h2 { margin: 0 0 12px; font-size: 1.35rem; }
+.cartoon-head h2 a { color: var(--heading); text-decoration: none; }
+.cartoon-head h2 a:hover { text-decoration: underline; }
+.cartoon-pic { display: block; }
+.cartoon-pic img { display: block; width: 100%; height: auto; border-radius: 8px; border: 1px solid var(--line); background: var(--surface); }
+.cartoon-credit { margin: 6px 0 0; color: var(--muted); font-size: .78rem; }
+.cartoon-text { margin-top: 10px; font-size: 1.05rem; }
+.cartoon-text p { margin: 0 0 8px; }
+.empty-note { margin: 18px 0; padding: 18px; border-radius: 8px; background: var(--surface); border: 1px dashed var(--line); color: var(--muted); text-align: center; }
+/* five tabs: keep the menu on one line on phones */
+@media (max-width: 520px) {
+  nav { gap: 10px; }
+  nav a { font-size: calc(var(--menu-size, 1rem) * .92); padding: 8px 1px; }
+}

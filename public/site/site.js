@@ -108,7 +108,7 @@
     if (!words.length) return;
     box.innerHTML = "<p class=\"search-count\">זוכט…</p>";
     fetch("/site/search.json").then(function (r) { return r.json(); }).then(function (list) {
-      var kinds = { n: "נייעס", f: "בליץ נייעס", a: "ארטיקל" }, found = [];
+      var kinds = { n: "נייעס", f: "בליץ נייעס", a: "ארטיקל", c: "קארטאן" }, found = [];
       list.forEach(function (e) {
         var inTitle = find(e.t, words), inText = find(e.x, words);
         if (inTitle || inText) found.push({ e: e, snip: inText || "" });

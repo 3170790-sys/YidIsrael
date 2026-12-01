@@ -415,7 +415,7 @@ async function save(request, env) {
 
   const meta = { ...parsed.meta };
   const m = body.meta || {};
-  if (meta.type === "news" && isDate(m.date)) meta.date = m.date;
+  if ((meta.type === "news" || meta.type === "cartoon") && isDate(m.date)) meta.date = m.date;
   if (meta.type === "news" && typeof m.flash === "boolean") {
     if (m.flash) meta.flash = true;
     else delete meta.flash;
@@ -546,7 +546,7 @@ function nowLocal() {
 async function createPage(request, env) {
   await requireEditor(request, env);
   const body = await request.json();
-  const type = ["article", "folder"].includes(body.type) ? body.type : "news";
+  const type = ["article", "folder", "cartoon"].includes(body.type) ? body.type : "news";
   let slug = String(body.slug || "").toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "").slice(0, 60);
   const stamp = nowLocal();
   const date = stamp.slice(0, 10);
@@ -555,7 +555,7 @@ async function createPage(request, env) {
   let path;
   for (let i = 1; i < 50; i++) {
     const name = `${slug}${i > 1 ? "-" + i : ""}`;
-    const base = type === "news" ? `news/${name}-${date}.html` : type === "folder" ? `folders/${name}.html` : `${name}.html`;
+    const base = type === "news" ? `news/${name}-${date}.html` : type === "cartoon" ? `cartoons/${name}-${date}.html` : type === "folder" ? `folders/${name}.html` : `${name}.html`;
     if (manifest.some((p) => p.path === base)) continue;
     if (await getFile(env, "public/" + base)) continue;
     path = base;
@@ -563,7 +563,7 @@ async function createPage(request, env) {
   }
   if (!path) throw new HttpError(409, "Couldn't make an address for the page. Try another name.");
   const n = Math.max(0, ...manifest.filter((p) => p.type === type).map((p) => p.n || 0)) + 1;
-  const meta = { type, n, draft: true, ...(type === "news" ? { date: stamp, ...(body.flash ? { flash: true } : {}) } : {}), ...(type === "folder" ? { articles: [] } : {}) };
+  const meta = { type, n, draft: true, ...(type === "news" ? { date: stamp, ...(body.flash ? { flash: true } : {}) } : {}), ...(type === "cartoon" ? { date: stamp } : {}), ...(type === "folder" ? { articles: [] } : {}) };
   const content = newPageContent(type);
   const next = updateManifest(manifest, pageInfo(path, meta, content));
   const html = renderPage(path, meta, content, { site, manifest: next });
