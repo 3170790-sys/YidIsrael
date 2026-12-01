@@ -124,6 +124,10 @@
   "image": "/uploads/2026/11/video-ben-chaim-1818.jpg",
   "imageAlt": "",
   "article": "/elections-2026",
+  "video": true,
+  "driveVideos": [
+   "1UKOVorzQCMIbFobHjKvjDkqYB8hIPvFf"
+  ],
   "draft": false,
   "flash": false
  },
@@ -138,6 +142,10 @@
   "image": "/uploads/2026/11/video-magal-tibi-1807.jpg",
   "imageAlt": "",
   "article": "/elections-2026",
+  "video": true,
+  "driveVideos": [
+   "11QEbqhGKYBH0tYcU9hKGIJMF5MJbtG-j"
+  ],
   "draft": false,
   "flash": false
  },
@@ -238,6 +246,10 @@
   "image": "/uploads/2026/11/video-netanyahu-1720.jpg",
   "imageAlt": "",
   "article": "/elections-2026",
+  "video": true,
+  "driveVideos": [
+   "1Li8us6S6Fa3HWG_Ncmp20yAWWKrk6Svr"
+  ],
   "draft": false,
   "flash": false
  },
@@ -327,6 +339,10 @@
   "image": "/uploads/2026/11/video-lieberman-1119.jpg",
   "imageAlt": "",
   "article": "/elections-2026",
+  "video": true,
+  "driveVideos": [
+   "1I7f2isKsfMVmAJCWREMhMOSCG_TpS1j-"
+  ],
   "draft": false,
   "flash": false
  },
@@ -397,6 +413,10 @@
   "image": "/uploads/2026/11/video-eisenkot-1109.jpg",
   "imageAlt": "",
   "article": "/elections-2026",
+  "video": true,
+  "driveVideos": [
+   "1Sq4N9sspExy_-K4hj-wrmOcdzsCXEVig"
+  ],
   "draft": false,
   "flash": false
  },

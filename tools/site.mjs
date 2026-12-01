@@ -35,6 +35,7 @@ export const LABELS = {
   isRead: "דו האסט עס געליינט",
   notDone: "נאך נישט פארטיג",
   notDoneLong: "דער פאלדער איז נאך נישט פארטיג. עס קומען נאך ארטיקלען.",
+  video: "ווידעא",
   cartoons: "קארטאאנס",
   cartoon: "קארטאן",
   noCartoons: "עס זענען נאך נישט קיין קארטאאנס. באלד קומען די ערשטע.",
@@ -128,10 +129,21 @@ export function pageInfo(path, meta, content) {
     article: meta.article ? normUrl(meta.article) : "",
     ...(meta.type === "folder" ? { articles: folderUrls(meta.articles), ...(meta.inProgress ? { inProgress: true } : {}) } : {}),
     ...(meta.type === "cartoon" ? cartoonParts(content) : {}),
+    ...videoParts(content),
     draft: !!meta.draft,
     flash: !!meta.flash,
     ...(meta.flash ? { text: flashText.slice(0, 700) } : {}),
   };
+}
+
+// the videos on a page: "video" for the label, and the Google Drive ones, which play
+// through /api/video/<id> (only ids listed here are played, so it is not open to any file)
+export const driveIds = (content) =>
+  [...new Set([...String(content).matchAll(/<iframe\b[^>]*\ssrc="https:\/\/drive\.google\.com\/file\/d\/([\w-]{10,100})\/preview/gi)].map((m) => m[1]))];
+function videoParts(content) {
+  if (!/<figure\b[^>]*class="[^"]*\bvideo\b/i.test(content)) return {};
+  const ids = driveIds(content).slice(0, 10);
+  return { video: true, ...(ids.length ? { driveVideos: ids } : {}) };
 }
 
 // a cartoon's credit (the small line under its picture) and its explanation, for the cartoons page
@@ -378,9 +390,14 @@ const contentBlock = (cls, content) => `<div class="${cls}" data-editable="conte
 
 const timeTag = (d) => (d ? `<time datetime="${esc(d)}">${esc(fmtDate(d))}</time>` : "");
 
+const PLAY_ICON = '<svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><path fill="currentColor" d="M8 5.5v13l11-6.5z"/></svg>';
+// the "video" label, on a picture (badge) or in a line of text (tag)
+const videoBadge = (it) => (it.video ? `<span class="vid-badge">${PLAY_ICON}${LABELS.video}</span>` : "");
+const videoTag = (it) => (it.video ? `<span class="vid-tag">${PLAY_ICON}${LABELS.video}</span>` : "");
+
 function thumb(it, label) {
-  if (it.image) return `<span class="thumb"><img src="${esc(it.image)}" alt="${esc(it.imageAlt)}" loading="lazy"></span>`;
-  return `<span class="thumb thumb-empty" aria-hidden="true"><span>${esc(label)}</span></span>`;
+  if (it.image) return `<span class="thumb"><img src="${esc(it.image)}" alt="${esc(it.imageAlt)}" loading="lazy">${videoBadge(it)}</span>`;
+  return `<span class="thumb thumb-empty" aria-hidden="true"><span>${esc(label)}</span>${videoBadge(it)}</span>`;
 }
 
 function newsCard(it, lead = false) {
@@ -388,7 +405,7 @@ function newsCard(it, lead = false) {
 }
 
 function miniItem(it, label) {
-  return `<li><a href="${esc(it.url)}">${thumb(it, label)}<span class="mini-text"><strong>${esc(it.title)}</strong>${it.date ? timeTag(it.date) : ""}</span></a></li>`;
+  return `<li><a href="${esc(it.url)}">${thumb(it, label)}<span class="mini-text"><strong>${esc(it.title)}</strong>${it.date ? timeTag(it.date) : ""}${videoTag(it)}</span></a></li>`;
 }
 
 function articleCard(it) {
@@ -451,7 +468,7 @@ const joinButton = (site) =>
 function flashItem(it, full = false) {
   const text = it.text || (it.dek && it.dek !== it.title ? it.dek : it.title);
   const cut = !full && text.length > 400;
-  return `<li><a href="${esc(it.url)}">${timeTag(it.date)}<span>${esc(cut ? cutWords(text, 380) : text)}</span>${cut ? `<em class="more">${LABELS.readMore}</em>` : ""}</a></li>`;
+  return `<li><a href="${esc(it.url)}">${timeTag(it.date)}<span>${videoTag(it)}${esc(cut ? cutWords(text, 380) : text)}</span>${cut ? `<em class="more">${LABELS.readMore}</em>` : ""}</a></li>`;
 }
 
 const flashBox = (flash, path, count = 8) => {
@@ -535,10 +552,10 @@ ${sideHtml}
     const kicker = type === "cartoon"
       ? `<p class="kicker"><a href="/cartoons">${LABELS.cartoons}</a>${timeTag(meta.date)}</p>`
       : isNews
-      ? `<p class="kicker"><a href="${info.flash ? "/flash" : "/news"}">${info.flash ? LABELS.flash : LABELS.news}</a>${timeTag(meta.date)}</p>`
+      ? `<p class="kicker"><a href="${info.flash ? "/flash" : "/news"}">${info.flash ? LABELS.flash : LABELS.news}</a>${timeTag(meta.date)}${videoTag(info)}</p>`
       : folder && part >= 0
-        ? `<p class="kicker kicker-folder"><a href="${esc(folder.url)}">${FOLDER_ICON}${esc(folder.title)}</a><span>${esc(LABELS.part(part + 1, members.length))}</span></p>`
-        : `<p class="kicker"><a href="/articles">${LABELS.article}</a></p>`;
+        ? `<p class="kicker kicker-folder"><a href="${esc(folder.url)}">${FOLDER_ICON}${esc(folder.title)}</a><span>${esc(LABELS.part(part + 1, members.length))}</span>${videoTag(info)}</p>`
+        : `<p class="kicker"><a href="/articles">${LABELS.article}</a>${videoTag(info)}</p>`;
     let after = isNews ? "" : readButton(info.url);
     if (folder && part >= 0) after += folderBox(folder, members, info.url);
     if (isNews && info.article) {

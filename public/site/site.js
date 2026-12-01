@@ -190,12 +190,27 @@
 })();
 
 // a video shows its own picture while the player loads.
-// Google Drive's player is cramped and unreliable inside a page on phones, so there
-// a Drive video shows its picture with a play button, and a tap opens Drive's player full-size.
+// A Google Drive video plays in the page's own player (also on phones, right in the page):
+// the file comes through /api/video/<id>. If that ever fails, it falls back to Drive's
+// player: inside the page on a computer, or a tap that opens it full-size on a phone.
 (function () {
   var figs = document.querySelectorAll("figure.video");
   var phone = false;
   try { phone = window.matchMedia("(hover: none), (max-width: 700px)").matches; } catch (err) {}
+  var PLAY = "\u05e9\u05e4\u05d9\u05dc\u05df \u05d3\u05d9 \u05d5\u05d5\u05d9\u05d3\u05e2\u05d0";
+  function fallback(frame, vid, ifr, id, p) {
+    if (!vid.parentNode) return;
+    if (!phone) { frame.replaceChild(ifr, vid); return; }
+    var a = document.createElement("a");
+    a.className = "video-tap";
+    a.href = "https://drive.google.com/file/d/" + id + "/preview";
+    a.target = "_blank";
+    a.rel = "noopener";
+    a.setAttribute("aria-label", PLAY);
+    a.innerHTML = '<span class="video-play" aria-hidden="true"></span>';
+    frame.replaceChild(a, vid);
+    frame.style.background = p ? '#000 url("' + p + '") center / cover no-repeat' : "#000";
+  }
   for (var i = 0; i < figs.length; i++) {
     var fig = figs[i];
     var p = fig.getAttribute("data-poster") || "";
@@ -205,15 +220,19 @@
     if (p) frame.style.background = '#000 url("' + p + '") center / contain no-repeat';
     var ifr = frame.querySelector("iframe");
     var m = ifr && /^https:\/\/drive\.google\.com\/file\/d\/([\w-]+)\/preview/.exec(ifr.getAttribute("src") || "");
-    if (!m || !phone || window.YI_EDIT) continue;
-    var a = document.createElement("a");
-    a.className = "video-tap";
-    a.href = "https://drive.google.com/file/d/" + m[1] + "/preview";
-    a.target = "_blank";
-    a.rel = "noopener";
-    a.setAttribute("aria-label", "\u05e9\u05e4\u05d9\u05dc\u05Df \u05d3\u05d9 \u05d5\u05d5\u05d9\u05d3\u05e2\u05d0");
-    a.innerHTML = '<span class="video-play" aria-hidden="true"></span>';
-    frame.replaceChild(a, ifr);
-    frame.style.background = p ? '#000 url("' + p + '") center / cover no-repeat' : "#000";
+    if (!m || window.YI_EDIT) continue;
+    var vid = document.createElement("video");
+    vid.className = "video-own";
+    vid.controls = true;
+    vid.preload = "none";
+    vid.setAttribute("playsinline", "");
+    vid.setAttribute("webkit-playsinline", "");
+    vid.setAttribute("aria-label", PLAY);
+    if (p) vid.poster = p;
+    vid.src = "/api/video/" + m[1];
+    (function (frame, vid, ifr, id, p) {
+      vid.addEventListener("error", function () { fallback(frame, vid, ifr, id, p); });
+    })(frame, vid, ifr, m[1], p);
+    frame.replaceChild(vid, ifr);
   }
 })();

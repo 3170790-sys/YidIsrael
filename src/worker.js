@@ -50,6 +50,7 @@ export default {
       if (url.pathname === "/api/new" && request.method === "POST") return await createPage(request, env);
       // yidisrael.com/edit/<any page>, for example /edit/news or /edit/netanyahu: edit that page
       if (url.pathname.startsWith("/edit/")) return Response.redirect(new URL("/edit/open?url=" + encodeURIComponent(url.pathname.slice(5)), request.url), 302);
+      if (url.pathname.startsWith("/api/video/") && (request.method === "GET" || request.method === "HEAD")) return await driveVideo(request, env, url);
       if (url.pathname.startsWith("/api/")) return new Response("Not found", { status: 404 });
       return env.ASSETS.fetch(request);
     } catch (err) {
@@ -576,4 +577,38 @@ async function createPage(request, env) {
     `New ${type} page ${path} (draft) from the site editor`
   );
   return json({ ok: true, path });
+}
+
+// ---- videos ------------------------------------------------------------------
+// A Google Drive video on our pages plays in the page's own player (also on phones),
+// so the file is passed through from Drive here, a piece at a time as the player asks.
+// Only videos that are on the site's pages (listed in the manifest) are passed through.
+async function driveVideo(request, env, url) {
+  const id = url.pathname.slice("/api/video/".length).replace(/\.mp4$/, "");
+  const notFound = () => new Response("Not found", { status: 404, headers: { "cache-control": "no-store" } });
+  if (!/^[\w-]{10,100}$/.test(id)) return notFound();
+  const mf = await env.ASSETS.fetch(new Request(new URL("/site/manifest.json", url)));
+  let manifest = [];
+  try { manifest = await mf.json(); } catch (e) {}
+  if (!manifest.some((p) => (p.driveVideos || []).includes(id))) return notFound();
+  const headers = {};
+  const range = request.headers.get("range");
+  if (range && /^bytes=\d*-\d*$/.test(range)) headers.range = range;
+  const up = await fetch(`https://drive.usercontent.google.com/download?id=${id}&export=download&confirm=t`, { method: request.method, headers, redirect: "follow" });
+  const type = up.headers.get("content-type") || "";
+  // Drive answers with a web page (not the video) when it won't hand over the file
+  if (!(up.status === 200 || up.status === 206) || /text\/html/i.test(type)) {
+    if (up.body) up.body.cancel().catch(() => {});
+    return new Response("The video is not available right now.", { status: 502, headers: { "cache-control": "no-store" } });
+  }
+  const out = new Headers();
+  for (const k of ["content-length", "content-range", "last-modified", "etag"]) {
+    const v = up.headers.get(k);
+    if (v) out.set(k, v);
+  }
+  out.set("content-type", /^video\//i.test(type) ? type : "video/mp4");
+  out.set("accept-ranges", "bytes");
+  out.set("cache-control", "public, max-age=3600");
+  out.set("x-content-type-options", "nosniff");
+  return new Response(request.method === "HEAD" ? null : up.body, { status: up.status, headers: out });
 }

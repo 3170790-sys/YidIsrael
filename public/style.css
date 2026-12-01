@@ -464,3 +464,15 @@ ol.steps li { margin-bottom: .55em; }
   nav { gap: 10px; }
   nav a { font-size: calc(var(--menu-size, 1rem) * .92); padding: 8px 1px; }
 }
+/* a video plays in the page's own player */
+.video video.video-own { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; border-radius: 8px; background: #000; object-fit: contain; }
+/* the "video" label: on a picture in the lists, and in a line of text */
+.thumb { position: relative; }
+.thumb .vid-badge { border: 0; opacity: 1; position: absolute; inset-inline-start: 8px; bottom: 8px; display: inline-flex; align-items: center; gap: 4px; padding: 3px 9px 3px 7px; border-radius: 20px; background: rgba(0,0,0,.72); color: #fff; font-family: var(--font-body); font-size: .78rem; font-weight: 700; line-height: 1.4; pointer-events: none; }
+.vid-badge svg, .vid-tag svg { flex: none; }
+.vid-tag { display: inline-flex; align-items: center; gap: 3px; padding: 1px 8px 1px 6px; border-radius: 20px; background: var(--heading); color: #fff; font-family: var(--font-body); font-size: .75rem; font-weight: 700; line-height: 1.5; vertical-align: middle; white-space: nowrap; }
+:root[data-theme="dark"] .vid-tag { background: #2b4fd6; }
+.flash-list .vid-tag { margin-inline-end: 6px; font-size: .72rem; }
+.flash-list a:hover .vid-tag { text-decoration: none; }
+.mini-text .vid-tag { align-self: flex-start; margin-top: 3px; }
+.mini .thumb .vid-badge { font-size: 0; padding: 4px; inset-inline-start: 4px; bottom: 4px; }
