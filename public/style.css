@@ -504,10 +504,18 @@ ol.steps li { margin-bottom: .55em; }
 .who-ministries { list-style: none; padding: 0; margin: 14px 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 10px; }
 .who-letter { display: grid; grid-template-columns: 2.2em 1fr; gap: 6px 10px; align-items: start; border-top: 1px solid var(--line); padding: 8px 0; }
 .who-letter h3 { margin: 0; font-size: 1.3rem; color: var(--accent); line-height: 1.6; }
-.who-names { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); gap: 2px 14px; }
-.who-names li { padding: 4px 6px; border-radius: 6px; scroll-margin-top: 90px; }
-.who-names b { font-weight: 600; }
-.who-party { color: var(--muted); font-size: .8rem; white-space: nowrap; }
+.who-names { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(104px, 1fr)); gap: 14px 10px; }
+.who-names li { display: flex; flex-direction: column; align-items: center; text-align: center; padding: 6px 4px; border-radius: 10px; scroll-margin-top: 90px; }
+.who-pic { display: block; width: 100%; max-width: 112px; height: auto; aspect-ratio: 1; object-fit: cover; border-radius: 50%; border: 3px solid var(--accent); background: var(--surface); margin-bottom: 6px; }
+.who-names b { font-weight: 600; font-size: .95rem; line-height: 1.25; }
+.who-party { color: var(--muted); font-size: .78rem; line-height: 1.3; margin-top: 2px; }
+.who-credit { font-size: .82rem; color: var(--muted); margin-top: 6px; }
+@media (max-width: 600px) {
+  .who-letter { grid-template-columns: 1fr; gap: 4px; }
+  .who-letter h3 { line-height: 1.2; }
+  .who-names { grid-template-columns: repeat(3, 1fr); gap: 12px 6px; }
+  .who-names b { font-size: .88rem; }
+}
 .who-names li:target, .who-card:target { background: color-mix(in srgb, var(--accent) 18%, var(--surface)); outline: 2px solid var(--accent); }
 /* on a news item: links to the people and ministries it talks about */
 .who-links { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 8px; margin: 18px 0 6px; padding-top: 12px; border-top: 1px solid var(--line); font-size: .9rem; }
