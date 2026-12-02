@@ -84,6 +84,36 @@
   "flash": false
  },
  {
+  "path": "news/bennett-tibi-2010-debate-2026-12-02.html",
+  "url": "/news/bennett-tibi-2010-debate-2026-12-02",
+  "type": "news",
+  "title": "אזוי האט בענעט גערעדט מיט טיבי אין 2010, ווען טיבי האט אים גערופן א זידלער",
+  "dek": "פון א טעלעוויזיע וויכוח אין 2010",
+  "date": "2026-12-02T12:46",
+  "n": 149,
+  "image": "/uploads/2026/12/video-bennett-tibi-2010.jpg",
+  "imageAlt": "",
+  "article": "/elections-2026",
+  "video": true,
+  "draft": false,
+  "flash": false
+ },
+ {
+  "path": "news/eisenkot-government-with-raam-2026-12-02.html",
+  "url": "/news/eisenkot-government-with-raam-2026-12-02",
+  "type": "news",
+  "title": "א חודש פאר די וואלן: גדי אייזנקאט זאגט וואס וועט זיין אויב ער מאכט א רעגירונג מיט רע\"ם",
+  "dek": "פון פגוש את העיתונות, קאנאל 12",
+  "date": "2026-12-02T12:45",
+  "n": 148,
+  "image": "/uploads/2026/12/video-eisenkot-raam.jpg",
+  "imageAlt": "",
+  "article": "/elections-2026",
+  "video": true,
+  "draft": false,
+  "flash": false
+ },
+ {
   "path": "news/blitz-utj-goldknopf-speaker-2026-12-02.html",
   "url": "/news/blitz-utj-goldknopf-speaker-2026-12-02",
   "type": "news",
