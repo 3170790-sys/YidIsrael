@@ -121,9 +121,10 @@
   "dek": "פון דער כנסת, ח\"כ יהודה ווייס'ס ערשטע רעדע",
   "date": "2026-12-02T10:48",
   "n": 145,
-  "image": "",
+  "image": "/uploads/2026/12/video-weiss-first-speech.jpg",
   "imageAlt": "",
   "article": "/elections-2026",
+  "video": true,
   "draft": false,
   "flash": false
  },
@@ -358,9 +359,10 @@
   "dek": "פון דער כנסת, ח\"כ מיכאל מלכיאלי (ש\"ס)",
   "date": "2026-12-02T09:13",
   "n": 129,
-  "image": "",
+  "image": "/uploads/2026/12/video-malchieli.jpg",
   "imageAlt": "",
   "article": "/elections-2026",
+  "video": true,
   "draft": false,
   "flash": false
  },
