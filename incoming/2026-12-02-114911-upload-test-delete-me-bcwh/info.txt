@@ -1,0 +1,8 @@
+What it is:
+Test upload by Claude, delete me
+
+File: upload-test-delete-me.mp4
+Size: 31458057 bytes (30.0 MB)
+Type: video/mp4
+Uploaded: 2026-12-02 11:49:11 New York time
+Pieces: 4

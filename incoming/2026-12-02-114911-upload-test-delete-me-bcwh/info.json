@@ -1,0 +1,30 @@
+{
+  "id": "2026-12-02-114911-upload-test-delete-me-bcwh",
+  "description": "Test upload by Claude, delete me",
+  "file_name": "upload-test-delete-me.mp4",
+  "type": "video/mp4",
+  "size": 31458057,
+  "uploaded_ny": "2026-12-02 11:49:11",
+  "parts": [
+    {
+      "file": "part0001",
+      "size": 8388608,
+      "sha": "3cfa311c581dfa64cfbd24f98879dd250cbe0d60"
+    },
+    {
+      "file": "part0002",
+      "size": 8388608,
+      "sha": "9c2cd0a853a933ef80d3f63f3372d05dbecf5352"
+    },
+    {
+      "file": "part0003",
+      "size": 8388608,
+      "sha": "faf5549be772f7c25df658b5c80c98ff4592e04c"
+    },
+    {
+      "file": "part0004",
+      "size": 6292233,
+      "sha": "530510881cedba868b40642b90863b95900e3f96"
+    }
+  ]
+}
