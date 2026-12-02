@@ -405,16 +405,20 @@ function thumb(it, label) {
   return `<span class="thumb thumb-empty" aria-hidden="true"><span>${esc(label)}</span>${videoBadge(it)}</span>`;
 }
 
+// a post or article with no picture shows no picture box at all, just its date, headline and text
+const picOnly = (it) => (it.image ? thumb(it) : "");
+const noPic = (it) => (it.image ? "" : " no-pic");
+
 function newsCard(it, lead = false) {
-  return `<article class="ncard${lead ? " ncard-lead" : ""}"><a href="${esc(it.url)}">${thumb(it, LABELS.news)}<span class="ncard-text">${timeTag(it.date)}<h3>${esc(it.title)}</h3>${it.dek ? `<p>${esc(it.dek)}</p>` : ""}</span></a></article>`;
+  return `<article class="ncard${lead ? " ncard-lead" : ""}${noPic(it)}"><a href="${esc(it.url)}">${picOnly(it)}<span class="ncard-text">${timeTag(it.date)}${it.image ? "" : videoTag(it)}<h3>${esc(it.title)}</h3>${it.dek ? `<p>${esc(it.dek)}</p>` : ""}</span></a></article>`;
 }
 
 function miniItem(it, label) {
-  return `<li><a href="${esc(it.url)}">${thumb(it, label)}<span class="mini-text"><strong>${esc(it.title)}</strong>${it.date ? timeTag(it.date) : ""}${videoTag(it)}</span></a></li>`;
+  return `<li${it.image ? "" : ' class="no-pic"'}><a href="${esc(it.url)}">${picOnly(it)}<span class="mini-text"><strong>${esc(it.title)}</strong>${it.date ? timeTag(it.date) : ""}${videoTag(it)}</span></a></li>`;
 }
 
 function articleCard(it) {
-  return `<article class="acard" data-read-url="${esc(it.url)}"><a href="${esc(it.url)}">${thumb(it, LABELS.article)}${TICK}<span class="acard-text"><h3>${esc(it.title)}</h3>${it.dek ? `<p>${esc(it.dek)}</p>` : ""}</span></a></article>`;
+  return `<article class="acard${noPic(it)}" data-read-url="${esc(it.url)}"><a href="${esc(it.url)}">${picOnly(it)}${TICK}<span class="acard-text"><h3>${esc(it.title)}</h3>${it.dek ? `<p>${esc(it.dek)}</p>` : ""}</span></a></article>`;
 }
 
 // ---- folders and reading progress ----

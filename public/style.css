@@ -145,6 +145,9 @@ main { min-height: 60vh; padding-block: 28px 10px; }
 .mini time { display: block; font-size: .75rem; }
 .mini-plain a { grid-template-columns: 1fr; }
 .mini-plain .thumb { display: none; }
+.mini .no-pic a { grid-template-columns: 1fr; }
+.ncard-lead.no-pic a { grid-template-columns: 1fr; }
+.ncard.no-pic .vid-tag { margin-inline-start: 8px; }
 
 /* a news item or an article */
 .kicker { display: flex; align-items: center; gap: 12px; margin-bottom: 10px; font-size: .9rem; }
