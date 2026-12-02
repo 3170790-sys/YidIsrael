@@ -7,8 +7,8 @@
     "binding": "ASSETS",
     "html_handling": "auto-trailing-slash",
     "not_found_handling": "404-page",
-    // only the editor runs code; every other page is served straight from public/
-    "run_worker_first": ["/edit", "/edit/*", "/api/*"]
+    // only the editor and the video upload page run code; every other page is served straight from public/
+    "run_worker_first": ["/edit", "/edit/*", "/api/*", "/upload", "/upload/"]
   },
   "vars": {
     "GITHUB_REPO": "3170790-sys/YidIsrael",

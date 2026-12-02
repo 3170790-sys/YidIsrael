@@ -43,6 +43,20 @@ Optional: set the Build command (Settings → Build) to `node tools/build.mjs`.
 Then every deploy also refreshes the side columns and the header and footer on
 every page. Without it, the editor refreshes the page you saved and the lists.
 
+## Sending videos (yidisrael.com/upload)
+
+https://yidisrael.com/upload is a private page for the owner (same password as
+the editor, not linked anywhere, noindex). Pick one or more videos of any size,
+write what each one is, press Send. The page cuts each video into pieces (8 MB,
+smaller on a bad connection), retries failed pieces, and remembers progress in
+the phone, so choosing the same video again carries on where it stopped.
+
+The Worker passes each piece straight to GitHub as a blob and checks its git id.
+When all pieces are in, one commit puts them on the separate branch
+`video-uploads` (never `main`, so uploads don't touch the live site), in
+`incoming/<id>/` with `part0001...`, `info.txt`, `info.json`, plus a line in
+`index.txt`. Claude's toolkit script `fetch-upload.py` joins them again.
+
 ## How the files work
 
 - Each page in `public/` has a `<!--meta {...}-->` line (type, date, order)

@@ -31,6 +31,7 @@ import {
   attr,
   FONTS,
 } from "../tools/site.mjs";
+import { UPLOAD_PAGE } from "./upload-page.js";
 
 const SESSION_DAYS = 60;
 const enc = new TextEncoder();
@@ -40,6 +41,11 @@ export default {
     const url = new URL(request.url);
     try {
       if (url.pathname === "/edit" || url.pathname === "/edit/") return await loginPage(request, env);
+      if (url.pathname === "/upload" || url.pathname === "/upload/") return await uploadPageRoute(request, env);
+      if (url.pathname === "/api/upload/part" && request.method === "POST") return await uploadPart(request, env);
+      if (url.pathname === "/api/upload/finish" && request.method === "POST") return await uploadFinish(request, env);
+      if (url.pathname === "/api/upload/list" && request.method === "GET") return await uploadList(request, env);
+      if (url.pathname === "/api/upload/delete" && request.method === "POST") return await uploadDelete(request, env);
       if (url.pathname === "/edit/try") return Response.redirect(new URL("/edit", request.url), 303);
       if (url.pathname === "/edit/open") return await openPage(request, env);
       if (url.pathname === "/edit/view") return await viewPage(request, env);
@@ -269,7 +275,7 @@ async function loginPage(request, env) {
   }
   return shell(
     "Sign in",
-    `<h1>Sign in to edit the site</h1>${bad ? '<p class="err">Wrong password.</p>' : ""}<form method="post" action="/api/login"><input type="hidden" name="next" value="${esc(next)}"><label>Password<br><input type="password" name="password" autocomplete="current-password" required autofocus></label><button>Sign in</button></form>`
+    `<h1>${next.startsWith("/upload") ? "Sign in to upload videos" : "Sign in to edit the site"}</h1>${bad ? '<p class="err">Wrong password.</p>' : ""}<form method="post" action="/api/login"><input type="hidden" name="next" value="${esc(next)}"><label>Password<br><input type="password" name="password" autocomplete="current-password" required autofocus></label><button>Sign in</button></form>`
   );
 }
 
@@ -616,4 +622,176 @@ async function driveVideo(request, env, url) {
   out.set("cache-control", "public, max-age=3600");
   out.set("x-content-type-options", "nosniff");
   return new Response(request.method === "HEAD" ? null : up.body, { status: up.status, headers: out });
+}
+
+// ---- video uploads (yidisrael.com/upload) ------------------------------------------
+// The owner sends videos of any size from the phone. The page cuts each video into
+// pieces; every piece goes straight to GitHub as a blob (the Worker only passes the
+// bytes through, so it does no heavy work). When all pieces are in, one commit puts
+// them in incoming/<id>/ on the branch video-uploads, with info.txt (what the video
+// is) and a line in index.txt. That branch is separate from main, so uploads never
+// touch the live site. Claude's toolkit script joins the pieces back into one file.
+
+const UPLOAD_BRANCH = "video-uploads";
+const UPLOAD_ID = /^\d{4}-\d{2}-\d{2}-\d{6}-[a-z0-9-]{1,40}$/;
+
+async function uploadPageRoute(request, env) {
+  const url = new URL(request.url);
+  if (!isSiteHost(env, url.host)) return shell("Upload", `<h1>Uploading works only on yidisrael.com</h1><p class="muted">Open <a href="https://yidisrael.com/upload">yidisrael.com/upload</a>.</p>`);
+  if (!configured(env)) return shell("Upload", `<h1>Uploading is not set up yet</h1>`);
+  if (!(await signedIn(request, env))) return Response.redirect(new URL("/edit?next=/upload", request.url), 303);
+  return new Response(UPLOAD_PAGE, { headers: { "content-type": "text/html; charset=utf-8", "cache-control": "no-store", "x-robots-tag": "noindex" } });
+}
+
+// one piece: the page sends {"encoding":"base64","content":"..."} and the git id it expects
+async function uploadPart(request, env) {
+  await requireEditor(request, env);
+  const expected = String(request.headers.get("x-blob-sha") || "").toLowerCase();
+  if (!/^[0-9a-f]{40}$/.test(expected)) throw new HttpError(400, "A piece came without its check number.");
+  const len = Number(request.headers.get("content-length") || 0);
+  if (!len || !request.body) throw new HttpError(411, "A piece came empty. Trying again.");
+  if (len > 40_000_000) throw new HttpError(413, "A piece is too big.");
+  const { readable, writable } = new FixedLengthStream(len);
+  request.body.pipeTo(writable).catch(() => {});
+  const res = await fetch(`https://api.github.com/repos/${env.GITHUB_REPO}/git/blobs`, {
+    method: "POST",
+    headers: {
+      authorization: "Bearer " + env.GITHUB_TOKEN,
+      accept: "application/vnd.github+json",
+      "user-agent": "yidisrael-video-upload",
+      "x-github-api-version": "2022-11-28",
+      "content-type": "application/json",
+    },
+    body: readable,
+  });
+  const text = await res.text();
+  if (!res.ok) throw new HttpError(res.status === 413 || res.status === 422 ? 413 : 502, "GitHub did not take this piece. Trying again.", `blob ${res.status} ${text.slice(0, 200)}`);
+  let sha = "";
+  try { sha = JSON.parse(text).sha; } catch {}
+  if (sha !== expected) throw new HttpError(502, "A piece arrived damaged. Trying again.", `sha ${sha} != ${expected}`);
+  return json({ sha });
+}
+
+function nyTime(d = new Date()) {
+  const p = Object.fromEntries(new Intl.DateTimeFormat("en-US", { timeZone: "America/New_York", year: "numeric", month: "2-digit", day: "2-digit", hour: "2-digit", minute: "2-digit", second: "2-digit", hourCycle: "h23" }).formatToParts(d).map((x) => [x.type, x.value]));
+  return { date: `${p.year}-${p.month}-${p.day}`, time: `${p.hour}:${p.minute}:${p.second}`, compact: `${p.year}-${p.month}-${p.day}-${p.hour}${p.minute}${p.second}` };
+}
+
+const oneLine = (s, max) => String(s || "").replace(/[\t\r\n]+/g, " ").replace(/\s+/g, " ").trim().slice(0, max);
+
+// commit to the video-uploads branch; build(indexText) gives the tree entries
+async function commitUploads(env, build, message) {
+  for (let attempt = 0; attempt < 4; attempt++) {
+    const refRes = await gh(env, `git/ref/heads/${UPLOAD_BRANCH}`, { raw: true });
+    let head = null;
+    let baseTree = null;
+    if (refRes.ok) {
+      head = (await refRes.json()).object.sha;
+      baseTree = (await gh(env, `git/commits/${head}`)).tree.sha;
+    } else if (refRes.status !== 404) {
+      throw new HttpError(502, "GitHub did not answer properly. Trying again.", `ref ${refRes.status}`);
+    } else {
+      await refRes.text().catch(() => {});
+    }
+    const index = head ? await getFile(env, "index.txt", head) : null;
+    const entries = build(index ? index.text : "", !head);
+    const tree = await gh(env, "git/trees", { method: "POST", body: baseTree ? { base_tree: baseTree, tree: entries } : { tree: entries } });
+    const commit = await gh(env, "git/commits", { method: "POST", body: { message, tree: tree.sha, parents: head ? [head] : [] } });
+    const res = head
+      ? await gh(env, `git/refs/heads/${UPLOAD_BRANCH}`, { method: "PATCH", body: { sha: commit.sha, force: false }, raw: true })
+      : await gh(env, "git/refs", { method: "POST", body: { ref: "refs/heads/" + UPLOAD_BRANCH, sha: commit.sha }, raw: true });
+    if (res.ok) return commit.sha;
+    if (res.status !== 422 && res.status !== 409) throw new HttpError(502, "GitHub did not accept the upload.", `ref update ${res.status}`);
+  }
+  throw new HttpError(409, "GitHub was busy. Trying again.");
+}
+
+const UPLOADS_README = `Videos Avigdor sent from yidisrael.com/upload.
+Each upload is in incoming/<id>/: part0001, part0002, ... (join them in order), info.txt (what the video is) and info.json.
+index.txt has one line per upload: id, New York time, size, file name, description.
+This branch is only storage; it is not the website.
+`;
+
+async function uploadFinish(request, env) {
+  await requireEditor(request, env);
+  const body = await request.json();
+  const parts = Array.isArray(body.parts) ? body.parts : [];
+  const size = Number(body.size);
+  if (!parts.length || parts.length > 5000) throw new HttpError(400, "The upload has no pieces.");
+  let total = 0;
+  for (const p of parts) {
+    if (!/^[0-9a-f]{40}$/.test(String(p.sha)) || !(Number(p.size) > 0)) throw new HttpError(400, "A piece was wrong. Please upload again.");
+    total += Number(p.size);
+  }
+  if (!(size > 0) || total !== size) throw new HttpError(400, "Some pieces are missing. Please upload again.");
+  const name = oneLine(body.name, 200) || "video";
+  const description = String(body.description || "").replace(/\r/g, "").trim().slice(0, 4000);
+  const type = oneLine(body.type, 80);
+  const now = nyTime();
+  const slug = name.replace(/\.[a-z0-9]{1,5}$/i, "").toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "").slice(0, 30) || "video";
+  const id = `${now.compact}-${slug}-${Math.random().toString(36).slice(2, 6)}`;
+  const dir = `incoming/${id}`;
+  const info = {
+    id,
+    description,
+    file_name: name,
+    type,
+    size,
+    uploaded_ny: `${now.date} ${now.time}`,
+    parts: parts.map((p, i) => ({ file: `part${String(i + 1).padStart(4, "0")}`, size: Number(p.size), sha: p.sha })),
+  };
+  const infoTxt = `What it is:\n${description || "(nothing written)"}\n\nFile: ${name}\nSize: ${size} bytes (${(size / 1048576).toFixed(1)} MB)\nType: ${type || "?"}\nUploaded: ${now.date} ${now.time} New York time\nPieces: ${parts.length}\n`;
+  const line = [id, `${now.date} ${now.time}`, `${(size / 1048576).toFixed(1)}MB`, name, oneLine(description, 300)].join("\t");
+  await commitUploads(
+    env,
+    (indexText, fresh) => [
+      ...info.parts.map((p) => ({ path: `${dir}/${p.file}`, mode: "100644", type: "blob", sha: p.sha })),
+      { path: `${dir}/info.txt`, mode: "100644", type: "blob", content: infoTxt },
+      { path: `${dir}/info.json`, mode: "100644", type: "blob", content: JSON.stringify(info, null, 2) + "\n" },
+      { path: "index.txt", mode: "100644", type: "blob", content: (indexText.endsWith("\n") || !indexText ? indexText : indexText + "\n") + line + "\n" },
+      ...(fresh ? [{ path: "README.txt", mode: "100644", type: "blob", content: UPLOADS_README }] : []),
+    ],
+    `Video upload: ${name} [skip ci]`
+  );
+  return json({ ok: true, id });
+}
+
+function parseIndex(text) {
+  return String(text || "").split("\n").filter(Boolean).map((l) => {
+    const [id, time, size, name, description] = l.split("\t");
+    return { id, time, size, name, description: description || "" };
+  });
+}
+
+async function uploadList(request, env) {
+  const url = new URL(request.url);
+  if (!(configured(env) && isSiteHost(env, url.host) && (await signedIn(request, env)))) return json({ error: "Sign in first" }, 401);
+  const refRes = await gh(env, `git/ref/heads/${UPLOAD_BRANCH}`, { raw: true });
+  if (!refRes.ok) return json({ uploads: [] });
+  const head = (await refRes.json()).object.sha;
+  const index = await getFile(env, "index.txt", head);
+  return json({ uploads: parseIndex(index && index.text).slice(-15).reverse() });
+}
+
+// takes an upload off the branch again (used to clear a test or a wrong upload)
+async function uploadDelete(request, env) {
+  await requireEditor(request, env);
+  const body = await request.json();
+  const id = String(body.id || "");
+  if (!UPLOAD_ID.test(id)) throw new HttpError(400, "Unknown upload.");
+  const refRes = await gh(env, `git/ref/heads/${UPLOAD_BRANCH}`, { raw: true });
+  if (!refRes.ok) throw new HttpError(404, "Unknown upload.");
+  const head = (await refRes.json()).object.sha;
+  const listing = await gh(env, `contents/incoming/${id}?ref=${head}`, { raw: true });
+  if (!listing.ok) throw new HttpError(404, "Unknown upload.");
+  const files = (await listing.json()).filter((f) => f.type === "file").map((f) => f.path);
+  await commitUploads(
+    env,
+    (indexText) => [
+      ...files.map((path) => ({ path, mode: "100644", type: "blob", sha: null })),
+      { path: "index.txt", mode: "100644", type: "blob", content: parseIndex(indexText).filter((u) => u.id !== id).map((u) => [u.id, u.time, u.size, u.name, u.description].join("\t") + "\n").join("") },
+    ],
+    `Remove video upload ${id} [skip ci]`
+  );
+  return json({ ok: true });
 }
