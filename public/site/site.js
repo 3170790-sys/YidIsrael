@@ -236,3 +236,63 @@
     frame.replaceChild(vid, ifr);
   }
 })();
+
+// On a news item, flash or article: links to the people and ministries it talks about,
+// taken from the ווער איז ווער page (/who). Each entry there has an id and data-names
+// ("name|other spelling|..."), so editing that page keeps these links up to date.
+(function () {
+  if (window.YI_EDIT) return;
+  var type = document.documentElement.getAttribute("data-type");
+  if (!/^(news|article|cartoon)$/.test(type || "")) return;
+  var box = document.querySelector('.story [data-editable="content"]');
+  if (!box || !window.fetch || !window.DOMParser) return;
+  var HE = "א-ת";
+  function norm(t) {
+    return String(t || "").replace(/[֑-ׇ]/g, "").replace(/[׳’‘`]/g, "'").replace(/[״“”]/g, '"').replace(/[־\-]/g, " ").replace(/\s+/g, " ");
+  }
+  function escRe(s) { return s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"); }
+  fetch("/who").then(function (r) { return r.ok ? r.text() : ""; }).then(function (html) {
+    if (!html) return;
+    var doc = new DOMParser().parseFromString(html, "text/html");
+    var text = " " + norm(box.textContent) + " ";
+    var found = [];
+    [].forEach.call(doc.querySelectorAll("[id][data-names]"), function (el) {
+      var names = el.getAttribute("data-names").split("|");
+      var at = -1;
+      names.forEach(function (n) {
+        n = norm(n).trim();
+        if (n.length < 3) return;
+        var m = new RegExp("(^|[^" + HE + "])" + escRe(n) + "(?![" + HE + "])").exec(text);
+        if (m && (at < 0 || m.index < at)) at = m.index;
+      });
+      if (at < 0) return;
+      var label = el.querySelector("b, .who-role");
+      var name = label ? (label.firstChild && label.firstChild.nodeType === 3 ? label.firstChild.nodeValue : label.textContent) : names[0];
+      found.push({ at: at, id: el.id, name: String(name).trim() });
+    });
+    if (!found.length) return;
+    found.sort(function (a, b) { return a.at - b.at; });
+    var div = document.createElement("div");
+    div.className = "who-links";
+    var head = document.createElement("span");
+    head.textContent = "ווער איז ווער:";
+    div.appendChild(head);
+    found.slice(0, 10).forEach(function (f) {
+      var a = document.createElement("a");
+      a.href = "/who#" + f.id;
+      a.textContent = f.name;
+      div.appendChild(a);
+    });
+    box.parentNode.insertBefore(div, box.nextSibling);
+  }).catch(function () {});
+})();
+
+// phones: the menu slides sideways, so bring the tab of this page into view
+(function () {
+  var cur = document.querySelector("nav a[aria-current]");
+  var nav = cur && cur.parentNode;
+  if (!nav || nav.scrollWidth <= nav.clientWidth + 2) return;
+  var n = nav.getBoundingClientRect(), c = cur.getBoundingClientRect();
+  if (c.left < n.left + 20) nav.scrollLeft -= (n.left + 20 - c.left);
+  else if (c.right > n.right) nav.scrollLeft += (c.right - n.right + 20);
+})();

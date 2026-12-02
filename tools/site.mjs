@@ -368,7 +368,8 @@ const SUN = '<svg class="i-sun" viewBox="0 0 24 24" width="20" height="20" aria-
 const SEARCH_ICON = '<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="2.4"/><path d="M15.5 15.5L21 21" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg>';
 const MOON = '<svg class="i-moon" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="currentColor" d="M20.5 14.6A8.5 8.5 0 0 1 9.4 3.5a8.5 8.5 0 1 0 11.1 11.1z"/></svg>';
 
-function sectionOf(type) {
+function sectionOf(type, path) {
+  if (path === "who.html") return "/who";
   if (type === "flash-list") return "/flash";
   if (type === "news" || type === "news-list") return "/news";
   if (type === "article" || type === "article-list" || type === "folder") return "/articles";
@@ -386,8 +387,8 @@ function markCurrent(nav, section) {
   });
 }
 
-const headerHtml = (site, type) =>
-  `<header class="mast"><div class="wrap mast-inner"><div class="mast-part" data-part="header">\n${markCurrent(site.header, sectionOf(type))}\n</div><form class="site-search" action="/search" role="search"><input type="search" name="q" placeholder="${LABELS.searchPlaceholder}" aria-label="${LABELS.search}" enterkeyhint="search"><button type="submit" aria-label="${LABELS.search}" title="${LABELS.search}">${SEARCH_ICON}</button></form><button class="theme-toggle" type="button" aria-label="${LABELS.theme}" title="${LABELS.theme}">${SUN}${MOON}</button></div></header>`;
+const headerHtml = (site, type, path) =>
+  `<header class="mast"><div class="wrap mast-inner"><div class="mast-part" data-part="header">\n${markCurrent(site.header, sectionOf(type, path))}\n</div><form class="site-search" action="/search" role="search"><input type="search" name="q" placeholder="${LABELS.searchPlaceholder}" aria-label="${LABELS.search}" enterkeyhint="search"><button type="submit" aria-label="${LABELS.search}" title="${LABELS.search}">${SEARCH_ICON}</button></form><button class="theme-toggle" type="button" aria-label="${LABELS.theme}" title="${LABELS.theme}">${SUN}${MOON}</button></div></header>`;
 
 const footerHtml = (site) => `<footer class="site-footer"><div class="wrap footer" data-part="footer">\n${site.footer}\n</div></footer>`;
 
@@ -627,7 +628,7 @@ ${headHtml(path, meta, info, site)}
 </head>
 <body>
 <a class="skip" href="#main">${LABELS.skip}</a>
-${headerHtml(site, type)}
+${headerHtml(site, type, path)}
 ${body}
 ${footerHtml(site)}
 </body>

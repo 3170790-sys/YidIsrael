@@ -488,3 +488,34 @@ ol.steps li { margin-bottom: .55em; }
 .lean-right i { background: #1f5fd6; }
 .lean-left i { background: #d62b2b; }
 .lean-legend { display: flex; flex-wrap: wrap; gap: 18px; margin: -4px 0 18px; color: var(--muted); }
+
+/* ווער איז ווער (/who): the government and the Knesset members */
+.who-status { background: var(--surface); border-inline-start: 5px solid var(--accent); border-radius: 8px; padding: 12px 18px; margin: 18px 0; }
+.who-status p { margin: .4em 0; }
+.who-section h2 { border-bottom: 2px solid var(--line); padding-bottom: 6px; }
+.who-card { background: var(--surface); border: 1px solid var(--line); border-radius: 8px; padding: 12px 16px; scroll-margin-top: 90px; }
+.who-card p { margin: 0; }
+.who-role { font-family: var(--font-head); font-weight: var(--heading-weight, 700); color: var(--heading); font-size: 1.12rem; }
+.who-role span { font-family: var(--font-body, inherit); font-weight: 400; font-size: .85rem; color: var(--muted); }
+.who-what { margin-top: 4px !important; font-size: .95rem; }
+.who-who { margin-top: 6px !important; font-weight: 700; font-size: .92rem; }
+.who-now { margin-top: 6px !important; font-size: .9rem; color: var(--muted); }
+.who-pm { border-inline-start: 5px solid var(--accent); }
+.who-ministries { list-style: none; padding: 0; margin: 14px 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 10px; }
+.who-letter { display: grid; grid-template-columns: 2.2em 1fr; gap: 6px 10px; align-items: start; border-top: 1px solid var(--line); padding: 8px 0; }
+.who-letter h3 { margin: 0; font-size: 1.3rem; color: var(--accent); line-height: 1.6; }
+.who-names { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); gap: 2px 14px; }
+.who-names li { padding: 4px 6px; border-radius: 6px; scroll-margin-top: 90px; }
+.who-names b { font-weight: 600; }
+.who-party { color: var(--muted); font-size: .8rem; white-space: nowrap; }
+.who-names li:target, .who-card:target { background: color-mix(in srgb, var(--accent) 18%, var(--surface)); outline: 2px solid var(--accent); }
+/* on a news item: links to the people and ministries it talks about */
+.who-links { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 8px; margin: 18px 0 6px; padding-top: 12px; border-top: 1px solid var(--line); font-size: .9rem; }
+.who-links > span { color: var(--muted); font-weight: 700; }
+.who-links a { display: inline-block; padding: 3px 10px; border: 1px solid var(--line); border-radius: 999px; background: var(--surface); color: var(--ink); text-decoration: none; }
+.who-links a:hover { border-color: var(--accent); }
+/* six tabs: on phones the menu stays one line and slides sideways */
+@media (max-width: 520px) {
+  .mast-part nav { flex-wrap: nowrap; overflow-x: auto; max-width: 100%; gap: 14px; scrollbar-width: none; -webkit-overflow-scrolling: touch; mask-image: linear-gradient(to left, transparent 0, #000 22px); -webkit-mask-image: linear-gradient(to left, transparent 0, #000 22px); }
+  .mast-part nav::-webkit-scrollbar { display: none; }
+}

@@ -2850,5 +2850,19 @@
   "article": "",
   "draft": false,
   "flash": false
+ },
+ {
+  "path": "who.html",
+  "url": "/who",
+  "type": "page",
+  "title": "ווער איז ווער",
+  "dek": "דער ראש הממשלה, די מיניסטארן און וואס יעדער מיניסטעריום טוט, און אלע 120 חברי כנסת פון דער 26סטער כנסת.",
+  "date": "",
+  "n": 0,
+  "image": "/assets/elections-2026/knesset-plenum-2026.jpg",
+  "imageAlt": "די כנסת זאל מיט חברי כנסת",
+  "article": "",
+  "draft": false,
+  "flash": false
  }
 ]
