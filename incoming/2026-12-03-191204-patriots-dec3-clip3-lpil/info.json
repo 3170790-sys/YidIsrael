@@ -1,0 +1,35 @@
+{
+  "id": "2026-12-03-191204-patriots-dec3-clip3-lpil",
+  "description": "Patriots Dec 3 clip3 Ben Haim 243-324",
+  "file_name": "patriots-dec3-clip3.mp4",
+  "type": "video/mp4",
+  "size": 41278208,
+  "uploaded_ny": "2026-12-03 19:12:04",
+  "parts": [
+    {
+      "file": "part0001",
+      "size": 8388608,
+      "sha": "d1e3a13c14fb64ba7a0010b50c310d7f57019d31"
+    },
+    {
+      "file": "part0002",
+      "size": 8388608,
+      "sha": "e8d14d44ad66b16813a21a67bc0474618524706d"
+    },
+    {
+      "file": "part0003",
+      "size": 8388608,
+      "sha": "6eb143873ed96248c7590df536b0ec89f19152c5"
+    },
+    {
+      "file": "part0004",
+      "size": 8388608,
+      "sha": "5290cac649f9ae61b92c545dfa09535a901e9cc4"
+    },
+    {
+      "file": "part0005",
+      "size": 7723776,
+      "sha": "2651582c6d3263a2c2d1fd30bc9b67c95c07b099"
+    }
+  ]
+}
