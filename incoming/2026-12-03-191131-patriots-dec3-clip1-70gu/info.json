@@ -1,0 +1,35 @@
+{
+  "id": "2026-12-03-191131-patriots-dec3-clip1-70gu",
+  "description": "Patriots Dec 3 clip1 Zimri 2363-2437",
+  "file_name": "patriots-dec3-clip1.mp4",
+  "type": "video/mp4",
+  "size": 41505758,
+  "uploaded_ny": "2026-12-03 19:11:31",
+  "parts": [
+    {
+      "file": "part0001",
+      "size": 8388608,
+      "sha": "fa001364fe22b31084f40ccdf384b71a4a49cfd0"
+    },
+    {
+      "file": "part0002",
+      "size": 8388608,
+      "sha": "b57613c86221bd54cda498b307c0eea537e2d08a"
+    },
+    {
+      "file": "part0003",
+      "size": 8388608,
+      "sha": "20fa5541ba8d2f7a8a9f93d16e68429af00f1658"
+    },
+    {
+      "file": "part0004",
+      "size": 8388608,
+      "sha": "6caebc90ead1cb0bc0c14b549630c356e3d1bcef"
+    },
+    {
+      "file": "part0005",
+      "size": 7951326,
+      "sha": "4f7703ab7714e76f9b19d359d982476e4272a93e"
+    }
+  ]
+}
