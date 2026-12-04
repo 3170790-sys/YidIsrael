@@ -1,0 +1,40 @@
+{
+  "id": "2026-12-03-191147-patriots-dec3-clip2-uuj6",
+  "description": "Patriots Dec 3 clip2 Adamker 848-937",
+  "file_name": "patriots-dec3-clip2.mp4",
+  "type": "video/mp4",
+  "size": 48303099,
+  "uploaded_ny": "2026-12-03 19:11:47",
+  "parts": [
+    {
+      "file": "part0001",
+      "size": 8388608,
+      "sha": "53449e57c8e218d6d3c3afd074441585ac41081c"
+    },
+    {
+      "file": "part0002",
+      "size": 8388608,
+      "sha": "fad6a49d76844452f3ffb5997a80d2bd83655176"
+    },
+    {
+      "file": "part0003",
+      "size": 8388608,
+      "sha": "647b3a0bd94309c5de168f20a872b31af49b3298"
+    },
+    {
+      "file": "part0004",
+      "size": 8388608,
+      "sha": "ddfc5c2384b6325ac15473cbe30cdd2917945c67"
+    },
+    {
+      "file": "part0005",
+      "size": 8388608,
+      "sha": "37f2b059a2b34cc689659cbbd5eb95d0162fc188"
+    },
+    {
+      "file": "part0006",
+      "size": 6360059,
+      "sha": "d6bbda8b7648469f0346bae89910c16760b7e848"
+    }
+  ]
+}
