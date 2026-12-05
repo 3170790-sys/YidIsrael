@@ -394,7 +394,7 @@
   prev.className = "who-prev";
   if (onWho) { prev.href = "/who/knesset-25"; prev.textContent = "די פריערדיגע כנסת (25סטע)"; }
   else { prev.href = "/who"; prev.textContent = "די יעצטיגע כנסת (26סטע)"; }
-  if (!onWho) bar.appendChild(prev);
+  bar.appendChild(prev);
   first.parentNode.insertBefore(bar, first);
   var none = document.createElement("p");
   none.className = "who-none who-hide";
