@@ -544,3 +544,47 @@ ol.steps li { margin-bottom: .55em; }
 .credits-list h3 { font-size: 1.05rem; margin: 1.2em 0 .4em; }
 .credits-list ul { font-size: .86rem; line-height: 1.55; padding-inline-start: 1.1em; }
 .credits-list li { overflow-wrap: anywhere; margin: .15em 0; }
+
+/* members page: each tile opens the member's own page */
+.who-a { display: flex; flex-direction: column; align-items: center; width: 100%; color: inherit; text-decoration: none; }
+.who-a:hover b, .who-a:focus-visible b { color: var(--accent); text-decoration: underline; }
+/* members page tools: search, letter or party view, the 25th Knesset */
+.who-tools { border-bottom: 1px solid var(--line); padding: 10px 0; margin: 18px 0 8px; display: flex; flex-wrap: wrap; gap: 8px 10px; align-items: center; }
+.who-find { flex: 1 1 220px; min-width: 0; font: inherit; font-size: 1rem; padding: 9px 12px; border: 1px solid var(--line); border-radius: 999px; background: var(--surface); color: var(--ink); }
+.who-view { display: inline-flex; border: 1px solid var(--line); border-radius: 999px; overflow: hidden; }
+.who-view button { font: inherit; font-size: .9rem; padding: 7px 12px; border: 0; background: var(--surface); color: var(--ink); cursor: pointer; }
+.who-view button[aria-pressed="true"] { background: var(--heading); color: var(--paper); font-weight: 700; }
+.who-prev { font-size: .9rem; padding: 7px 12px; border: 1px solid var(--line); border-radius: 999px; background: var(--surface); color: var(--ink); text-decoration: none; white-space: nowrap; }
+.who-prev:hover { border-color: var(--accent); }
+.who-none { color: var(--muted); padding: 10px 0; }
+.who-party-group { border-top: 1px solid var(--line); padding: 10px 0; }
+.who-party-group h3 { margin: 0 0 8px; font-size: 1.15rem; color: var(--heading); }
+.who-party-group h3 span { color: var(--muted); font-weight: 400; font-size: .9rem; }
+.who-party-group .who-sub { color: var(--muted); font-size: .85rem; margin: -4px 0 8px; }
+html.who-by-party .who-letter { display: none; }
+html:not(.who-by-party) .who-parties { display: none; }
+.who-hide { display: none !important; }
+.who-k25-note { display: block; color: var(--muted); font-size: .72rem; line-height: 1.25; margin-top: 2px; }
+/* a member's own page */
+.mk-top { display: flex; gap: 18px; align-items: flex-start; margin: 14px 0 18px; }
+.mk-pic { flex: 0 0 auto; width: 38%; max-width: 220px; }
+.mk-photo { display: block; width: 100%; height: auto; aspect-ratio: 3 / 4; object-fit: cover; object-position: 50% 22%; border-radius: 10px; background: var(--surface); }
+.mk-cr { font-size: .72rem; color: var(--muted); margin: 4px 0 0; text-align: center; }
+.mk-cr a { color: inherit; }
+.mk-facts { flex: 1 1 auto; margin: 0; display: grid; gap: 8px; }
+.mk-facts dt { color: var(--muted); font-size: .82rem; }
+.mk-facts dd { margin: 0; font-weight: 700; font-size: 1rem; }
+.mk-terms dd { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 3px; font-weight: 400; }
+.mk-k { display: inline-block; min-width: 1.9em; text-align: center; padding: 2px 4px; border-radius: 6px; font-size: .8rem; border: 1px dashed var(--line); color: var(--muted); }
+.mk-k.on { background: var(--heading); border: 1px solid var(--heading); color: var(--paper); font-weight: 700; }
+.mk-roles { background: var(--surface); border: 1px solid var(--line); border-radius: 8px; padding: 10px 16px; margin: 0 0 18px; }
+.mk-roles h2 { font-size: 1.05rem; margin: 0 0 4px; }
+.mk-roles ul { margin: 0; padding-inline-start: 1.2em; }
+.mk-more { margin-top: 20px; font-weight: 700; }
+.who-news { margin-top: 18px; }
+@media (max-width: 560px) {
+  .mk-top { gap: 12px; }
+  .mk-pic { width: 40%; }
+  .mk-facts dd { font-size: .92rem; }
+  .who-view button, .who-prev { font-size: .82rem; padding: 6px 10px; }
+}

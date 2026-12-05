@@ -267,8 +267,9 @@
       });
       if (at < 0) return;
       var label = el.querySelector("b, .who-role");
+      var own = el.querySelector("a.who-a");
       var name = label ? (label.firstChild && label.firstChild.nodeType === 3 ? label.firstChild.nodeValue : label.textContent) : names[0];
-      found.push({ at: at, id: el.id, name: String(name).trim() });
+      found.push({ at: at, id: el.id, href: own ? own.getAttribute("href") : "", name: String(name).trim() });
     });
     if (!found.length) return;
     found.sort(function (a, b) { return a.at - b.at; });
@@ -279,7 +280,7 @@
     div.appendChild(head);
     found.slice(0, 10).forEach(function (f) {
       var a = document.createElement("a");
-      a.href = "/who#" + f.id;
+      a.href = f.href || "/who#" + f.id;
       a.textContent = f.name;
       div.appendChild(a);
     });
@@ -295,4 +296,131 @@
   var n = nav.getBoundingClientRect(), c = cur.getBoundingClientRect();
   if (c.left < n.left + 20) nav.scrollLeft -= (n.left + 20 - c.left);
   else if (c.right > n.right) nav.scrollLeft += (c.right - n.right + 20);
+})();
+
+// ווער איז ווער (/who) and the 25th Knesset page: search by name, and on /who
+// a choice between the letter order and a view by party. Built here, not in the
+// page, so the editor never saves it.
+(function () {
+  if (window.YI_EDIT) return;
+  var lists = document.querySelectorAll(".who-section .who-names");
+  if (!lists.length) return;
+  var root = document.documentElement;
+  var hasLetters = !!document.querySelector(".who-section .who-letter");
+  var onWho = location.pathname.replace(/\/$/, "") === "/who";
+  function norm(t) {
+    return String(t || "").replace(/[֑-ׇ]/g, "").replace(/[׳’‘`']/g, "").replace(/[״“”"]/g, "").replace(/[־\-]/g, " ").replace(/\s+/g, " ").trim();
+  }
+  var MERGE = { "דגל התורה": "יהדות התורה", "חומת תורת ישראל": "יהדות התורה" };
+  // the party view: inside each part (coalition, opposition) a group per party, the biggest first
+  if (hasLetters) {
+    [].forEach.call(document.querySelectorAll(".who-section"), function (sec) {
+      var letters = sec.querySelectorAll(".who-letter");
+      if (!letters.length) return;
+      var groups = {}, order = [];
+      [].forEach.call(sec.querySelectorAll(".who-letter .who-names > li"), function (li) {
+        var p = li.querySelector(".who-party");
+        var name = p ? p.textContent.trim() : "";
+        var key = MERGE[name] || name;
+        if (!groups[key]) { groups[key] = []; order.push(key); }
+        var c = li.cloneNode(true);
+        c.setAttribute("data-of", li.id);
+        c.removeAttribute("id");
+        groups[key].push(c);
+      });
+      order.sort(function (a, b) { return groups[b].length - groups[a].length; });
+      var box = document.createElement("div");
+      box.className = "who-parties";
+      order.forEach(function (key) {
+        var g = document.createElement("div");
+        g.className = "who-party-group";
+        var h = document.createElement("h3");
+        h.textContent = key + " ";
+        var n = document.createElement("span");
+        n.textContent = "(" + groups[key].length + ")";
+        h.appendChild(n);
+        g.appendChild(h);
+        var ul = document.createElement("ul");
+        ul.className = "who-names";
+        groups[key].forEach(function (li) { ul.appendChild(li); });
+        g.appendChild(ul);
+        box.appendChild(g);
+      });
+      var last = letters[letters.length - 1];
+      last.parentNode.insertBefore(box, last.nextSibling);
+    });
+  }
+  // the tools bar, above the first list of members
+  var first = lists[0].closest(".who-section");
+  var bar = document.createElement("div");
+  bar.className = "who-tools";
+  var input = document.createElement("input");
+  input.type = "search";
+  input.className = "who-find";
+  input.placeholder = "זוך א חבר כנסת לויטן נאמען";
+  input.setAttribute("aria-label", "זוך א חבר כנסת לויטן נאמען");
+  input.setAttribute("enterkeyhint", "search");
+  bar.appendChild(input);
+  var setView = function () {};
+  if (hasLetters) {
+    var view = document.createElement("div");
+    view.className = "who-view";
+    view.setAttribute("role", "group");
+    var bAbc = document.createElement("button");
+    bAbc.type = "button";
+    bAbc.textContent = "לויטן אלף בית";
+    var bParty = document.createElement("button");
+    bParty.type = "button";
+    bParty.textContent = "לויט פארטיי";
+    view.appendChild(bAbc);
+    view.appendChild(bParty);
+    bar.appendChild(view);
+    setView = function (v, save) {
+      var party = v === "party";
+      root.classList.toggle("who-by-party", party);
+      bParty.setAttribute("aria-pressed", party ? "true" : "false");
+      bAbc.setAttribute("aria-pressed", party ? "false" : "true");
+      if (save) try { localStorage.setItem("yi-who-view", party ? "party" : "abc"); } catch (e) {}
+      if (input.value) find();
+    };
+    bAbc.addEventListener("click", function () { setView("abc", true); });
+    bParty.addEventListener("click", function () { setView("party", true); });
+    var saved = "abc";
+    try { saved = localStorage.getItem("yi-who-view") || "abc"; } catch (e) {}
+    if (location.hash === "#by-party") saved = "party";
+    setView(saved, false);
+  }
+  var prev = document.createElement("a");
+  prev.className = "who-prev";
+  if (onWho) { prev.href = "/who/knesset-25"; prev.textContent = "די פריערדיגע כנסת (25סטע)"; }
+  else { prev.href = "/who"; prev.textContent = "די יעצטיגע כנסת (26סטע)"; }
+  if (!onWho) bar.appendChild(prev);
+  first.parentNode.insertBefore(bar, first);
+  var none = document.createElement("p");
+  none.className = "who-none who-hide";
+  none.textContent = "קיינער מיט דעם נאמען.";
+  bar.parentNode.insertBefore(none, bar.nextSibling);
+  // search: every word typed must be in the name
+  function find() {
+    var words = norm(input.value).split(" ").filter(Boolean);
+    var any = false;
+    [].forEach.call(document.querySelectorAll(".who-section .who-names > li"), function (li) {
+      var b = li.querySelector("b");
+      var hay = " " + norm((li.getAttribute("data-names") || "") + " " + (b ? b.textContent : "")) + " ";
+      var ok = words.every(function (w) { return hay.indexOf(w) >= 0; });
+      li.classList.toggle("who-hide", !ok);
+    });
+    [].forEach.call(document.querySelectorAll(".who-letter, .who-party-group"), function (g) {
+      g.classList.toggle("who-hide", !g.querySelector(".who-names > li:not(.who-hide)"));
+    });
+    // while searching, show only the lists, not the ministries and the long notes
+    [].forEach.call(document.querySelectorAll(".who-section"), function (sec) {
+      var has = sec.querySelector(".who-names");
+      sec.classList.toggle("who-hide", words.length > 0 && (!has || !sec.querySelector(".who-names > li:not(.who-hide)")));
+    });
+    var scope = !hasLetters ? ".who-names" : root.classList.contains("who-by-party") ? ".who-parties .who-names" : ".who-letter .who-names";
+    any = !!document.querySelector(".who-section " + scope + " > li:not(.who-hide)");
+    none.classList.toggle("who-hide", !words.length || any);
+  }
+  input.addEventListener("input", find);
 })();

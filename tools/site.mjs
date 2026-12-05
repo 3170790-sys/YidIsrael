@@ -369,7 +369,7 @@ const SEARCH_ICON = '<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden
 const MOON = '<svg class="i-moon" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="currentColor" d="M20.5 14.6A8.5 8.5 0 0 1 9.4 3.5a8.5 8.5 0 1 0 11.1 11.1z"/></svg>';
 
 function sectionOf(type, path) {
-  if (path === "who.html") return "/who";
+  if (path === "who.html" || path.startsWith("who/")) return "/who";
   if (type === "flash-list") return "/flash";
   if (type === "news" || type === "news-list") return "/news";
   if (type === "article" || type === "article-list" || type === "folder") return "/articles";
@@ -511,7 +511,7 @@ export function renderPage(path, meta, content, ctx) {
   };
   // the side column: flash updates on top, articles under them
   const side = (extra = "", cls = "") => `<aside class="side${cls ? " " + cls : ""}">\n${join}\n${flashBox(flash, path)}\n${articleBox(path)}\n${extra}</aside>`;
-  const backTo = type === "article" || type === "folder" ? "/articles" : type === "cartoon" ? "/cartoons" : "/news";
+  const backTo = path.startsWith("who/") ? "/who" : type === "article" || type === "folder" ? "/articles" : type === "cartoon" ? "/cartoons" : "/news";
   const back = `<p class="back"><a href="${backTo}" data-back>${LABELS.back}</a></p>`;
   let body;
 
