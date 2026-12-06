@@ -1,0 +1,40 @@
+{
+  "id": "2026-12-05-203901-patriots-dec5-f-0qyk",
+  "description": "Patriots Dec 5 clip F rate 0.45 src 3058.01-3122.04 wall 157.1",
+  "file_name": "patriots-dec5-F.mp4",
+  "type": "video/mp4",
+  "size": 23017033,
+  "uploaded_ny": "2026-12-05 20:39:01",
+  "parts": [
+    {
+      "file": "part0001",
+      "size": 4194304,
+      "sha": "496a682888f886ee798978013217b11007e66db4"
+    },
+    {
+      "file": "part0002",
+      "size": 4194304,
+      "sha": "508a8d488071bfb313f666e6702894c478979555"
+    },
+    {
+      "file": "part0003",
+      "size": 4194304,
+      "sha": "1d6c48feab3b1d995e19f644a092c1d7599d5ca3"
+    },
+    {
+      "file": "part0004",
+      "size": 4194304,
+      "sha": "ab3c760befef88c8dd0a805b90726a4556b630b2"
+    },
+    {
+      "file": "part0005",
+      "size": 4194304,
+      "sha": "03430a26513673949decb60e13a11b0a608d71c3"
+    },
+    {
+      "file": "part0006",
+      "size": 2045513,
+      "sha": "17290268d3d5361cd66c30def00cb30adaccad4c"
+    }
+  ]
+}
