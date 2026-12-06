@@ -108,11 +108,15 @@
     if (!words.length) return;
     box.innerHTML = "<p class=\"search-count\">זוכט…</p>";
     fetch("/site/search.json").then(function (r) { return r.json(); }).then(function (list) {
-      var kinds = { n: "נייעס", f: "בליץ נייעס", a: "ארטיקל", c: "קאריקאטור" }, found = [];
+      var kinds = { n: "נייעס", f: "בליץ נייעס", a: "ארטיקל", c: "קאריקאטור", m: "חבר כנסת" }, found = [], members = [];
       list.forEach(function (e) {
         var inTitle = find(e.t, words), inText = find(e.x, words);
-        if (inTitle || inText) found.push({ e: e, snip: inText || "" });
+        if (!inTitle && !inText) return;
+        // a member whose name was searched comes first, before the news about him
+        if (e.k === "m" && inTitle) members.push({ e: e, snip: escH(e.x || "") });
+        else found.push({ e: e, snip: inText || "" });
       });
+      found = members.concat(found);
       var head = found.length ? "געפונען " + found.length + " פאר „" + escH(query) + "“" : "גארנישט געפונען פאר „" + escH(query) + "“";
       box.innerHTML = "<p class=\"search-count\">" + head + "</p><ul class=\"search-list\">" + found.map(function (f) {
         return "<li><a href=\"" + escH(f.e.u) + "\"><span class=\"search-meta\"><b>" + kinds[f.e.k] + "</b>" + (f.e.d ? " · " + fmt(f.e.d) : "") + "</span><strong>" + escH(f.e.t) + "</strong>" + (f.snip ? "<span class=\"search-snip\">" + f.snip + "</span>" : "") + "</a></li>";

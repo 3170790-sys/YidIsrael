@@ -648,7 +648,15 @@ export const LIST_PAGES = ["index.html", "news.html", "flash.html", "articles.ht
 // public/site/search.json: one entry per published news item, flash update and
 // article, with its whole text (picture credits left out). The search page reads it.
 export function searchEntry(info, content) {
-  if (info.draft || !["news", "article", "cartoon"].includes(info.type)) return null;
+  if (info.draft) return null;
+  // a member of the Knesset (/who/<name>): name, the short line under it and the posts held
+  if (info.type === "page" && /^\/who\/[^/]+$/.test(info.url || "") && info.url !== "/who/knesset-25") {
+    const dek = (content.match(/<p class="dek">([\s\S]*?)<\/p>/i) || [])[1] || "";
+    const roles = (content.match(/<div class="mk-roles">([\s\S]*?)<\/div>/i) || [])[1] || "";
+    const text = stripTags((dek + " " + roles.replace(/<h2\b[\s\S]*?<\/h2>/i, " ")).replace(/<\/li>/gi, ", ")).replace(/\s+/g, " ").replace(/[,\s]+$/, "").trim();
+    return { u: info.url, t: info.title, d: "", k: "m", x: text };
+  }
+  if (!["news", "article", "cartoon"].includes(info.type)) return null;
   const text = stripTags(content.replace(/<figure\b[\s\S]*?<\/figure>/gi, " ").replace(/<h1\b[\s\S]*?<\/h1>/i, " ")).replace(/\s+/g, " ").trim();
   return { u: info.url, t: info.title, d: info.date || "", k: info.type === "article" ? "a" : info.type === "cartoon" ? "c" : info.flash ? "f" : "n", x: text };
 }
