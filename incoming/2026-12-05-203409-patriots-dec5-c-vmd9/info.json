@@ -1,0 +1,50 @@
+{
+  "id": "2026-12-05-203409-patriots-dec5-c-vmd9",
+  "description": "Patriots Dec 5 clip C rate 0.45 src 963.37-1042.03 wall 174.8",
+  "file_name": "patriots-dec5-C.mp4",
+  "type": "video/mp4",
+  "size": 32851734,
+  "uploaded_ny": "2026-12-05 20:34:09",
+  "parts": [
+    {
+      "file": "part0001",
+      "size": 4194304,
+      "sha": "288cc1800e6f7cc6436393e1a8f7b75234233c05"
+    },
+    {
+      "file": "part0002",
+      "size": 4194304,
+      "sha": "052b1648bb0410de0cc22b9401a97ccfd7849191"
+    },
+    {
+      "file": "part0003",
+      "size": 4194304,
+      "sha": "efe0414e0c35cc5068a290a5680f01f9b81ce60a"
+    },
+    {
+      "file": "part0004",
+      "size": 4194304,
+      "sha": "966295c2ebaf5fe41760926646e7870209978e95"
+    },
+    {
+      "file": "part0005",
+      "size": 4194304,
+      "sha": "14f8067c7de150c6dabe6aa1d9a201c46c28fefd"
+    },
+    {
+      "file": "part0006",
+      "size": 4194304,
+      "sha": "8aa88c32cf0cd74f51b521ff2940156370d9dc68"
+    },
+    {
+      "file": "part0007",
+      "size": 4194304,
+      "sha": "640571f5762cbd93db4e917f34fa29d448e62b8e"
+    },
+    {
+      "file": "part0008",
+      "size": 3491606,
+      "sha": "304befccac8e707d5bf684601cf5720a56619a68"
+    }
+  ]
+}
