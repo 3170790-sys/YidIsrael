@@ -1,0 +1,50 @@
+{
+  "id": "2026-12-06-041624-scanned-document-fgb7",
+  "description": "",
+  "file_name": "Scanned Document.pdf",
+  "type": "application/pdf",
+  "size": 60071489,
+  "uploaded_ny": "2026-12-06 04:16:24",
+  "parts": [
+    {
+      "file": "part0001",
+      "size": 8388608,
+      "sha": "3fe54b2abaf8c666d53d1f264f6639a0fcc9e83c"
+    },
+    {
+      "file": "part0002",
+      "size": 8388608,
+      "sha": "e9f0fd530daa1985b2a955ee141a0667fd1393f9"
+    },
+    {
+      "file": "part0003",
+      "size": 8388608,
+      "sha": "9a239673caa094282eb2851e49e58107929716cd"
+    },
+    {
+      "file": "part0004",
+      "size": 8388608,
+      "sha": "2cfea47f661dd60f9c46c71b8062bd2b2b5e9c1d"
+    },
+    {
+      "file": "part0005",
+      "size": 8388608,
+      "sha": "f16f711b44159906ef172c518a2b393005368178"
+    },
+    {
+      "file": "part0006",
+      "size": 8388608,
+      "sha": "a178216496e6d63c8bdc844d9598274b51af228f"
+    },
+    {
+      "file": "part0007",
+      "size": 8388608,
+      "sha": "0901c361d09f77e2be792c3e9a5e959cde5bdf3b"
+    },
+    {
+      "file": "part0008",
+      "size": 1351233,
+      "sha": "9084a4947eecdac71859b1c2ba06e11b973ac86b"
+    }
+  ]
+}
