@@ -1,0 +1,8 @@
+What it is:
+Patriots Dec 5 auto captions (working file)
+
+File: patriots-dec5-captions.txt
+Size: 111798 bytes (0.1 MB)
+Type: text/plain
+Uploaded: 2026-12-05 19:57:13 New York time
+Pieces: 1
