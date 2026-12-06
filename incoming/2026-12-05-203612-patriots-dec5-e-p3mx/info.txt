@@ -1,0 +1,8 @@
+What it is:
+Patriots Dec 5 clip E rate 0.45 src 1503.00-1557.03 wall 120.1
+
+File: patriots-dec5-E.mp4
+Size: 20228826 bytes (19.3 MB)
+Type: video/mp4
+Uploaded: 2026-12-05 20:36:12 New York time
+Pieces: 5

@@ -16,3 +16,4 @@
 2026-12-05-202634-patriots-dec5-e-lnp5	2026-12-05 20:26:34	17.9MB	patriots-dec5-E.mp4	Patriots Dec 5 clip E rate 0.6 src 1503.00-1557.00 wall 103.1
 2026-12-05-202904-patriots-dec5-f-1m0a	2026-12-05 20:29:04	20.1MB	patriots-dec5-F.mp4	Patriots Dec 5 clip F rate 0.6 src 3058.00-3122.03 wall 131.0
 2026-12-05-203409-patriots-dec5-c-vmd9	2026-12-05 20:34:09	31.3MB	patriots-dec5-C.mp4	Patriots Dec 5 clip C rate 0.45 src 963.37-1042.03 wall 174.8
+2026-12-05-203612-patriots-dec5-e-p3mx	2026-12-05 20:36:12	19.3MB	patriots-dec5-E.mp4	Patriots Dec 5 clip E rate 0.45 src 1503.00-1557.03 wall 120.1

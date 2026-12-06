@@ -1,0 +1,35 @@
+{
+  "id": "2026-12-05-203612-patriots-dec5-e-p3mx",
+  "description": "Patriots Dec 5 clip E rate 0.45 src 1503.00-1557.03 wall 120.1",
+  "file_name": "patriots-dec5-E.mp4",
+  "type": "video/mp4",
+  "size": 20228826,
+  "uploaded_ny": "2026-12-05 20:36:12",
+  "parts": [
+    {
+      "file": "part0001",
+      "size": 4194304,
+      "sha": "640ef728f4216601dd09b61e3bae80a3555318db"
+    },
+    {
+      "file": "part0002",
+      "size": 4194304,
+      "sha": "0aa791451f5bd1ac199be633d03c04677806d987"
+    },
+    {
+      "file": "part0003",
+      "size": 4194304,
+      "sha": "2a90b4463a6e92855293933ebddc435096c8afb8"
+    },
+    {
+      "file": "part0004",
+      "size": 4194304,
+      "sha": "08f0e93b5edb5b913fcd6278c59856621becd93a"
+    },
+    {
+      "file": "part0005",
+      "size": 3451610,
+      "sha": "e22fe850a8d403c439efed3fe33dfa2db4c42d14"
+    }
+  ]
+}
