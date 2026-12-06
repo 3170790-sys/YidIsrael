@@ -1,0 +1,40 @@
+{
+  "id": "2026-12-05-200835-patriots-dec5-a-zm39",
+  "description": "Patriots Dec 5 clip A src 278.01-362.93 wall 121.0",
+  "file_name": "patriots-dec5-A.mp4",
+  "type": "video/mp4",
+  "size": 21481626,
+  "uploaded_ny": "2026-12-05 20:08:35",
+  "parts": [
+    {
+      "file": "part0001",
+      "size": 4194304,
+      "sha": "fb0e84191ece52dd170887180d7da510b58be137"
+    },
+    {
+      "file": "part0002",
+      "size": 4194304,
+      "sha": "b259318967627bb186a102009825469da9488976"
+    },
+    {
+      "file": "part0003",
+      "size": 4194304,
+      "sha": "3e4524d4d8804a862def21f113abc9ff7d6b12e4"
+    },
+    {
+      "file": "part0004",
+      "size": 4194304,
+      "sha": "060aeb2aeff8e46f7ee560d5ada4509f2732ba36"
+    },
+    {
+      "file": "part0005",
+      "size": 4194304,
+      "sha": "b6f37c85b8bbe87e37193c4cfd2321ea93842cab"
+    },
+    {
+      "file": "part0006",
+      "size": 510106,
+      "sha": "6de5be906cd1ab91c9c0a5bbf81601a8bf308572"
+    }
+  ]
+}
