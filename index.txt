@@ -19,3 +19,4 @@
 2026-12-05-203612-patriots-dec5-e-p3mx	2026-12-05 20:36:12	19.3MB	patriots-dec5-E.mp4	Patriots Dec 5 clip E rate 0.45 src 1503.00-1557.03 wall 120.1
 2026-12-05-203901-patriots-dec5-f-0qyk	2026-12-05 20:39:01	22.0MB	patriots-dec5-F.mp4	Patriots Dec 5 clip F rate 0.45 src 3058.01-3122.04 wall 157.1
 2026-12-05-204224-patriots-dec5-f-s37p	2026-12-05 20:42:24	24.0MB	patriots-dec5-F.mp4	Patriots Dec 5 clip F rate 0.35 src 3058.01-3122.03 wall 182.9
+2026-12-06-040309-test-scan-nkmt	2026-12-06 04:03:09	2.4MB	test-scan.pdf	Test PDF (to be deleted)
