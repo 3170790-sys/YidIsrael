@@ -1,0 +1,8 @@
+What it is:
+Patriots Dec 5 clip F rate 0.6 src 3058.00-3122.03 wall 131.0
+
+File: patriots-dec5-F.mp4
+Size: 21119215 bytes (20.1 MB)
+Type: video/mp4
+Uploaded: 2026-12-05 20:29:04 New York time
+Pieces: 6
