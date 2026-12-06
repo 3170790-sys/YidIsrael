@@ -275,7 +275,7 @@ async function loginPage(request, env) {
   }
   return shell(
     "Sign in",
-    `<h1>${next.startsWith("/upload") ? "Sign in to upload videos" : "Sign in to edit the site"}</h1>${bad ? '<p class="err">Wrong password.</p>' : ""}<form method="post" action="/api/login"><input type="hidden" name="next" value="${esc(next)}"><label>Password<br><input type="password" name="password" autocomplete="current-password" required autofocus></label><button>Sign in</button></form>`
+    `<h1>${next.startsWith("/upload") ? "Sign in to send files" : "Sign in to edit the site"}</h1>${bad ? '<p class="err">Wrong password.</p>' : ""}<form method="post" action="/api/login"><input type="hidden" name="next" value="${esc(next)}"><label>Password<br><input type="password" name="password" autocomplete="current-password" required autofocus></label><button>Sign in</button></form>`
   );
 }
 
@@ -706,8 +706,8 @@ async function commitUploads(env, build, message) {
   throw new HttpError(409, "GitHub was busy. Trying again.");
 }
 
-const UPLOADS_README = `Videos Avigdor sent from yidisrael.com/upload.
-Each upload is in incoming/<id>/: part0001, part0002, ... (join them in order), info.txt (what the video is) and info.json.
+const UPLOADS_README = `Files Avigdor sent from yidisrael.com/upload (videos, PDF scans, pictures).
+Each upload is in incoming/<id>/: part0001, part0002, ... (join them in order), info.txt (what the file is) and info.json.
 index.txt has one line per upload: id, New York time, size, file name, description.
 This branch is only storage; it is not the website.
 `;
@@ -724,11 +724,11 @@ async function uploadFinish(request, env) {
     total += Number(p.size);
   }
   if (!(size > 0) || total !== size) throw new HttpError(400, "Some pieces are missing. Please upload again.");
-  const name = oneLine(body.name, 200) || "video";
+  const name = oneLine(body.name, 200) || "file";
   const description = String(body.description || "").replace(/\r/g, "").trim().slice(0, 4000);
   const type = oneLine(body.type, 80);
   const now = nyTime();
-  const slug = name.replace(/\.[a-z0-9]{1,5}$/i, "").toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "").slice(0, 30) || "video";
+  const slug = name.replace(/\.[a-z0-9]{1,5}$/i, "").toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "").slice(0, 30) || "file";
   const id = `${now.compact}-${slug}-${Math.random().toString(36).slice(2, 6)}`;
   const dir = `incoming/${id}`;
   const info = {
@@ -751,7 +751,7 @@ async function uploadFinish(request, env) {
       { path: "index.txt", mode: "100644", type: "blob", content: (indexText.endsWith("\n") || !indexText ? indexText : indexText + "\n") + line + "\n" },
       ...(fresh ? [{ path: "README.txt", mode: "100644", type: "blob", content: UPLOADS_README }] : []),
     ],
-    `Video upload: ${name} [skip ci]`
+    `Upload: ${name} [skip ci]`
   );
   return json({ ok: true, id });
 }
@@ -791,7 +791,7 @@ async function uploadDelete(request, env) {
       ...files.map((path) => ({ path, mode: "100644", type: "blob", sha: null })),
       { path: "index.txt", mode: "100644", type: "blob", content: parseIndex(indexText).filter((u) => u.id !== id).map((u) => [u.id, u.time, u.size, u.name, u.description].join("\t") + "\n").join("") },
     ],
-    `Remove video upload ${id} [skip ci]`
+    `Remove upload ${id} [skip ci]`
   );
   return json({ ok: true });
 }

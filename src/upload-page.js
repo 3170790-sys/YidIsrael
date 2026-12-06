@@ -1,7 +1,8 @@
 // The page at yidisrael.com/upload (only for the signed-in owner).
-// It cuts each video into pieces, sends them one by one with retries, then tells
+// Takes videos, PDF scans and pictures of any size.
+// It cuts each file into pieces, sends them one by one with retries, then tells
 // the Worker to put them together on GitHub. Progress is kept in the phone, so if
-// the page is closed halfway, choosing the same video again carries on from there.
+// the page is closed halfway, choosing the same file again carries on from there.
 
 export const UPLOAD_PAGE = `<!doctype html>
 <html lang="en">
@@ -9,7 +10,7 @@ export const UPLOAD_PAGE = `<!doctype html>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
-<title>Send videos</title>
+<title>Send files</title>
 <style>
 :root{--blue:#1538b0;--navy:#062651;--muted:#4b5b78;--line:#d5dcea;--bg:#f4f6fb;--ok:#0a7a3d;--err:#b00020}
 *{box-sizing:border-box}
@@ -44,11 +45,11 @@ ul.recent b{word-break:break-all}
 </head>
 <body>
 <main>
-<h1>Send videos</h1>
-<div class="muted">Any size. Pick the video, write what it is, press Send.</div>
+<h1>Send files</h1>
+<div class="muted">Videos, PDF scans and pictures, any size. Pick the file, write what it is, press Send.</div>
 
 <div class="card">
-  <label class="pick" id="pickLabel">＋ Choose videos<input type="file" id="pick" accept="video/*" multiple></label>
+  <label class="pick" id="pickLabel">＋ Choose files<input type="file" id="pick" accept="video/*,image/*,application/pdf,.pdf" multiple></label>
   <div id="files"></div>
   <button class="go" id="go" disabled>Send</button>
   <div class="note" id="note">Keep this page open until it says Done.</div>
@@ -67,6 +68,7 @@ ul.recent b{word-break:break-all}
   var list = [], busy = false, lock = null;
   var $ = function (id) { return document.getElementById(id); };
 
+  function isPdf(f) { return /pdf/i.test(f.type) || /\.pdf$/i.test(f.name); }
   function mb(n) { return (n / 1048576).toFixed(n < 10485760 ? 1 : 0) + " MB"; }
   function keyOf(f) { return "yi_upload_" + f.name + "_" + f.size + "_" + f.lastModified; }
   function load(k) { try { return JSON.parse(localStorage.getItem(k) || "null"); } catch (e) { return null; } }
@@ -83,7 +85,7 @@ ul.recent b{word-break:break-all}
     return new Promise(function (ok, no) {
       var r = new FileReader();
       r.onload = function () { var s = String(r.result); ok(s.slice(s.indexOf(",") + 1)); };
-      r.onerror = function () { no(r.error || new Error("The phone could not read the video.")); };
+      r.onerror = function () { no(r.error || new Error("The phone could not read the file.")); };
       r.readAsDataURL(blob);
     });
   }
@@ -128,7 +130,7 @@ ul.recent b{word-break:break-all}
       div.className = "file" + (it.done ? " done" : "") + (it.bad ? " bad" : "");
       div.innerHTML = (busy || it.done ? "" : '<button class="rm" title="Take off">×</button>') +
         '<div class="fname">' + esc(it.file.name) + ' <span class="muted">(' + mb(it.file.size) + ')</span></div>' +
-        '<textarea dir="auto" placeholder="What is this video? (who, where, what about)"' + (busy || it.done ? " disabled" : "") + '></textarea>' +
+        '<textarea dir="auto" placeholder="' + (isPdf(it.file) ? "What is this? (which magazine, which issue)" : "What is this? (who, where, what about)") + '"' + (busy || it.done ? " disabled" : "") + '></textarea>' +
         '<div class="bar"><i></i></div><div class="state"></div>';
       var ta = div.querySelector("textarea");
       ta.value = it.desc;
@@ -193,7 +195,7 @@ ul.recent b{word-break:break-all}
           });
           break;
         } catch (e) {
-          if (e.status === 401) throw new Error("You are signed out. Reload the page and sign in, then choose the same video again: it carries on from where it stopped.");
+          if (e.status === 401) throw new Error("You are signed out. Reload the page and sign in, then choose the same file again: it carries on from where it stopped.");
           tries++;
           if (tries >= 3 && piece > MIN_PIECE) {
             // smaller pieces go through bad connections better
@@ -223,7 +225,7 @@ ul.recent b{word-break:break-all}
         drop(k);
         return res;
       } catch (e) {
-        if (e.status === 401) throw new Error("You are signed out. Reload the page and sign in, then choose the same video again.");
+        if (e.status === 401) throw new Error("You are signed out. Reload the page and sign in, then choose the same file again.");
         if (e.status === 400 || ++tries2 >= 6) { if (e.status === 400) drop(k); throw e; }
         await wait(3000 * tries2);
       }
@@ -260,7 +262,7 @@ ul.recent b{word-break:break-all}
     try { if (lock) await lock.release(); } catch (e) {}
     lock = null;
     render();
-    if (sent && !failed) { $("big").textContent = "✓ Done. " + (sent === 1 ? "The video was" : "All " + sent + " videos were") + " sent."; $("big").hidden = false; }
+    if (sent && !failed) { $("big").textContent = "✓ Done. " + (sent === 1 ? "The file was" : "All " + sent + " files were") + " sent."; $("big").hidden = false; }
     loadRecent();
   };
 
