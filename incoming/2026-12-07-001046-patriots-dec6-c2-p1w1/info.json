@@ -1,0 +1,55 @@
+{
+  "id": "2026-12-07-001046-patriots-dec6-c2-p1w1",
+  "description": "Patriots Dec 6 clip C rate 0.45 src 598.17-670.77 wall 183.1 waits 5 redo pausing",
+  "file_name": "patriots-dec6-C2.webm",
+  "type": "video/webm",
+  "size": 53104175,
+  "uploaded_ny": "2026-12-07 00:10:46",
+  "parts": [
+    {
+      "file": "part0001",
+      "size": 6291456,
+      "sha": "230a6bf85f9aa0f6da46a1347b72e24f615dcd1e"
+    },
+    {
+      "file": "part0002",
+      "size": 6291456,
+      "sha": "7ecfb9e6d762effae1687df9dd0e8fd0d1910bb1"
+    },
+    {
+      "file": "part0003",
+      "size": 6291456,
+      "sha": "35176bd005f9f918d6894c03aa40b98990bbfee3"
+    },
+    {
+      "file": "part0004",
+      "size": 6291456,
+      "sha": "c15a5030fbbcee1c5ad99d11c779a5b3fbee142b"
+    },
+    {
+      "file": "part0005",
+      "size": 6291456,
+      "sha": "80842f41c0821fb0fd5b67cded4e130e94778615"
+    },
+    {
+      "file": "part0006",
+      "size": 6291456,
+      "sha": "fe3399f1d3e3a5f3cf3914a43b007e54b5679fe0"
+    },
+    {
+      "file": "part0007",
+      "size": 6291456,
+      "sha": "5a1c0ccd61b467babf96144d5b19481cf087be21"
+    },
+    {
+      "file": "part0008",
+      "size": 6291456,
+      "sha": "8e1704b1ada8dcf1407f7baed9f9713db2d08527"
+    },
+    {
+      "file": "part0009",
+      "size": 2772527,
+      "sha": "02971f3623b9a458fc1581507c94ea1fe67fd1b9"
+    }
+  ]
+}
