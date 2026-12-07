@@ -26,3 +26,4 @@
 2026-12-06-235525-patriots-dec6-b-zio4	2026-12-06 23:55:25	32.9MB	patriots-dec6-B.webm	Patriots Dec 6 clip B rate 0.6 src 5749.00-5815.01 wall 110.0 dropped 7 waits 0 q hd720
 2026-12-06-235748-patriots-dec6-c-zym7	2026-12-06 23:57:48	25.1MB	patriots-dec6-C.webm	Patriots Dec 6 clip C rate 0.6 src 599.57-669.07 wall 144.3 dropped 122 waits 4 q hd720
 2026-12-07-000006-patriots-dec6-d-f0mo	2026-12-07 00:00:06	33.9MB	patriots-dec6-D.webm	Patriots Dec 6 clip D rate 0.6 src 2756.75-2834.12 wall 132.1 dropped 11 waits 3 q hd720
+2026-12-07-000152-patriots-dec6-e-vato	2026-12-07 00:01:52	20.5MB	patriots-dec6-E.webm	Patriots Dec 6 clip E rate 0.6 src 3582.94-3634.13 wall 98.8 dropped 54 waits 2 q hd720

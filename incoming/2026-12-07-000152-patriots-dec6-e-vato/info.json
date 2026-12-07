@@ -1,0 +1,30 @@
+{
+  "id": "2026-12-07-000152-patriots-dec6-e-vato",
+  "description": "Patriots Dec 6 clip E rate 0.6 src 3582.94-3634.13 wall 98.8 dropped 54 waits 2 q hd720",
+  "file_name": "patriots-dec6-E.webm",
+  "type": "video/webm",
+  "size": 21538526,
+  "uploaded_ny": "2026-12-07 00:01:52",
+  "parts": [
+    {
+      "file": "part0001",
+      "size": 6291456,
+      "sha": "8b89084746142026f8ccf091ef46e7b2040e21f1"
+    },
+    {
+      "file": "part0002",
+      "size": 6291456,
+      "sha": "f58be46e96e91a83a18f133909afdcf766e856f4"
+    },
+    {
+      "file": "part0003",
+      "size": 6291456,
+      "sha": "1150852a9e96ad180d01633802f39768cb050ec2"
+    },
+    {
+      "file": "part0004",
+      "size": 2664158,
+      "sha": "7ba0bac69c908c9dec2b0f82ea3a378b7943562d"
+    }
+  ]
+}
