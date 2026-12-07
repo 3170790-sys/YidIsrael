@@ -23,3 +23,4 @@
 2026-12-06-152533-screenrecording-12-06-2026-15--rga1	2026-12-06 15:25:33	820.6MB	ScreenRecording_12-06-2026 15-06-45_1.mp4	
 2026-12-06-234820-patriots-dec6-captions-lak4	2026-12-06 23:48:20	0.1MB	patriots-dec6-captions.txt	Patriots Dec 6 auto captions (working file)
 2026-12-06-235334-patriots-dec6-a-k7fc	2026-12-06 23:53:34	46.9MB	patriots-dec6-A.webm	Patriots Dec 6 clip A rate 0.6 src 5110.92-5240.03 wall 215.4 dropped 1 waits 0 q hd720
+2026-12-06-235525-patriots-dec6-b-zio4	2026-12-06 23:55:25	32.9MB	patriots-dec6-B.webm	Patriots Dec 6 clip B rate 0.6 src 5749.00-5815.01 wall 110.0 dropped 7 waits 0 q hd720
