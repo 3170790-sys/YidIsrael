@@ -1,0 +1,40 @@
+{
+  "id": "2026-12-07-000006-patriots-dec6-d-f0mo",
+  "description": "Patriots Dec 6 clip D rate 0.6 src 2756.75-2834.12 wall 132.1 dropped 11 waits 3 q hd720",
+  "file_name": "patriots-dec6-D.webm",
+  "type": "video/webm",
+  "size": 35551137,
+  "uploaded_ny": "2026-12-07 00:00:06",
+  "parts": [
+    {
+      "file": "part0001",
+      "size": 6291456,
+      "sha": "4b2b6402e51a486297ca65fb86decef346129277"
+    },
+    {
+      "file": "part0002",
+      "size": 6291456,
+      "sha": "f73a9dbfabacbb8ad1d8a32e179f40563055210d"
+    },
+    {
+      "file": "part0003",
+      "size": 6291456,
+      "sha": "f4f8a569cc70fdf88bf01963057632ffb709b2b7"
+    },
+    {
+      "file": "part0004",
+      "size": 6291456,
+      "sha": "97fae9bab814f87ce8c0071f45953762a172bee3"
+    },
+    {
+      "file": "part0005",
+      "size": 6291456,
+      "sha": "c64c3c8c9a21b65c81380a6f3aa59e5d91203b6e"
+    },
+    {
+      "file": "part0006",
+      "size": 4093857,
+      "sha": "c3eabb2709b563d9f67a728e624e9e65d1e98d76"
+    }
+  ]
+}
