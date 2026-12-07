@@ -1,0 +1,35 @@
+{
+  "id": "2026-12-07-002047-patriots-dec6-f2-6tro",
+  "description": "Patriots Dec 6 clip F rate 0.45 src 3775.87-3864.09 wall 377.9 waits 12 redo pausing",
+  "file_name": "patriots-dec6-F2.webm",
+  "type": "video/webm",
+  "size": 30324916,
+  "uploaded_ny": "2026-12-07 00:20:47",
+  "parts": [
+    {
+      "file": "part0001",
+      "size": 6291456,
+      "sha": "00ca4f9758659ef8bb98d1c401a05b775ea5ecce"
+    },
+    {
+      "file": "part0002",
+      "size": 6291456,
+      "sha": "24537ed6206b73afa8da95cdd398c313cb13d122"
+    },
+    {
+      "file": "part0003",
+      "size": 6291456,
+      "sha": "bd9a20a3fb050794a41258bb4396e990a6c0bcaf"
+    },
+    {
+      "file": "part0004",
+      "size": 6291456,
+      "sha": "192c82f462d293395498045a417724c73074f763"
+    },
+    {
+      "file": "part0005",
+      "size": 5159092,
+      "sha": "957c253f54323829d3eca590049fe84cabbcbd6b"
+    }
+  ]
+}
