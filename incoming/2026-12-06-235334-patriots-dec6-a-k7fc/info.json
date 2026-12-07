@@ -1,0 +1,50 @@
+{
+  "id": "2026-12-06-235334-patriots-dec6-a-k7fc",
+  "description": "Patriots Dec 6 clip A rate 0.6 src 5110.92-5240.03 wall 215.4 dropped 1 waits 0 q hd720",
+  "file_name": "patriots-dec6-A.webm",
+  "type": "video/webm",
+  "size": 49169738,
+  "uploaded_ny": "2026-12-06 23:53:34",
+  "parts": [
+    {
+      "file": "part0001",
+      "size": 6291456,
+      "sha": "2238aa7eea5c6f98b84f005e215e687afa6d3701"
+    },
+    {
+      "file": "part0002",
+      "size": 6291456,
+      "sha": "e46f123b8c795349db85ef193bc6c87c15e3d4e1"
+    },
+    {
+      "file": "part0003",
+      "size": 6291456,
+      "sha": "8888275650d709e9feae64c7ff2c8526e71a6170"
+    },
+    {
+      "file": "part0004",
+      "size": 6291456,
+      "sha": "e62041f8c999fe155bf3d890bd538e5b3669293e"
+    },
+    {
+      "file": "part0005",
+      "size": 6291456,
+      "sha": "ab5ffe091dcfbe6a4c68a75226045fdc6c3a32c3"
+    },
+    {
+      "file": "part0006",
+      "size": 6291456,
+      "sha": "e7256ed0e9f9bcaf7a275f00a6935781c81822b7"
+    },
+    {
+      "file": "part0007",
+      "size": 6291456,
+      "sha": "6691da33125725201b2a859672860154dc5f1fdb"
+    },
+    {
+      "file": "part0008",
+      "size": 5129546,
+      "sha": "44bad3529dff1deca65568a0a421d335d4052c42"
+    }
+  ]
+}
