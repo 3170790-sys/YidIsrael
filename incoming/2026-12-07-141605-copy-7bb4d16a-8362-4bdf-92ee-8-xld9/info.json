@@ -1,0 +1,35 @@
+{
+  "id": "2026-12-07-141605-copy-7bb4d16a-8362-4bdf-92ee-8-xld9",
+  "description": "",
+  "file_name": "copy_7BB4D16A-8362-4BDF-92EE-80CA80BF72B8.mov",
+  "type": "video/quicktime",
+  "size": 34278281,
+  "uploaded_ny": "2026-12-07 14:16:05",
+  "parts": [
+    {
+      "file": "part0001",
+      "size": 8388608,
+      "sha": "9b6edb0313dd70918fb9d35ec21cc5a52929814b"
+    },
+    {
+      "file": "part0002",
+      "size": 8388608,
+      "sha": "a70174c8060fcbb2f4b100068344f872287e248c"
+    },
+    {
+      "file": "part0003",
+      "size": 8388608,
+      "sha": "231bb48e2ab1b1a45ccf0c71a9c6c642b3ffd76c"
+    },
+    {
+      "file": "part0004",
+      "size": 8388608,
+      "sha": "52e433922b43c0df4760294fc63736c7bf36ea88"
+    },
+    {
+      "file": "part0005",
+      "size": 723849,
+      "sha": "ae5be39fdf15695b3a113f4dce33ecae68a87d56"
+    }
+  ]
+}
