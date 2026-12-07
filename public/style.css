@@ -80,8 +80,8 @@ img { max-width: 100%; }
 .skip:focus { transform: none; }
 h1, h2, h3, .brand { font-family: var(--font-head); font-weight: var(--heading-weight, 400); color: var(--heading); line-height: 1.18; word-spacing: .06em; margin: 0; }
 /* same sizes as the first version of the site; the editor's "Headline size" scales them */
-h1 { font-size: clamp(calc(2.3rem * var(--head-scale, 1)), calc(5.2vw * var(--head-scale, 1)), calc(4.3rem * var(--head-scale, 1))); }
-h2 { font-size: clamp(calc(1.65rem * var(--head-scale, 1)), calc(3.2vw * var(--head-scale, 1)), calc(2.4rem * var(--head-scale, 1))); }
+h1 { font-size: clamp(calc(1.75rem * var(--head-scale, 1)), calc(3.6vw * var(--head-scale, 1)), calc(2.6rem * var(--head-scale, 1))); }
+h2 { font-size: clamp(calc(1.4rem * var(--head-scale, 1)), calc(2.6vw * var(--head-scale, 1)), calc(1.9rem * var(--head-scale, 1))); }
 h3 { font-size: calc(1.35rem * var(--head-scale, 1)); }
 p { margin: 0 0 .9em; }
 time { color: var(--muted); font-size: .95rem; }
