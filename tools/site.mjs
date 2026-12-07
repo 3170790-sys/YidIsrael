@@ -211,7 +211,7 @@ export const DEFAULT_THEME = {
   bodyFont: "Noto Sans Hebrew",
   menuFont: "Shabtai",
   textSize: 16,
-  storySize: 115,
+  storySize: 106,
   headlineSize: 100,
   menuSize: 100,
   headingWeight: 400,

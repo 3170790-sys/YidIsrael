@@ -70,7 +70,7 @@
 /* Layout and look. Colors and fonts come from /site/theme.css (set in the editor). */
 * { box-sizing: border-box; }
 html { font-size: var(--text-size, 16px); }
-body { margin: 0; background: var(--paper); color: var(--ink); font-family: var(--font-body); font-size: 1.075rem; line-height: 1.7; -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: var(--paper); color: var(--ink); font-family: var(--font-body); font-size: 1rem; line-height: 1.65; -webkit-text-size-adjust: 100%; }
 a { color: var(--link); text-underline-offset: .22em; }
 a:hover { color: var(--heading); }
 a:focus-visible, button:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
@@ -116,7 +116,7 @@ main { min-height: 60vh; padding-block: 28px 10px; }
 .home-intro { display: grid; grid-template-columns: 1.1fr .9fr; gap: 32px; align-items: center; padding-bottom: 28px; margin-bottom: 30px; border-bottom: 1px solid var(--line); }
 .home-intro:not(:has(figure)) { grid-template-columns: 1fr; }
 .home-intro h1 { font-size: clamp(2rem, 4vw, 3.1rem); }
-.home-intro .dek { color: var(--muted); font-size: 1.15rem; max-width: 46ch; }
+.home-intro .dek { color: var(--muted); font-size: 1.05rem; max-width: 46ch; }
 .home-intro figure { margin: 0 !important; width: 100% !important; }
 .home-intro figure img { aspect-ratio: 16/9; object-fit: cover; max-height: 300px; }
 .actions { display: flex; flex-wrap: wrap; gap: 10px 14px; margin-top: 18px; }
@@ -170,12 +170,14 @@ main { min-height: 60vh; padding-block: 28px 10px; }
 /* a news item or an article */
 .kicker { display: flex; align-items: center; gap: 12px; margin-bottom: 10px; font-size: .9rem; }
 .kicker a { font-weight: 700; text-decoration: none; color: var(--heading); border-bottom: 3px solid var(--accent); }
-.story-content { font-size: var(--story-size, 1.15rem); overflow-wrap: break-word; }
+.story-content { font-size: var(--story-size, 1.0625rem); overflow-wrap: break-word; }
+/* a bit smaller on a phone, like news sites */
+@media (max-width: 700px) { body { font-size: .95rem; } .story-content { font-size: calc(var(--story-size, 1.0625rem) * .94); } }
 .story-content::after { content: ""; display: block; clear: both; }
 .story-content h1 { margin-bottom: 12px; }
 .story-content h2 { margin: 1.3em 0 .5em; }
 .story-content h3 { margin: 1.1em 0 .4em; }
-.story-content .dek { font-size: 1.2rem; color: var(--muted); }
+.story-content .dek { font-size: 1.1rem; color: var(--muted); }
 .story-content blockquote { margin: 1em 0; padding: 6px 18px; border-inline-start: 4px solid var(--accent); background: var(--surface); border-radius: 0 8px 8px 0; }
 .story-content ul, .story-content ol { padding-inline-start: 1.4em; }
 .reading { max-width: 780px; }
@@ -251,7 +253,7 @@ figure { margin: 0; }
 .side-flash { border-top: 4px solid var(--accent); }
 .flash-full a { display: grid; grid-template-columns: minmax(150px, .22fr) 1fr; gap: 18px; padding: 18px 0; }
 .flash-full time { font-size: .95rem; }
-.flash-full span { font-size: 1.1rem; }
+.flash-full span { font-size: 1rem; }
 .list-intro { margin-bottom: 20px; }
 @media (max-width: 700px) {
   .flash-full a { grid-template-columns: 1fr; gap: 2px; }
@@ -261,7 +263,7 @@ figure { margin: 0; }
 
 /* flash update page: the label small, the update itself is the main text */
 .story-flash .story-content h1 { font-size: 1rem; line-height: 1.4; color: var(--heading); margin: 0 0 8px; }
-.story-flash .story-content p { font-size: 1.25em; line-height: 1.65; }
+.story-flash .story-content p { font-size: 1.08em; line-height: 1.65; }
 .flash-list .more { display: block; font-style: normal; font-size: .85rem; font-weight: 700; color: var(--heading); margin-top: 2px; }
 /* on a phone the side column comes under the story, which has its own WhatsApp button */
 @media (max-width: 1020px) { .side-story .side-join { display: none; } }
