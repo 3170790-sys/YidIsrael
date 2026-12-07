@@ -1,0 +1,40 @@
+{
+  "id": "2026-12-07-003330-patriots-dec6-c3-t1v5",
+  "description": "Patriots Dec 6 clip C rate 0.35 src 601.27-670.29 wall 265.8 waits 9 back 0 redo3",
+  "file_name": "patriots-dec6-C3.webm",
+  "type": "video/webm",
+  "size": 37731603,
+  "uploaded_ny": "2026-12-07 00:33:30",
+  "parts": [
+    {
+      "file": "part0001",
+      "size": 6291456,
+      "sha": "2ee5c66e29a73125f3af8ee30262db91b2a9ebad"
+    },
+    {
+      "file": "part0002",
+      "size": 6291456,
+      "sha": "ea5144d1533beeb6b016e4efea46c36e99e9d2ce"
+    },
+    {
+      "file": "part0003",
+      "size": 6291456,
+      "sha": "afe6fdaf3db9a5b45b320e7ff4076108f902a390"
+    },
+    {
+      "file": "part0004",
+      "size": 6291456,
+      "sha": "02ffdcad3952be2fa62a51b58e1a7732846f30b9"
+    },
+    {
+      "file": "part0005",
+      "size": 6291456,
+      "sha": "49f0f7988454896bc12230fd8728cd61e047d4f1"
+    },
+    {
+      "file": "part0006",
+      "size": 6274323,
+      "sha": "171cbc6d9e2f9d52ab7360e6c8041211fe4bd733"
+    }
+  ]
+}
