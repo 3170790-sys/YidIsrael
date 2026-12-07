@@ -1,0 +1,35 @@
+{
+  "id": "2026-12-07-122354-8760174497495077836-rcll",
+  "description": "",
+  "file_name": "-8760174497495077836.mp4",
+  "type": "video/mp4",
+  "size": 34925754,
+  "uploaded_ny": "2026-12-07 12:23:54",
+  "parts": [
+    {
+      "file": "part0001",
+      "size": 8388608,
+      "sha": "4c15d4069c880a8232585d3bcd503eac72c1b998"
+    },
+    {
+      "file": "part0002",
+      "size": 8388608,
+      "sha": "5e8cd0fdcf7688ae48e267eda65cd79c5c978d08"
+    },
+    {
+      "file": "part0003",
+      "size": 8388608,
+      "sha": "e246ba59572f7be02d81f1ebf4b3d0fd34df27df"
+    },
+    {
+      "file": "part0004",
+      "size": 8388608,
+      "sha": "bfee1fe21f42c139e49b9a1fff381971da8283bb"
+    },
+    {
+      "file": "part0005",
+      "size": 1371322,
+      "sha": "cd3e0fd155a55bbf4581f36e604f8a1baa1b9942"
+    }
+  ]
+}
