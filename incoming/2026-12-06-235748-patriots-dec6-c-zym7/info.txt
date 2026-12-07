@@ -1,0 +1,8 @@
+What it is:
+Patriots Dec 6 clip C rate 0.6 src 599.57-669.07 wall 144.3 dropped 122 waits 4 q hd720
+
+File: patriots-dec6-C.webm
+Size: 26293647 bytes (25.1 MB)
+Type: video/webm
+Uploaded: 2026-12-06 23:57:48 New York time
+Pieces: 5

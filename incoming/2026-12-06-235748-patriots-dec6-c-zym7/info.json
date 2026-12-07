@@ -1,0 +1,35 @@
+{
+  "id": "2026-12-06-235748-patriots-dec6-c-zym7",
+  "description": "Patriots Dec 6 clip C rate 0.6 src 599.57-669.07 wall 144.3 dropped 122 waits 4 q hd720",
+  "file_name": "patriots-dec6-C.webm",
+  "type": "video/webm",
+  "size": 26293647,
+  "uploaded_ny": "2026-12-06 23:57:48",
+  "parts": [
+    {
+      "file": "part0001",
+      "size": 6291456,
+      "sha": "be5551890b3e61ee00e1382ecdf42d6e5dc4c977"
+    },
+    {
+      "file": "part0002",
+      "size": 6291456,
+      "sha": "196ef8778d0d1e51999bab529107af612615c9b4"
+    },
+    {
+      "file": "part0003",
+      "size": 6291456,
+      "sha": "67d08f5c3da560b150df083b5deeefb0bd56c892"
+    },
+    {
+      "file": "part0004",
+      "size": 6291456,
+      "sha": "f8e6e5c45c7eee06aca242cdd7937b9b6518e0c8"
+    },
+    {
+      "file": "part0005",
+      "size": 1127823,
+      "sha": "00e1fc59e9fdfc929c80e12cc854002bb1e3963b"
+    }
+  ]
+}
