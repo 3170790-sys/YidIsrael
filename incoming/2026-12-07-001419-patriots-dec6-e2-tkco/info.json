@@ -1,0 +1,25 @@
+{
+  "id": "2026-12-07-001419-patriots-dec6-e2-tkco",
+  "description": "Patriots Dec 6 clip E rate 0.45 src 3581.94-3634.36 wall 198.0 waits 10 redo pausing",
+  "file_name": "patriots-dec6-E2.webm",
+  "type": "video/webm",
+  "size": 16384647,
+  "uploaded_ny": "2026-12-07 00:14:19",
+  "parts": [
+    {
+      "file": "part0001",
+      "size": 6291456,
+      "sha": "323d3d430cb58866ba545888cfc2410d2aefd1af"
+    },
+    {
+      "file": "part0002",
+      "size": 6291456,
+      "sha": "43c8238647a9c23ed0d6e60631e4580bc7a656ad"
+    },
+    {
+      "file": "part0003",
+      "size": 3801735,
+      "sha": "bf3c4edc667345ea77976d3a75bba189713078ab"
+    }
+  ]
+}

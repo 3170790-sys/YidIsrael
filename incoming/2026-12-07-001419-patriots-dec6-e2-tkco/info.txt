@@ -1,0 +1,8 @@
+What it is:
+Patriots Dec 6 clip E rate 0.45 src 3581.94-3634.36 wall 198.0 waits 10 redo pausing
+
+File: patriots-dec6-E2.webm
+Size: 16384647 bytes (15.6 MB)
+Type: video/webm
+Uploaded: 2026-12-07 00:14:19 New York time
+Pieces: 3
