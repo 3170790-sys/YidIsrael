@@ -202,12 +202,14 @@ export const FONTS = {
   Heebo: { builtIn: true },
   Rubik: { builtIn: true },
   "Noto Serif Hebrew": { builtIn: true },
+  "Noto Sans Hebrew": { builtIn: true },
   Arial: { builtIn: true },
 };
 
 export const DEFAULT_THEME = {
   headingFont: "Fb Trumpeldor",
-  bodyFont: "Shabtai",
+  bodyFont: "Noto Sans Hebrew",
+  menuFont: "Shabtai",
   textSize: 16,
   storySize: 115,
   headlineSize: 100,
@@ -235,6 +237,7 @@ export function cleanTheme(input) {
   const known = (n) => FONTS[n] || t.customFonts.some((f) => f.name === n);
   if (known(input.headingFont)) t.headingFont = input.headingFont;
   if (known(input.bodyFont)) t.bodyFont = input.bodyFont;
+  if (known(input.menuFont)) t.menuFont = input.menuFont;
   const size = Number(input.textSize);
   if (size >= 12 && size <= 26) t.textSize = Math.round(size);
   for (const [k, [lo, hi]] of Object.entries(SIZE_KEYS)) {
@@ -263,7 +266,7 @@ export function renderTheme(theme) {
     `/*theme ${JSON.stringify(t)} */`,
     "/* This file is written by the site editor. Colors and fonts for the whole site. */",
     ...faces,
-    `:root{--font-body:${fontStack(t.bodyFont)};--font-head:${fontStack(t.headingFont)};--text-size:${t.textSize}px;--story-size:${t.storySize / 100}rem;--head-scale:${t.headlineSize / 100};--menu-size:${t.menuSize / 100}rem;--heading-weight:${t.headingWeight};color-scheme:light;${vars(t.light)}}`,
+    `:root{--font-body:${fontStack(t.bodyFont)};--font-head:${fontStack(t.headingFont)};--font-menu:${fontStack(t.menuFont)};--text-size:${t.textSize}px;--story-size:${t.storySize / 100}rem;--head-scale:${t.headlineSize / 100};--menu-size:${t.menuSize / 100}rem;--heading-weight:${t.headingWeight};color-scheme:light;${vars(t.light)}}`,
     `:root[data-theme="dark"]{color-scheme:dark;${vars(t.dark)}}`,
     "",
   ].join("\n");

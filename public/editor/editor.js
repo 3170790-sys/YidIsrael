@@ -858,6 +858,7 @@
     theme = m ? JSON.parse(m[1]) : null;
     if (!theme) throw new Error("no theme");
     theme.customFonts = theme.customFonts || [];
+    if (!theme.menuFont) theme.menuFont = theme.bodyFont;
     for (const [k, v] of Object.entries(DEFAULT_SIZES)) if (theme[k] == null) theme[k] = v;
     const cs = getComputedStyle(document.documentElement);
     for (const mode of ["light", "dark"]) {
@@ -878,7 +879,7 @@
     const vars = (c) => Object.entries(c).map(([k, v]) => `--${kebab(k)}:${v};`).join("");
     const faces = theme.customFonts.filter((f) => f.preview).map((f) => `@font-face{font-family:"${f.name}";src:url("${f.preview}");font-weight:${f.weight}}`).join("");
     const stack = (n) => `"${n}", "Heebo", Arial, sans-serif`;
-    st.textContent = `${faces}:root{--font-body:${stack(theme.bodyFont)};--font-head:${stack(theme.headingFont)};--text-size:${theme.textSize}px;--story-size:${theme.storySize / 100}rem;--head-scale:${theme.headlineSize / 100};--menu-size:${theme.menuSize / 100}rem;--heading-weight:${theme.headingWeight};${vars(theme.light)}}:root[data-theme="dark"]{${vars(theme.dark)}}`;
+    st.textContent = `${faces}:root{--font-body:${stack(theme.bodyFont)};--font-head:${stack(theme.headingFont)};--font-menu:${stack(theme.menuFont || theme.bodyFont)};--text-size:${theme.textSize}px;--story-size:${theme.storySize / 100}rem;--head-scale:${theme.headlineSize / 100};--menu-size:${theme.menuSize / 100}rem;--heading-weight:${theme.headingWeight};${vars(theme.light)}}:root[data-theme="dark"]{${vars(theme.dark)}}`;
   }
 
   async function designPanel() {
@@ -929,7 +930,7 @@
           field("Menu size", slider("menuSize", 70, 160, "%"))),
         h("button", { type: "button", class: "yi-btn", onclick: () => { Object.assign(theme, DEFAULT_SIZES); change(); close(); designPanel(); } }, "Sizes like the first site"),
         h("h3", { text: "Fonts" }),
-        h("div", { class: "yi-grid2" }, field("Headline font", fontSel("headingFont")), field("Text font", fontSel("bodyFont")), field("Headline weight", weight)),
+        h("div", { class: "yi-grid2" }, field("Headline font", fontSel("headingFont")), field("Text font", fontSel("bodyFont")), field("Menu font", fontSel("menuFont")), field("Headline weight", weight)),
         uploadFont,
         h("h3", { text: "Colors" }),
         h("div", { class: "yi-grid2" }, colorRow("light"), colorRow("dark"))),
