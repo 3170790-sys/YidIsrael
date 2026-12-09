@@ -617,3 +617,4 @@ html:not(.who-by-party) .who-parties { display: none; }
 .side-vote .vote-link strong { color: var(--heading); font-size: 1.05rem; line-height: 1.35; }
 .side-vote .vote-link span { color: var(--link); font-weight: 700; }
 
+.vote-promo { margin-bottom: 22px; }

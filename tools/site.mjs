@@ -555,13 +555,13 @@ ${side()}
     const sideHtml = type === "flash-list"
       ? `<aside class="side">\n${join}\n${voteBox}\n${articleBox(path)}\n</aside>`
       : type === "article-list"
-        ? `<aside class="side">\n${join}\n${voteBox}\n${flashBox(flash, path)}\n</aside>`
+        ? `<aside class="side">\n${join}\n${flashBox(flash, path)}\n</aside>`
         : side();
     body = `<main id="main" class="wrap">
 <div class="layout">
 <div class="main-col">
 ${contentBlock("list-intro", content)}
-${type === "cartoon-list" ? sideLegend() : ""}${list}
+${type === "article-list" ? voteBox.replace('class="side-box side-vote"', 'class="side-box side-vote vote-promo"') : ""}${type === "cartoon-list" ? sideLegend() : ""}${list}
 </div>
 ${sideHtml}
 </div>
