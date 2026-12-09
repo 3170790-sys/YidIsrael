@@ -362,6 +362,8 @@ function headHtml(path, meta, info, site) {
     '<link rel="stylesheet" href="/site/theme.css">',
     `<script>${THEME_BOOT}</script>`,
     '<script src="/site/site.js" defer></script>',
+    // a page with its own tool (like the vote calculator on /vote) loads its files
+    ...(meta.tool === "vote" ? ['<link rel="stylesheet" href="/assets/vote/vote.css">', '<script src="/assets/vote/vote.js" defer></script>'] : []),
   ];
   if (meta.date && meta.type === "news") lines.push(`<meta property="article:published_time" content="${esc(meta.date)}">`);
   return lines.join("\n");
@@ -373,6 +375,7 @@ const MOON = '<svg class="i-moon" viewBox="0 0 24 24" width="20" height="20" ari
 
 function sectionOf(type, path) {
   if (path === "who.html" || path.startsWith("who/")) return "/who";
+  if (path === "vote.html") return "/vote";
   if (type === "flash-list") return "/flash";
   if (type === "news" || type === "news-list") return "/news";
   if (type === "article" || type === "article-list" || type === "folder") return "/articles";
@@ -513,7 +516,9 @@ export function renderPage(path, meta, content, ctx) {
     return sideBox(LABELS.articles, ["/articles", LABELS.allArticles], `<ul class="mini mini-plain">${items.slice(0, count).join("")}</ul>`);
   };
   // the side column: flash updates on top, articles under them
-  const side = (extra = "", cls = "") => `<aside class="side${cls ? " " + cls : ""}">\n${join}\n${flashBox(flash, path)}\n${articleBox(path)}\n${extra}</aside>`;
+  // the box that points to the vote calculator on /vote, by the articles
+  const voteBox = sideBox("די השבעה פון דער רעגירונג", null, `<a class="vote-link" href="/vote"><span class="vote-bar" aria-hidden="true"><i class="vb-for" style="flex:52"></i><i class="vb-abs" style="flex:19"></i><i class="vb-against" style="flex:49"></i></span><strong>באקומט אייזנקאט'ס רעגירונג אמון? רעכן אויס אליין</strong><span>צום רעכענער ←</span></a>`, "side-vote");
+  const side = (extra = "", cls = "") => `<aside class="side${cls ? " " + cls : ""}">\n${join}\n${flashBox(flash, path)}\n${voteBox}\n${articleBox(path)}\n${extra}</aside>`;
   const backTo = path.startsWith("who/") ? "/who" : type === "article" || type === "folder" ? "/articles" : type === "cartoon" ? "/cartoons" : "/news";
   const back = `<p class="back"><a href="${backTo}" data-back>${LABELS.back}</a></p>`;
   let body;
@@ -548,9 +553,9 @@ ${side()}
         (folders.length ? `<div class="section-head"><h2>${LABELS.folders}</h2></div><div class="fgrid">${folders.map((f) => folderCard(f, manifest)).join("")}</div>` : "") +
         (loose.length ? `${folders.length ? `<div class="section-head"><h2>${LABELS.otherArticles}</h2></div>` : ""}<div class="agrid">${loose.map(articleCard).join("")}</div>` : "");
     const sideHtml = type === "flash-list"
-      ? `<aside class="side">\n${join}\n${articleBox(path)}\n</aside>`
+      ? `<aside class="side">\n${join}\n${voteBox}\n${articleBox(path)}\n</aside>`
       : type === "article-list"
-        ? `<aside class="side">\n${join}\n${flashBox(flash, path)}\n</aside>`
+        ? `<aside class="side">\n${join}\n${voteBox}\n${flashBox(flash, path)}\n</aside>`
         : side();
     body = `<main id="main" class="wrap">
 <div class="layout">

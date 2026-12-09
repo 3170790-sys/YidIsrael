@@ -1,0 +1,67 @@
+/* The confidence-vote calculator on /vote */
+.vote-calc { --vc-for: #2b5ce6; --vc-against: #d63a2f; --vc-abs: #9aa3b2; --vc-abs-btn: #dfe3ea; margin: 18px 0 8px; font-family: var(--font-body); }
+:root[data-theme="dark"] .vote-calc { --vc-for: #4c7dff; --vc-against: #e2554a; --vc-abs: #6b7487; --vc-abs-btn: #d9dde5; }
+.vote-calc button { font: inherit; cursor: pointer; }
+
+.vc-head { display: grid; gap: 10px; justify-items: center; }
+.vc-pills { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; }
+.vc-pill { display: inline-flex; align-items: center; gap: 8px; padding: 6px 12px; border-radius: 8px; background: var(--surface); border: 1px solid var(--line); color: var(--ink); font-size: .95rem; }
+.vc-pill b { min-width: 2.1em; text-align: center; padding: 1px 6px; border-radius: 5px; color: #fff; font-size: 1.05rem; font-variant-numeric: tabular-nums; direction: ltr; unicode-bidi: isolate; }
+.vc-pill.vc-for b { background: var(--vc-for); }
+.vc-pill.vc-against b { background: var(--vc-against); }
+.vc-pill.vc-abs b { background: var(--vc-abs); }
+.vc-diff { display: inline-flex; align-items: center; gap: 6px; color: var(--muted); font-size: .92rem; cursor: pointer; }
+.vc-diff input { width: 18px; height: 18px; margin: 0; accent-color: var(--vc-for); }
+
+.vc-chart { position: relative; max-width: 560px; margin: 8px auto 0; }
+.vc-chart svg { display: block; width: 100%; height: auto; }
+.vc-seat { transition: fill .2s; }
+.vc-s-for { fill: var(--vc-for); }
+.vc-s-against { fill: var(--vc-against); }
+.vc-s-abs { fill: var(--vc-abs); }
+.vc-s-break { stroke: var(--ink); stroke-width: 1.6; }
+.vc-score { position: absolute; left: 0; right: 0; bottom: 2%; display: flex; justify-content: center; align-items: baseline; gap: 10px; direction: rtl; line-height: 1; }
+.vc-score b { font-size: clamp(2.2rem, 10vw, 3.6rem); font-weight: 800; font-variant-numeric: tabular-nums; }
+.vc-n-for { color: var(--vc-for); }
+.vc-n-against { color: var(--vc-against); }
+.vc-vs { color: var(--muted); font-size: 1rem; }
+
+.vc-result { text-align: center; font-weight: 700; font-size: 1.3rem; margin: 12px 0 4px; }
+.vc-result.vc-yes { color: var(--vc-for); }
+.vc-result.vc-no { color: var(--vc-against); }
+
+.vc-controls { margin-top: 22px; }
+.vc-h { margin: 0 0 2px; font-size: 1.25rem; }
+.vc-sub { margin: 0 0 6px; color: var(--ink); }
+.vc-reset { background: none; border: 0; padding: 4px 0; margin-bottom: 10px; color: var(--link); font-weight: 700; text-decoration: underline; text-underline-offset: 3px; }
+.vc-reset:disabled { color: var(--muted); text-decoration: none; cursor: default; opacity: .7; }
+
+.vc-row { display: flex; align-items: center; justify-content: space-between; gap: 10px 14px; flex-wrap: wrap; border: 1px solid var(--line); background: var(--surface); border-radius: 12px; padding: 12px 14px; margin-bottom: 10px; }
+.vc-who { display: grid; gap: 1px; }
+.vc-who strong { font-size: 1.1rem; color: var(--ink); }
+.vc-who span { color: var(--muted); font-size: .9rem; }
+.vc-btns { display: flex; gap: 6px; }
+.vc-b { min-width: 64px; min-height: 42px; padding: 6px 12px; border-radius: 8px; border: 1px solid var(--line); background: var(--paper); color: var(--ink); font-weight: 600; font-size: .95rem; }
+.vc-b.on.vc-b-for { background: var(--vc-for); border-color: var(--vc-for); color: #fff; }
+.vc-b.on.vc-b-against { background: var(--vc-against); border-color: var(--vc-against); color: #fff; }
+.vc-b.on.vc-b-abs { background: var(--vc-abs-btn); border-color: var(--vc-abs-btn); color: #1d2433; }
+
+.vc-count { display: block; }
+.vc-count-h { display: block; font-size: 1.1rem; color: var(--ink); }
+.vc-count-sub { display: block; color: var(--muted); font-size: .9rem; margin-bottom: 8px; }
+.vc-steps { display: grid; grid-template-columns: 1fr 1fr; gap: 10px 16px; }
+.vc-step { display: grid; gap: 6px; justify-items: center; text-align: center; }
+.vc-step-label { font-size: .92rem; color: var(--ink); }
+.vc-step-line { display: flex; align-items: center; gap: 10px; direction: rtl; }
+.vc-pm { width: 44px; height: 44px; border-radius: 8px; border: 1px solid var(--line); background: var(--paper); color: var(--vc-for); font-size: 1.4rem; font-weight: 700; line-height: 1; }
+.vc-pm:disabled { color: var(--muted); opacity: .45; cursor: default; }
+.vc-step-n { min-width: 2ch; text-align: center; font-size: 1.5rem; font-variant-numeric: tabular-nums; }
+
+.vote-note { color: var(--muted); font-size: .92rem; margin-top: 16px; }
+
+@media (max-width: 560px) {
+  .vc-row:not(.vc-count) { flex-direction: column; align-items: stretch; }
+  .vc-btns { width: 100%; }
+  .vc-b { flex: 1; min-width: 0; padding: 6px 4px; }
+  .vc-pill { font-size: .85rem; padding: 5px 9px; }
+}

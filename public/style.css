@@ -608,3 +608,12 @@ html:not(.who-by-party) .who-parties { display: none; }
   .mk-facts dd { font-size: .92rem; }
   .who-view button, .who-prev { font-size: .82rem; padding: 6px 10px; }
 }
+
+/* the box that points to the calculator, in the side columns */
+.side-vote .vote-link { display: grid; gap: 8px; text-decoration: none; color: var(--ink); }
+.side-vote .vote-bar { display: flex; height: 10px; border-radius: 5px; overflow: hidden; }
+.side-vote .vote-bar i { display: block; }
+.side-vote .vb-for { background: #2b5ce6; } .side-vote .vb-abs { background: #9aa3b2; } .side-vote .vb-against { background: #d63a2f; }
+.side-vote .vote-link strong { color: var(--heading); font-size: 1.05rem; line-height: 1.35; }
+.side-vote .vote-link span { color: var(--link); font-weight: 700; }
+

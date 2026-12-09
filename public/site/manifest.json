@@ -3701,6 +3701,20 @@
   "flash": false
  },
  {
+  "path": "vote.html",
+  "url": "/vote",
+  "type": "page",
+  "title": "די השבעה: באקומט די רעגירונג אמון?",
+  "dek": "קלייב אויס ווי יעדע פארטיי שטימט, און זע צי אייזנקאט'ס רעגירונג באקומט אמון אין כנסת.",
+  "date": "",
+  "n": 0,
+  "image": "",
+  "imageAlt": "",
+  "article": "",
+  "draft": false,
+  "flash": false
+ },
+ {
   "path": "who.html",
   "url": "/who",
   "type": "page",
