@@ -20,8 +20,8 @@
 .vc-s-against { fill: var(--vc-against); }
 .vc-s-abs { fill: var(--vc-abs); }
 .vc-s-break { stroke: var(--ink); stroke-width: 1.6; }
-.vc-score { position: absolute; left: 0; right: 0; bottom: 2%; display: flex; justify-content: center; align-items: baseline; gap: 10px; direction: rtl; line-height: 1; }
-.vc-score b { font-size: clamp(2.2rem, 10vw, 3.6rem); font-weight: 800; font-variant-numeric: tabular-nums; }
+.vc-score { position: absolute; left: 0; right: 0; bottom: 0; display: flex; justify-content: center; align-items: baseline; gap: 10px; direction: rtl; line-height: 1; }
+.vc-score b { font-size: clamp(1.9rem, 8.5vw, 3.2rem); font-weight: 800; font-variant-numeric: tabular-nums; }
 .vc-n-for { color: var(--vc-for); }
 .vc-n-against { color: var(--vc-against); }
 .vc-vs { color: var(--muted); font-size: 1rem; }

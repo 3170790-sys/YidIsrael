@@ -55,7 +55,7 @@
   }
 
   // ---- the half circle of seats ----
-  var W = 400, H = 214, CX = 200, CY = 204, ROWS = 5, R_IN = 82, R_OUT = 192;
+  var W = 400, H = 214, CX = 200, CY = 204, ROWS = 5, R_IN = 94, R_OUT = 192;
   var seats = (function () {
     var radii = [], sum = 0, i;
     for (i = 0; i < ROWS; i++) { radii.push(R_IN + (R_OUT - R_IN) * i / (ROWS - 1)); sum += radii[i]; }
@@ -184,7 +184,7 @@
       minus.setAttribute("aria-label", "איינס ווייניגער: " + f.label);
       plus.addEventListener("click", function () { if (state[f.key] + state[f.other] < f.max) { state[f.key]++; render(); } });
       minus.addEventListener("click", function () { if (state[f.key] > 0) { state[f.key]--; render(); } });
-      line.appendChild(plus); line.appendChild(num); line.appendChild(minus);
+      line.appendChild(minus); line.appendChild(num); line.appendChild(plus);
       cell.appendChild(line);
       grid.appendChild(cell);
       steppers.push({ f: f, plus: plus, minus: minus, num: num });
@@ -193,10 +193,10 @@
     ctl.appendChild(box);
   }
   stepBox("אנדערש שטימען אין אייזנקאט'ס בלאק", "פון די 47 חברי כנסת וואס מען ערווארט אז זיי וועלן שטימען פאר",
-    [{ key: "blocAbs", other: "blocAgainst", max: BLOC_FOR, label: "האלטן זיך אפ אדער זענען נישט דא" },
+    [{ key: "blocAbs", other: "blocAgainst", max: BLOC_FOR, label: "האלטן זיך אפ אדער נישט דא" },
      { key: "blocAgainst", other: "blocAbs", max: BLOC_FOR, label: "שטימען קעגן" }]);
   stepBox("אנדערש שטימען אין דער איבריגער אפאזיציע", 'ליכוד, ש"ס, הציונות הדתית, עוצמה יהודית און זהות (46 חברי כנסת וואס מען ערווארט אז זיי וועלן שטימען קעגן)',
-    [{ key: "oppAbs", other: "oppFor", max: BLOC_AGAINST, label: "האלטן זיך אפ אדער זענען נישט דא" },
+    [{ key: "oppAbs", other: "oppFor", max: BLOC_AGAINST, label: "האלטן זיך אפ אדער נישט דא" },
      { key: "oppFor", other: "oppAbs", max: BLOC_AGAINST, label: "שטימען פאר" }]);
   root.appendChild(ctl);
 
