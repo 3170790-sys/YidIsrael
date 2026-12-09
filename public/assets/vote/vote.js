@@ -12,7 +12,7 @@
     { id: "joint", name: "הרשימה המשותפת", sub: "11 זיצן", seats: 11, vote: "abs" },
     { id: "utj", name: "יהדות התורה", sub: "5 זיצן", seats: 5, vote: "for" },
     { id: "ps", name: "פרוש און שטארק", sub: 'צוויי חברי כנסת פון יהדות התורה', seats: 2, vote: "for", plural: true },
-    { id: "bennett", name: "בענעט", sub: "איין זיץ (ביחד)", seats: 1, vote: "against" }
+    { id: "bennett", name: "בענעט", sub: "1 זיץ (ביחד)", seats: 1, vote: "against" }
   ];
   var DEFAULT = { parties: {}, blocAgainst: 2, blocAbs: 0, oppFor: 0, oppAbs: 0 };
   PARTIES.forEach(function (p) { DEFAULT.parties[p.id] = p.vote; });
@@ -136,12 +136,13 @@
   root.appendChild(result);
 
   var ctl = el("div", "vc-controls");
-  ctl.appendChild(el("h2", "vc-h", "טויש די שטימען"));
-  ctl.appendChild(el("p", "vc-sub", "קלייב אויס ווי יעדע פארטיי שטימט, און זע צי די רעגירונג באקומט אמון."));
-  var reset = el("button", "vc-reset", "צוריק צו די ציפערן ווי זיי שטייען יעצט");
+  var ctlHead = el("div", "vc-ctl-head");
+  ctlHead.appendChild(el("h2", "vc-h", "טויש די שטימען"));
+  ctl.appendChild(ctlHead);
+  var reset = el("button", "vc-reset", "צוריק צו די ציפערן פון יעצט");
   reset.type = "button";
   reset.addEventListener("click", function () { state = copy(DEFAULT); render(); });
-  ctl.appendChild(reset);
+  ctlHead.appendChild(reset);
 
   var rowBtns = {};
   var CHOICES = [["for", "פאר"], ["abs", "האלט זיך אפ"], ["against", "קעגן"]];
@@ -192,10 +193,10 @@
     box.appendChild(grid);
     ctl.appendChild(box);
   }
-  stepBox("אנדערש שטימען אין אייזנקאט'ס בלאק", "פון די 47 חברי כנסת וואס מען ערווארט אז זיי וועלן שטימען פאר",
+  stepBox("אנדערש שטימען אין אייזנקאט'ס בלאק", "פון די 47 וואס מען ערווארט פאר",
     [{ key: "blocAbs", other: "blocAgainst", max: BLOC_FOR, label: "האלטן זיך אפ אדער נישט דא" },
      { key: "blocAgainst", other: "blocAbs", max: BLOC_FOR, label: "שטימען קעגן" }]);
-  stepBox("אנדערש שטימען אין דער איבריגער אפאזיציע", 'ליכוד, ש"ס, הציונות הדתית, עוצמה יהודית און זהות (46 חברי כנסת וואס מען ערווארט אז זיי וועלן שטימען קעגן)',
+  stepBox("אנדערש שטימען אין דער איבריגער אפאזיציע", 'ליכוד, ש"ס, הציונות הדתית, עוצמה יהודית, זהות: פון די 46 וואס מען ערווארט קעגן',
     [{ key: "oppAbs", other: "oppFor", max: BLOC_AGAINST, label: "האלטן זיך אפ אדער נישט דא" },
      { key: "oppFor", other: "oppAbs", max: BLOC_AGAINST, label: "שטימען פאר" }]);
   root.appendChild(ctl);
@@ -229,7 +230,7 @@
 
     var pass = t["for"] > t.against;
     result.className = "vc-result " + (pass ? "vc-yes" : "vc-no");
-    result.textContent = pass ? "✓ די רעגירונג באקומט אמון" : t["for"] === t.against ? "✗ גלייך: די רעגירונג באקומט נישט קיין אמון" : "✗ די רעגירונג באקומט נישט קיין אמון";
+    result.textContent = pass ? "✓ די רעגירונג באקומט באגלייבטקייט" : t["for"] === t.against ? "✗ גלייך: די רעגירונג באקומט נישט קיין באגלייבטקייט" : "✗ די רעגירונג באקומט נישט קיין באגלייבטקייט";
 
     PARTIES.forEach(function (p) {
       CHOICES.forEach(function (c) {

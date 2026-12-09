@@ -363,7 +363,7 @@ function headHtml(path, meta, info, site) {
     `<script>${THEME_BOOT}</script>`,
     '<script src="/site/site.js" defer></script>',
     // a page with its own tool (like the vote calculator on /vote) loads its files
-    ...(meta.tool === "vote" ? ['<link rel="stylesheet" href="/assets/vote/vote.css?v=2">', '<script src="/assets/vote/vote.js?v=2" defer></script>'] : []),
+    ...(meta.tool === "vote" ? ['<link rel="stylesheet" href="/assets/vote/vote.css?v=3">', '<script src="/assets/vote/vote.js?v=3" defer></script>'] : []),
   ];
   if (meta.date && meta.type === "news") lines.push(`<meta property="article:published_time" content="${esc(meta.date)}">`);
   return lines.join("\n");
@@ -517,7 +517,7 @@ export function renderPage(path, meta, content, ctx) {
   };
   // the side column: flash updates on top, articles under them
   // the box that points to the vote calculator on /vote, by the articles
-  const voteBox = sideBox("די השבעה פון דער רעגירונג", null, `<a class="vote-link" href="/vote"><span class="vote-bar" aria-hidden="true"><i class="vb-for" style="flex:52"></i><i class="vb-abs" style="flex:19"></i><i class="vb-against" style="flex:49"></i></span><strong>באקומט אייזנקאט'ס רעגירונג אמון? רעכן אויס אליין</strong><span>צום רעכענער ←</span></a>`, "side-vote");
+  const voteBox = sideBox("די השבעה פון דער רעגירונג", null, `<a class="vote-link" href="/vote"><span class="vote-bar" aria-hidden="true"><i class="vb-for" style="flex:52"></i><i class="vb-abs" style="flex:19"></i><i class="vb-against" style="flex:49"></i></span><strong>באקומט אייזנקאט'ס רעגירונג באגלייבטקייט? רעכן אויס אליין</strong><span>צום רעכענער ←</span></a>`, "side-vote");
   const side = (extra = "", cls = "") => `<aside class="side${cls ? " " + cls : ""}">\n${join}\n${flashBox(flash, path)}\n${voteBox}\n${articleBox(path)}\n${extra}</aside>`;
   const backTo = path.startsWith("who/") ? "/who" : type === "article" || type === "folder" ? "/articles" : type === "cartoon" ? "/cartoons" : "/news";
   const back = `<p class="back"><a href="${backTo}" data-back>${LABELS.back}</a></p>`;
