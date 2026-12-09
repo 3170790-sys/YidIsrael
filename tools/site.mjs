@@ -363,7 +363,7 @@ function headHtml(path, meta, info, site) {
     `<script>${THEME_BOOT}</script>`,
     '<script src="/site/site.js" defer></script>',
     // a page with its own tool (like the vote calculator on /vote) loads its files
-    ...(meta.tool === "vote" ? ['<link rel="stylesheet" href="/assets/vote/vote.css">', '<script src="/assets/vote/vote.js" defer></script>'] : []),
+    ...(meta.tool === "vote" ? ['<link rel="stylesheet" href="/assets/vote/vote.css?v=2">', '<script src="/assets/vote/vote.js?v=2" defer></script>'] : []),
   ];
   if (meta.date && meta.type === "news") lines.push(`<meta property="article:published_time" content="${esc(meta.date)}">`);
   return lines.join("\n");
