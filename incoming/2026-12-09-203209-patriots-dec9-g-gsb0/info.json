@@ -1,0 +1,30 @@
+{
+  "id": "2026-12-09-203209-patriots-dec9-g-gsb0",
+  "description": "Patriots Dec 9 clip G rate 0.5 src 362.00-437.29 wall 242.3 waits 2 q large",
+  "file_name": "patriots-dec9-G.webm",
+  "type": "video/webm",
+  "size": 21020693,
+  "uploaded_ny": "2026-12-09 20:32:09",
+  "parts": [
+    {
+      "file": "part0001",
+      "size": 6291456,
+      "sha": "7b558b099293132891fc22e559737d3e078640db"
+    },
+    {
+      "file": "part0002",
+      "size": 6291456,
+      "sha": "96ac21af966fa7af1f452f92121ccc2e6ba9b203"
+    },
+    {
+      "file": "part0003",
+      "size": 6291456,
+      "sha": "3d40218677153c1edada8a75f2b04d677635fca5"
+    },
+    {
+      "file": "part0004",
+      "size": 2146325,
+      "sha": "7db3c270165a3cd3577067bddc474ad252b814be"
+    }
+  ]
+}
