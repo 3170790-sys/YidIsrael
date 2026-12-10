@@ -84,3 +84,4 @@
 2026-12-09-214036-patriots-dec9-c4-ug49	2026-12-09 21:40:36	10.0MB	patriots-dec9-C4.webm	Patriots Dec 9 clip C4 rate 0.5 src 1034.00-1066.03 wall 181.4 waits 8 q large
 2026-12-09-214215-patriots-dec9-c5-9ya3	2026-12-09 21:42:15	7.4MB	patriots-dec9-C5.webm	Patriots Dec 9 clip C5 rate 0.5 src 1064.00-1097.75 wall 85.4 waits 2 q large
 2026-12-09-214437-patriots-dec9-d2b-1cbo	2026-12-09 21:44:37	12.2MB	patriots-dec9-D2b.webm	Patriots Dec 9 clip D2b rate 0.5 src 1197.01-1222.27 wall 50.5 waits 6 q large
+2026-12-09-215147-patriots-dec9-d2c-zm8i	2026-12-09 21:51:47	6.3MB	patriots-dec9-D2c.webm	Patriots Dec 9 clip D2c rate 0.5 src 1190.00-1222.45 wall 152.4 waits 4 q large

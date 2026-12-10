@@ -1,0 +1,20 @@
+{
+  "id": "2026-12-09-215147-patriots-dec9-d2c-zm8i",
+  "description": "Patriots Dec 9 clip D2c rate 0.5 src 1190.00-1222.45 wall 152.4 waits 4 q large",
+  "file_name": "patriots-dec9-D2c.webm",
+  "type": "video/webm",
+  "size": 6563459,
+  "uploaded_ny": "2026-12-09 21:51:47",
+  "parts": [
+    {
+      "file": "part0001",
+      "size": 6291456,
+      "sha": "fb89f9adfb64db2933cd1e633cde3c3664922b04"
+    },
+    {
+      "file": "part0002",
+      "size": 272003,
+      "sha": "1c3cabde91b6389e9368044ae2486a5d8d461ddc"
+    }
+  ]
+}
