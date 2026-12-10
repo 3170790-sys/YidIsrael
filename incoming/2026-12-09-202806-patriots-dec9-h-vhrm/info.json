@@ -1,0 +1,35 @@
+{
+  "id": "2026-12-09-202806-patriots-dec9-h-vhrm",
+  "description": "Patriots Dec 9 clip H rate 0.5 src 131.37-217.03 wall 253.4 waits 8 q large",
+  "file_name": "patriots-dec9-H.webm",
+  "type": "video/webm",
+  "size": 28139808,
+  "uploaded_ny": "2026-12-09 20:28:06",
+  "parts": [
+    {
+      "file": "part0001",
+      "size": 6291456,
+      "sha": "abd1d3dde6ec846ce8db57d99043ee1b177e34a5"
+    },
+    {
+      "file": "part0002",
+      "size": 6291456,
+      "sha": "e47d93950cbc1fd1f6333aa632cf3095180bd923"
+    },
+    {
+      "file": "part0003",
+      "size": 6291456,
+      "sha": "3d2005ef749da2f9de1687bfc8ffb9b68edff943"
+    },
+    {
+      "file": "part0004",
+      "size": 6291456,
+      "sha": "b6585ac6c5d45ad07a5a3458017b2781871a8ba4"
+    },
+    {
+      "file": "part0005",
+      "size": 2973984,
+      "sha": "d6ae158081cc7222491a7c62a0d8e2fdaaeafc46"
+    }
+  ]
+}
