@@ -1,0 +1,20 @@
+{
+  "id": "2026-12-09-212839-patriots-dec9-e6-vbny",
+  "description": "Patriots Dec 9 clip E6 rate 0.5 src 1958.00-1982.02 wall 48.1 waits 0 q large",
+  "file_name": "patriots-dec9-E6.webm",
+  "type": "video/webm",
+  "size": 11300499,
+  "uploaded_ny": "2026-12-09 21:28:39",
+  "parts": [
+    {
+      "file": "part0001",
+      "size": 6291456,
+      "sha": "515e644d916f7b82ee818ae5806e51a98bf5472c"
+    },
+    {
+      "file": "part0002",
+      "size": 5009043,
+      "sha": "cc32eddafdd05d5ade9f6fcd188f5c1bf2678e0e"
+    }
+  ]
+}
