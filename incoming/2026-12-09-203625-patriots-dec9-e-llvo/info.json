@@ -1,0 +1,35 @@
+{
+  "id": "2026-12-09-203625-patriots-dec9-e-llvo",
+  "description": "Patriots Dec 9 clip E rate 0.5 src 1922.00-2000.12 wall 251.0 waits 7 q large",
+  "file_name": "patriots-dec9-E.webm",
+  "type": "video/webm",
+  "size": 25205696,
+  "uploaded_ny": "2026-12-09 20:36:25",
+  "parts": [
+    {
+      "file": "part0001",
+      "size": 6291456,
+      "sha": "ba4f7b279343cc1e5091406abe16334dabaae245"
+    },
+    {
+      "file": "part0002",
+      "size": 6291456,
+      "sha": "58f1f3113528a28d8bc6d06071dccf16ede3e3d6"
+    },
+    {
+      "file": "part0003",
+      "size": 6291456,
+      "sha": "e2bffbb3477a5e3fb3f4f848d666ccffbc6f9236"
+    },
+    {
+      "file": "part0004",
+      "size": 6291456,
+      "sha": "0d3de9e4e1b2c9bc4a4c6c02a93dd3b27840e001"
+    },
+    {
+      "file": "part0005",
+      "size": 39872,
+      "sha": "2b02b36219ae83fa619ed7f9a8bd5e56b1ec8c0d"
+    }
+  ]
+}

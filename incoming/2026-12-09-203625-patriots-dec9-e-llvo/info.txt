@@ -1,0 +1,8 @@
+What it is:
+Patriots Dec 9 clip E rate 0.5 src 1922.00-2000.12 wall 251.0 waits 7 q large
+
+File: patriots-dec9-E.webm
+Size: 25205696 bytes (24.0 MB)
+Type: video/webm
+Uploaded: 2026-12-09 20:36:25 New York time
+Pieces: 5
