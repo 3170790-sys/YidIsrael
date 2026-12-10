@@ -1,0 +1,8 @@
+What it is:
+Patriots Dec 9 auto captions (working file)
+
+File: patriots-dec9-captions.txt
+Size: 103672 bytes (0.1 MB)
+Type: text/plain
+Uploaded: 2026-12-09 19:49:35 New York time
+Pieces: 1
