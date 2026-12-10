@@ -1,0 +1,50 @@
+{
+  "id": "2026-12-09-200128-patriots-dec9-a-tvaa",
+  "description": "Patriots Dec 9 clip A rate 0.5 src 121.00-217.52 wall 293.1 waits 5 q hd720",
+  "file_name": "patriots-dec9-A.webm",
+  "type": "video/webm",
+  "size": 48750545,
+  "uploaded_ny": "2026-12-09 20:01:28",
+  "parts": [
+    {
+      "file": "part0001",
+      "size": 6291456,
+      "sha": "83e0735d3ee966f4d797f69e6d78a2c3807615c3"
+    },
+    {
+      "file": "part0002",
+      "size": 6291456,
+      "sha": "84eb5fc498e9877b3badf067c90629d40f7ad72d"
+    },
+    {
+      "file": "part0003",
+      "size": 6291456,
+      "sha": "76b3a9ef268d795bda9ca84779b861dd78eb4e96"
+    },
+    {
+      "file": "part0004",
+      "size": 6291456,
+      "sha": "a44b11d1dbb8a0d83d41728b7a8c305032ca4a35"
+    },
+    {
+      "file": "part0005",
+      "size": 6291456,
+      "sha": "5f93d1c4e251924a710003d5d9f178974a71f5f5"
+    },
+    {
+      "file": "part0006",
+      "size": 6291456,
+      "sha": "e5ca875709fa1237d4ba4f06e38a2ca13628b92c"
+    },
+    {
+      "file": "part0007",
+      "size": 6291456,
+      "sha": "7f7dbd3de66349408309c9b4ab5917f2415edb24"
+    },
+    {
+      "file": "part0008",
+      "size": 4710353,
+      "sha": "26482a921e667186d92d9358adccf518fc039d15"
+    }
+  ]
+}
