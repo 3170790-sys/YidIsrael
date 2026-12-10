@@ -1,0 +1,8 @@
+What it is:
+Patriots Dec 9 clip D3 rate 0.5 src 1220.01-1252.08 wall 180.2 waits 7 q large
+
+File: patriots-dec9-D3.webm
+Size: 12843104 bytes (12.2 MB)
+Type: video/webm
+Uploaded: 2026-12-09 21:16:32 New York time
+Pieces: 3
