@@ -1,0 +1,15 @@
+{
+  "id": "2026-12-10-165122-77114e8dde806f3407db548fca77fa-qcne",
+  "description": "",
+  "file_name": "77114e8dde806f3407db548fca77fa3be87d3d1c.mov",
+  "type": "video/quicktime",
+  "size": 5530224,
+  "uploaded_ny": "2026-12-10 16:51:22",
+  "parts": [
+    {
+      "file": "part0001",
+      "size": 5530224,
+      "sha": "5029767b373b7d881a57a8824a172edc8c9b5cb3"
+    }
+  ]
+}

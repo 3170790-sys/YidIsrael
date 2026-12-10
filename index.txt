@@ -94,3 +94,4 @@
 2026-12-09-221546-patriots-dec9-c5b-kz2v	2026-12-09 22:15:46	6.6MB	patriots-dec9-C5b.webm	Patriots Dec 9 clip C5b rate 0.5 src 1064.00-1097.74 wall 168.6 waits 9 q large
 2026-12-09-221719-patriots-dec9-c5c-8sju	2026-12-09 22:17:19	10.5MB	patriots-dec9-C5c.webm	Patriots Dec 9 clip C5c rate 0.5 src 1063.00-1091.13 wall 57.2 waits 0 q large
 2026-12-10-151506-screenrecording-12-10-2026-15--i7o7	2026-12-10 15:15:06	4.5MB	ScreenRecording_12-10-2026 15-11-21_1.mov	
+2026-12-10-165122-77114e8dde806f3407db548fca77fa-qcne	2026-12-10 16:51:22	5.3MB	77114e8dde806f3407db548fca77fa3be87d3d1c.mov	
