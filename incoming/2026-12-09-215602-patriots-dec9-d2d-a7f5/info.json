@@ -1,0 +1,15 @@
+{
+  "id": "2026-12-09-215602-patriots-dec9-d2d-a7f5",
+  "description": "Patriots Dec 9 clip D2d rate 0.5 src 1189.38-1199.01 wall 29.7 waits 4 q large",
+  "file_name": "patriots-dec9-D2d.webm",
+  "type": "video/webm",
+  "size": 3368064,
+  "uploaded_ny": "2026-12-09 21:56:02",
+  "parts": [
+    {
+      "file": "part0001",
+      "size": 3368064,
+      "sha": "3705aa1d5814697b417b5cb70516c6c43b474527"
+    }
+  ]
+}
