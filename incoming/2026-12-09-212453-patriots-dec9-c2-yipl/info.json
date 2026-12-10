@@ -1,0 +1,25 @@
+{
+  "id": "2026-12-09-212453-patriots-dec9-c2-yipl",
+  "description": "Patriots Dec 9 clip C2 rate 0.5 src 974.00-1006.01 wall 64.1 waits 0 q large",
+  "file_name": "patriots-dec9-C2.webm",
+  "type": "video/webm",
+  "size": 13756851,
+  "uploaded_ny": "2026-12-09 21:24:53",
+  "parts": [
+    {
+      "file": "part0001",
+      "size": 6291456,
+      "sha": "986b8b7000879d9e6f359f6083f9b0f2fd6d7dcd"
+    },
+    {
+      "file": "part0002",
+      "size": 6291456,
+      "sha": "483d2e474da0fe81dcc73429763b0067c6c44641"
+    },
+    {
+      "file": "part0003",
+      "size": 1173939,
+      "sha": "6bd7ef6ab84c41edc9a987621cc3e221b4ac8574"
+    }
+  ]
+}
