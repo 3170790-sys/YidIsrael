@@ -1,0 +1,8 @@
+What it is:
+Patriots Dec 9 clip B4 rate 0.5 src 404.00-421.02 wall 34.1 waits 0 q large
+
+File: patriots-dec9-B4.webm
+Size: 5574086 bytes (5.3 MB)
+Type: video/webm
+Uploaded: 2026-12-09 21:09:07 New York time
+Pieces: 1
