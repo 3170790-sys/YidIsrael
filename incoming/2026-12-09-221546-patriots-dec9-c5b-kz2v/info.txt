@@ -1,0 +1,8 @@
+What it is:
+Patriots Dec 9 clip C5b rate 0.5 src 1064.00-1097.74 wall 168.6 waits 9 q large
+
+File: patriots-dec9-C5b.webm
+Size: 6940114 bytes (6.6 MB)
+Type: video/webm
+Uploaded: 2026-12-09 22:15:46 New York time
+Pieces: 2
