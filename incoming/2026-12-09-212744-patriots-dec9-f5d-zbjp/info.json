@@ -1,0 +1,15 @@
+{
+  "id": "2026-12-09-212744-patriots-dec9-f5d-zbjp",
+  "description": "Patriots Dec 9 clip F5d rate 0.5 src 2889.00-2913.63 wall 172.5 waits 3 q large",
+  "file_name": "patriots-dec9-F5d.webm",
+  "type": "video/webm",
+  "size": 4061722,
+  "uploaded_ny": "2026-12-09 21:27:44",
+  "parts": [
+    {
+      "file": "part0001",
+      "size": 4061722,
+      "sha": "2b1c5cf8f46f7eb1b4ea9132aeb15d74a313337f"
+    }
+  ]
+}
