@@ -1,0 +1,20 @@
+{
+  "id": "2026-12-09-213149-patriots-dec9-f1b-antu",
+  "description": "Patriots Dec 9 clip F1b rate 0.5 src 2771.00-2802.85 wall 185.4 waits 8 q large",
+  "file_name": "patriots-dec9-F1b.webm",
+  "type": "video/webm",
+  "size": 8229183,
+  "uploaded_ny": "2026-12-09 21:31:49",
+  "parts": [
+    {
+      "file": "part0001",
+      "size": 6291456,
+      "sha": "051a50ed862c831243f74b19aa219de88d709af3"
+    },
+    {
+      "file": "part0002",
+      "size": 1937727,
+      "sha": "0b6af244f8e77ba9d59f5c4db840280a5fc911aa"
+    }
+  ]
+}

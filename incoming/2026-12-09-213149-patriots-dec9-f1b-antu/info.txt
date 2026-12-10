@@ -1,0 +1,8 @@
+What it is:
+Patriots Dec 9 clip F1b rate 0.5 src 2771.00-2802.85 wall 185.4 waits 8 q large
+
+File: patriots-dec9-F1b.webm
+Size: 8229183 bytes (7.8 MB)
+Type: video/webm
+Uploaded: 2026-12-09 21:31:49 New York time
+Pieces: 2
