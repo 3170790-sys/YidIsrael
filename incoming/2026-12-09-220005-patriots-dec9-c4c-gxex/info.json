@@ -1,0 +1,20 @@
+{
+  "id": "2026-12-09-220005-patriots-dec9-c4c-gxex",
+  "description": "Patriots Dec 9 clip C4c rate 0.5 src 1034.00-1066.38 wall 171.0 waits 6 q large",
+  "file_name": "patriots-dec9-C4c.webm",
+  "type": "video/webm",
+  "size": 8690492,
+  "uploaded_ny": "2026-12-09 22:00:05",
+  "parts": [
+    {
+      "file": "part0001",
+      "size": 6291456,
+      "sha": "4a6f0e381785d654ea2cbc26d9490c1707befd6c"
+    },
+    {
+      "file": "part0002",
+      "size": 2399036,
+      "sha": "aecff3849f1f401a04e259a7a85b9ae7fbf3316e"
+    }
+  ]
+}
