@@ -1,0 +1,8 @@
+What it is:
+Patriots Dec 9 clip B2 rate 0.5 src 392.00-424.39 wall 79.9 waits 2 q large
+
+File: patriots-dec9-B2.webm
+Size: 10495739 bytes (10.0 MB)
+Type: video/webm
+Uploaded: 2026-12-09 21:05:39 New York time
+Pieces: 2
