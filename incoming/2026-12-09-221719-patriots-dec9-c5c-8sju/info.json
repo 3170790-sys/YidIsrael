@@ -1,0 +1,20 @@
+{
+  "id": "2026-12-09-221719-patriots-dec9-c5c-8sju",
+  "description": "Patriots Dec 9 clip C5c rate 0.5 src 1063.00-1091.13 wall 57.2 waits 0 q large",
+  "file_name": "patriots-dec9-C5c.webm",
+  "type": "video/webm",
+  "size": 10961923,
+  "uploaded_ny": "2026-12-09 22:17:19",
+  "parts": [
+    {
+      "file": "part0001",
+      "size": 6291456,
+      "sha": "a11f583496504c3f9be6813dc9a2f6e36582dcac"
+    },
+    {
+      "file": "part0002",
+      "size": 4670467,
+      "sha": "a5acb54e4d919987554d962c45a79873ebdfceb8"
+    }
+  ]
+}
