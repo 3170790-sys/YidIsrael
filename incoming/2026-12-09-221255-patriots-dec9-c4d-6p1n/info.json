@@ -1,0 +1,25 @@
+{
+  "id": "2026-12-09-221255-patriots-dec9-c4d-6p1n",
+  "description": "Patriots Dec 9 clip C4d rate 0.5 src 1034.00-1066.47 wall 65.9 waits 0 q large",
+  "file_name": "patriots-dec9-C4d.webm",
+  "type": "video/webm",
+  "size": 14635460,
+  "uploaded_ny": "2026-12-09 22:12:55",
+  "parts": [
+    {
+      "file": "part0001",
+      "size": 6291456,
+      "sha": "186c4af0ae4d0b62709ba72c1ce92c3d3df0f402"
+    },
+    {
+      "file": "part0002",
+      "size": 6291456,
+      "sha": "00dbb8e65966fd633d617c0d1a4d0ad237598bd7"
+    },
+    {
+      "file": "part0003",
+      "size": 2052548,
+      "sha": "ba7673744a7fbdd4f83c159c748c9217bb740580"
+    }
+  ]
+}
