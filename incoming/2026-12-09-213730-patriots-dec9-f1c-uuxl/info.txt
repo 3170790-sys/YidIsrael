@@ -1,0 +1,8 @@
+What it is:
+Patriots Dec 9 clip F1c rate 0.5 src 2786.00-2803.01 wall 45.1 waits 3 q large
+
+File: patriots-dec9-F1c.webm
+Size: 3984507 bytes (3.8 MB)
+Type: video/webm
+Uploaded: 2026-12-09 21:37:30 New York time
+Pieces: 1
