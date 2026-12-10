@@ -42,3 +42,4 @@
 2026-12-09-194935-patriots-dec9-captions-shha	2026-12-09 19:49:35	0.1MB	patriots-dec9-captions.txt	Patriots Dec 9 auto captions (working file)
 2026-12-09-200128-patriots-dec9-a-tvaa	2026-12-09 20:01:28	46.5MB	patriots-dec9-A.webm	Patriots Dec 9 clip A rate 0.5 src 121.00-217.52 wall 293.1 waits 5 q hd720
 2026-12-09-200649-patriots-dec9-b-fow4	2026-12-09 20:06:49	32.5MB	patriots-dec9-B.webm	Patriots Dec 9 clip B rate 0.5 src 347.01-434.75 wall 298.5 waits 4 q hd720
+2026-12-09-201447-patriots-dec9-c-mol6	2026-12-09 20:14:47	30.7MB	patriots-dec9-C.webm	Patriots Dec 9 clip C rate 0.5 src 944.01-1096.56 wall 399.9 waits 6 q hd720

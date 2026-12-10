@@ -1,0 +1,40 @@
+{
+  "id": "2026-12-09-201447-patriots-dec9-c-mol6",
+  "description": "Patriots Dec 9 clip C rate 0.5 src 944.01-1096.56 wall 399.9 waits 6 q hd720",
+  "file_name": "patriots-dec9-C.webm",
+  "type": "video/webm",
+  "size": 32218895,
+  "uploaded_ny": "2026-12-09 20:14:47",
+  "parts": [
+    {
+      "file": "part0001",
+      "size": 6291456,
+      "sha": "c394967c100338e3d58d9e6d3fe2e2fae46ffe04"
+    },
+    {
+      "file": "part0002",
+      "size": 6291456,
+      "sha": "5c14d1c64d1284a6f6090b104aa312fa7c31e1bc"
+    },
+    {
+      "file": "part0003",
+      "size": 6291456,
+      "sha": "cc6e251aa562d5715da074070fd6f764c72a8d08"
+    },
+    {
+      "file": "part0004",
+      "size": 6291456,
+      "sha": "edebcbd002db91bc7a200bfb6e1c39091dd1b8e4"
+    },
+    {
+      "file": "part0005",
+      "size": 6291456,
+      "sha": "2d8620a005cacb2c1f910bc3fa12ea019846a1dc"
+    },
+    {
+      "file": "part0006",
+      "size": 761615,
+      "sha": "3347a11baa9911d4548fe0b359c40077cc14a0e0"
+    }
+  ]
+}
