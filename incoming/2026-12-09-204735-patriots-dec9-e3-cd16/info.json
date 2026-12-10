@@ -1,0 +1,15 @@
+{
+  "id": "2026-12-09-204735-patriots-dec9-e3-cd16",
+  "description": "Patriots Dec 9 clip E3 rate 0.5 src 1980.00-2001.13 wall 116.9 waits 2 q large",
+  "file_name": "patriots-dec9-E3.webm",
+  "type": "video/webm",
+  "size": 811359,
+  "uploaded_ny": "2026-12-09 20:47:35",
+  "parts": [
+    {
+      "file": "part0001",
+      "size": 811359,
+      "sha": "980176fd41c17ea8977fc71ed62368cbc7bc1bc4"
+    }
+  ]
+}
