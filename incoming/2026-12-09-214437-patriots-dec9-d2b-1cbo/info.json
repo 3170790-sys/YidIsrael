@@ -1,0 +1,25 @@
+{
+  "id": "2026-12-09-214437-patriots-dec9-d2b-1cbo",
+  "description": "Patriots Dec 9 clip D2b rate 0.5 src 1197.01-1222.27 wall 50.5 waits 6 q large",
+  "file_name": "patriots-dec9-D2b.webm",
+  "type": "video/webm",
+  "size": 12841658,
+  "uploaded_ny": "2026-12-09 21:44:37",
+  "parts": [
+    {
+      "file": "part0001",
+      "size": 6291456,
+      "sha": "0280f3dd5e16302038869b5a6b4b4d75c877b155"
+    },
+    {
+      "file": "part0002",
+      "size": 6291456,
+      "sha": "3ab9f015186422167e2e6fd70e33d3712a4267f4"
+    },
+    {
+      "file": "part0003",
+      "size": 258746,
+      "sha": "f37e9954704caaf9068bad7730c8973ae108c4b7"
+    }
+  ]
+}
