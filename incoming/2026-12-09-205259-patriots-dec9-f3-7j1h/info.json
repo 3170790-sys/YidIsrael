@@ -1,0 +1,25 @@
+{
+  "id": "2026-12-09-205259-patriots-dec9-f3-7j1h",
+  "description": "Patriots Dec 9 clip F3 rate 0.5 src 2830.00-2862.01 wall 65.3 waits 1 q large",
+  "file_name": "patriots-dec9-F3.webm",
+  "type": "video/webm",
+  "size": 14234854,
+  "uploaded_ny": "2026-12-09 20:52:59",
+  "parts": [
+    {
+      "file": "part0001",
+      "size": 6291456,
+      "sha": "68f52dabaae61f2f3b729e9ed87b68a67bef9afd"
+    },
+    {
+      "file": "part0002",
+      "size": 6291456,
+      "sha": "aa97d232a7b25e468684376d1c6c5dcbc5b90b05"
+    },
+    {
+      "file": "part0003",
+      "size": 1651942,
+      "sha": "ed8e794e6116f08e4041b71488e9eeace36d77f1"
+    }
+  ]
+}
