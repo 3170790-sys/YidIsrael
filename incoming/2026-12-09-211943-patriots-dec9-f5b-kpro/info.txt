@@ -1,0 +1,8 @@
+What it is:
+Patriots Dec 9 clip F5b rate 0.5 src 2890.00-2912.13 wall 167.9 waits 8 q large
+
+File: patriots-dec9-F5b.webm
+Size: 2861192 bytes (2.7 MB)
+Type: video/webm
+Uploaded: 2026-12-09 21:19:43 New York time
+Pieces: 1

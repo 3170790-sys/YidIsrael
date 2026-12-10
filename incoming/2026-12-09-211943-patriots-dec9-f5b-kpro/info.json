@@ -1,0 +1,15 @@
+{
+  "id": "2026-12-09-211943-patriots-dec9-f5b-kpro",
+  "description": "Patriots Dec 9 clip F5b rate 0.5 src 2890.00-2912.13 wall 167.9 waits 8 q large",
+  "file_name": "patriots-dec9-F5b.webm",
+  "type": "video/webm",
+  "size": 2861192,
+  "uploaded_ny": "2026-12-09 21:19:43",
+  "parts": [
+    {
+      "file": "part0001",
+      "size": 2861192,
+      "sha": "65be94508fa86fda5825d71ecd5324127de7e91c"
+    }
+  ]
+}
