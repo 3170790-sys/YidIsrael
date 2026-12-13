@@ -1,0 +1,15 @@
+{
+  "id": "2026-12-13-185818-patriots-dec13-a2-nl8q",
+  "description": "{\"name\":\"A2\",\"s\":997,\"e\":1021,\"t0\":997,\"t1\":1021.619084,\"rate\":0.5,\"hidden\":1,\"q\":\"hd720\"}",
+  "file_name": "patriots-dec13-A2.webm",
+  "type": "video/webm",
+  "size": 2977802,
+  "uploaded_ny": "2026-12-13 18:58:18",
+  "parts": [
+    {
+      "file": "part0001",
+      "size": 2977802,
+      "sha": "3346c253cb102781497e1f8cb6b29c46b5b6808d"
+    }
+  ]
+}
