@@ -1,0 +1,20 @@
+{
+  "id": "2026-12-12-194532-deri-b6-dsbz",
+  "description": "deri-B6",
+  "file_name": "deri-B6.webm",
+  "type": "video/webm",
+  "size": 10121626,
+  "uploaded_ny": "2026-12-12 19:45:32",
+  "parts": [
+    {
+      "file": "part0001",
+      "size": 8388608,
+      "sha": "6daf497d6a808f2b00d7fd8a27b208b847ee5968"
+    },
+    {
+      "file": "part0002",
+      "size": 1733018,
+      "sha": "d452154484e9b37c3b2b988d18cee7ba16edb4a4"
+    }
+  ]
+}
