@@ -1,0 +1,30 @@
+{
+  "id": "2026-12-12-192949-deri-a2-rutl",
+  "description": "Deri on the Patriots, Dec 12 recording piece deri-A2",
+  "file_name": "deri-A2.webm",
+  "type": "video/webm",
+  "size": 31613616,
+  "uploaded_ny": "2026-12-12 19:29:49",
+  "parts": [
+    {
+      "file": "part0001",
+      "size": 8388608,
+      "sha": "b156eec7ede84db929e1619ffbb8071518e37d0b"
+    },
+    {
+      "file": "part0002",
+      "size": 8388608,
+      "sha": "a9c4ce348d0da927905f150fe6d2189a7ec8f1e9"
+    },
+    {
+      "file": "part0003",
+      "size": 8388608,
+      "sha": "c918e7d40db159275b52309ec13e732101f58ff1"
+    },
+    {
+      "file": "part0004",
+      "size": 6447792,
+      "sha": "a82b51427e72edf106cf795bb117e94264b96b5a"
+    }
+  ]
+}
