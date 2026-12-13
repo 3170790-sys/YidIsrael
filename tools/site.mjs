@@ -517,7 +517,7 @@ export function renderPage(path, meta, content, ctx) {
   };
   // the side column: flash updates on top, articles under them
   // the box that points to the vote calculator on /vote, by the articles
-  const voteBox = sideBox("די השבעה פון דער רעגירונג", null, `<a class="vote-link" href="/vote"><span class="vote-bar" aria-hidden="true"><i class="vb-for" style="flex:52"></i><i class="vb-abs" style="flex:19"></i><i class="vb-against" style="flex:49"></i></span><strong>באקומט אייזנקאט'ס רעגירונג באגלייבטקייט? רעכן אויס אליין</strong><span>צום רעכענער ←</span></a>`, "side-vote");
+  const voteBox = ""; // the vote calculator (/vote) was taken down Dec 13 2026, after the government was sworn in
   const side = (extra = "", cls = "") => `<aside class="side${cls ? " " + cls : ""}">\n${join}\n${flashBox(flash, path)}\n${voteBox}\n${articleBox(path)}\n${extra}</aside>`;
   const backTo = path.startsWith("who/") ? "/who" : type === "article" || type === "folder" ? "/articles" : type === "cartoon" ? "/cartoons" : "/news";
   const back = `<p class="back"><a href="${backTo}" data-back>${LABELS.back}</a></p>`;
