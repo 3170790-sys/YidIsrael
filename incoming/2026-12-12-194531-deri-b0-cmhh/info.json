@@ -1,0 +1,20 @@
+{
+  "id": "2026-12-12-194531-deri-b0-cmhh",
+  "description": "deri-B0",
+  "file_name": "deri-B0.webm",
+  "type": "video/webm",
+  "size": 11238352,
+  "uploaded_ny": "2026-12-12 19:45:31",
+  "parts": [
+    {
+      "file": "part0001",
+      "size": 8388608,
+      "sha": "184ec05ec538b299b67baf1fd3b8e098140ac48c"
+    },
+    {
+      "file": "part0002",
+      "size": 2849744,
+      "sha": "81d53445d5c2c938610236bd5a8cdd7edc7ceb6e"
+    }
+  ]
+}

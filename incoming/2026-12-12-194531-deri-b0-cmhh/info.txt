@@ -1,0 +1,8 @@
+What it is:
+deri-B0
+
+File: deri-B0.webm
+Size: 11238352 bytes (10.7 MB)
+Type: video/webm
+Uploaded: 2026-12-12 19:45:31 New York time
+Pieces: 2
