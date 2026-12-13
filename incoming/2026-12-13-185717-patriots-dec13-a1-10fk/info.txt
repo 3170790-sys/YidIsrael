@@ -1,0 +1,8 @@
+What it is:
+{"name":"A1","s":958,"e":998,"t0":958,"t1":998.396938,"rate":0.5,"hidden":2,"q":"hd720"}
+
+File: patriots-dec13-A1.webm
+Size: 24383673 bytes (23.3 MB)
+Type: video/webm
+Uploaded: 2026-12-13 18:57:17 New York time
+Pieces: 6
