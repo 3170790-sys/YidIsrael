@@ -1,0 +1,40 @@
+{
+  "id": "2026-12-12-192937-deri-a1-tylk",
+  "description": "Deri on the Patriots, Dec 12 recording piece deri-A1",
+  "file_name": "deri-A1.webm",
+  "type": "video/webm",
+  "size": 49489519,
+  "uploaded_ny": "2026-12-12 19:29:37",
+  "parts": [
+    {
+      "file": "part0001",
+      "size": 8388608,
+      "sha": "47839edb6b515e638089286b17341a37dc731372"
+    },
+    {
+      "file": "part0002",
+      "size": 8388608,
+      "sha": "7c12a5b09586c6d65be0dfd9d3e03f060ee62f4a"
+    },
+    {
+      "file": "part0003",
+      "size": 8388608,
+      "sha": "d398d4e5f6c76cda24d02f8ac427280e39c9683b"
+    },
+    {
+      "file": "part0004",
+      "size": 8388608,
+      "sha": "96fd2e35936afb7c96db28ee5e114d96bea12cdb"
+    },
+    {
+      "file": "part0005",
+      "size": 8388608,
+      "sha": "01b4219c8873aec68286f8f63653afb738c12a41"
+    },
+    {
+      "file": "part0006",
+      "size": 7546479,
+      "sha": "0090b165b3e5d0a2a2338208dabc913377033d91"
+    }
+  ]
+}
