@@ -97,3 +97,4 @@
 2026-12-10-165122-77114e8dde806f3407db548fca77fa-qcne	2026-12-10 16:51:22	5.3MB	77114e8dde806f3407db548fca77fa3be87d3d1c.mov	
 2026-12-12-192937-deri-a1-tylk	2026-12-12 19:29:37	47.2MB	deri-A1.webm	Deri on the Patriots, Dec 12 recording piece deri-A1
 2026-12-12-192949-deri-a2-rutl	2026-12-12 19:29:49	30.1MB	deri-A2.webm	Deri on the Patriots, Dec 12 recording piece deri-A2
+2026-12-12-193004-deri-b1-0mnh	2026-12-12 19:30:04	39.4MB	deri-B1.webm	Deri on the Patriots, Dec 12 recording piece deri-B1
