@@ -230,3 +230,4 @@
 2026-12-12-194533-deri-b5-raed	2026-12-12 19:45:33	15.7MB	deri-B5.webm	deri-B5
 2026-12-12-194532-deri-b6-dsbz	2026-12-12 19:45:32	9.7MB	deri-B6.webm	deri-B6
 2026-12-12-204904-8672864764128968021-l70i	2026-12-12 20:49:04	9.0MB	-8672864764128968021.mp4	
+2026-12-13-185412-patriots-dec13-captions-wh5v	2026-12-13 18:54:12	0.1MB	patriots-dec13-captions.txt	Patriots Dec 13 auto captions (working file)
