@@ -1,0 +1,40 @@
+{
+  "id": "2026-12-12-193023-deri-b2-duzn",
+  "description": "Deri on the Patriots, Dec 12 recording piece deri-B2",
+  "file_name": "deri-B2.webm",
+  "type": "video/webm",
+  "size": 48731512,
+  "uploaded_ny": "2026-12-12 19:30:23",
+  "parts": [
+    {
+      "file": "part0001",
+      "size": 8388608,
+      "sha": "5d515bf7bd1a4df6ad4243b71c7e313ba837bb13"
+    },
+    {
+      "file": "part0002",
+      "size": 8388608,
+      "sha": "e11d3bcbde2aa558afe628b74134883242af5174"
+    },
+    {
+      "file": "part0003",
+      "size": 8388608,
+      "sha": "c92b39ec24d142d5def3c8c501dca294b33188d0"
+    },
+    {
+      "file": "part0004",
+      "size": 8388608,
+      "sha": "512bd8165f97bf51493df6bc061ea7f7239d0e19"
+    },
+    {
+      "file": "part0005",
+      "size": 8388608,
+      "sha": "e00b6f3a1e75215aac5a692d8b4398c35d23d97d"
+    },
+    {
+      "file": "part0006",
+      "size": 6788472,
+      "sha": "15ad517a606b180608d2f26bbb42f53a2853aeed"
+    }
+  ]
+}
