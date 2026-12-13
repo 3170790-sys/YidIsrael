@@ -1,0 +1,20 @@
+{
+  "id": "2026-12-12-194533-deri-b5-raed",
+  "description": "deri-B5",
+  "file_name": "deri-B5.webm",
+  "type": "video/webm",
+  "size": 16444168,
+  "uploaded_ny": "2026-12-12 19:45:33",
+  "parts": [
+    {
+      "file": "part0001",
+      "size": 8388608,
+      "sha": "94a04e5bc0efae67ed2a7ca41a5eaa955552132d"
+    },
+    {
+      "file": "part0002",
+      "size": 8055560,
+      "sha": "3efa9c50a0b472d1bb86914cf6d856d12a3bd593"
+    }
+  ]
+}
