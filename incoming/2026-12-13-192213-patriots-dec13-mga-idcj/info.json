@@ -1,0 +1,15 @@
+{
+  "id": "2026-12-13-192213-patriots-dec13-mga-idcj",
+  "description": "{\"name\":\"mg\",\"s\":4248,\"e\":4316,\"covered\":true,\"jumps\":3,\"vmime\":\"video/webm\",\"q\":\"hd1080\",\"vbytes\":15745560,\"abytes\":1097669}",
+  "file_name": "patriots-dec13-mga.webm",
+  "type": "audio/webm",
+  "size": 1097669,
+  "uploaded_ny": "2026-12-13 19:22:13",
+  "parts": [
+    {
+      "file": "part0001",
+      "size": 1097669,
+      "sha": "bc841bda90c27ed1af0aa56ce0f2bf1c934d431d"
+    }
+  ]
+}
