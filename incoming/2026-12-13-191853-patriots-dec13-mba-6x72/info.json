@@ -1,0 +1,15 @@
+{
+  "id": "2026-12-13-191853-patriots-dec13-mba-6x72",
+  "description": "{\"name\":\"mb\",\"s\":2026,\"e\":2136,\"covered\":true,\"jumps\":2,\"vmime\":\"video/webm\",\"q\":\"hd1080\",\"vbytes\":5829683,\"abytes\":681458}",
+  "file_name": "patriots-dec13-mba.webm",
+  "type": "audio/webm",
+  "size": 681458,
+  "uploaded_ny": "2026-12-13 19:18:53",
+  "parts": [
+    {
+      "file": "part0001",
+      "size": 681458,
+      "sha": "8c9f9b32487ab75e5d03ce938e6d7f0b2e9158de"
+    }
+  ]
+}

@@ -242,3 +242,4 @@
 2026-12-13-191543-patriots-dec13-b8-ftno	2026-12-13 19:15:43	11.5MB	patriots-dec13-B8.webm	{"name":"B8","s":2028,"e":2066,"t0":2028,"t1":2070,"rate":0.5,"hidden":2,"nudges":9,"fps":3.6,"q":"hd720"}
 2026-12-13-191628-patriots-dec13-maa-udqh	2026-12-13 19:16:28	1.1MB	patriots-dec13-maa.webm	{"name":"ma","s":955,"e":1022,"covered":true,"jumps":3,"vmime":"video/webm","q":"hd1080","vbytes":13974763,"abytes":1113412}
 2026-12-13-191637-patriots-dec13-mav-nwu3	2026-12-13 19:16:37	13.3MB	patriots-dec13-mav.webm	{"name":"ma","s":955,"e":1022,"covered":true,"jumps":3,"vmime":"video/webm","q":"hd1080","vbytes":13974763,"abytes":1113412}
+2026-12-13-191853-patriots-dec13-mba-6x72	2026-12-13 19:18:53	0.6MB	patriots-dec13-mba.webm	{"name":"mb","s":2026,"e":2136,"covered":true,"jumps":2,"vmime":"video/webm","q":"hd1080","vbytes":5829683,"abytes":681458}
