@@ -1,0 +1,50 @@
+{
+  "id": "2026-12-13-192105-patriots-dec13-mcv-u3ju",
+  "description": "{\"name\":\"mc\",\"s\":2890,\"e\":3038,\"covered\":true,\"jumps\":8,\"vmime\":\"video/webm\",\"q\":\"hd1080\",\"vbytes\":29644697,\"abytes\":2382714}",
+  "file_name": "patriots-dec13-mcv.webm",
+  "type": "video/webm",
+  "size": 29644697,
+  "uploaded_ny": "2026-12-13 19:21:05",
+  "parts": [
+    {
+      "file": "part0001",
+      "size": 4194304,
+      "sha": "d3f33546bca9a7a8f4443fdbc19d7ad5f138151b"
+    },
+    {
+      "file": "part0002",
+      "size": 4194304,
+      "sha": "d0beb9f3ee04a92fffd0c9ce0ec6f7e3f2591dd7"
+    },
+    {
+      "file": "part0003",
+      "size": 4194304,
+      "sha": "c0d8c9e98222657d99f48199a0777bb5eabb5ff9"
+    },
+    {
+      "file": "part0004",
+      "size": 4194304,
+      "sha": "dbbad5ec56f9e4371f271a3aa4e1847187e646be"
+    },
+    {
+      "file": "part0005",
+      "size": 4194304,
+      "sha": "9d676aaff9f25e79b24d2a307ef6aa97cc9f3123"
+    },
+    {
+      "file": "part0006",
+      "size": 4194304,
+      "sha": "dc75248b4cc921a0e671ad85588af1bbe4d23a2b"
+    },
+    {
+      "file": "part0007",
+      "size": 4194304,
+      "sha": "032e5305731a2da6549724cf161a2268ca3996b9"
+    },
+    {
+      "file": "part0008",
+      "size": 284569,
+      "sha": "748a0afc14bd817109705c053847a4aeb6587a00"
+    }
+  ]
+}
