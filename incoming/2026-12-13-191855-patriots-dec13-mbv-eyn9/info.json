@@ -1,0 +1,20 @@
+{
+  "id": "2026-12-13-191855-patriots-dec13-mbv-eyn9",
+  "description": "{\"name\":\"mb\",\"s\":2026,\"e\":2136,\"covered\":true,\"jumps\":2,\"vmime\":\"video/webm\",\"q\":\"hd1080\",\"vbytes\":5829683,\"abytes\":681458}",
+  "file_name": "patriots-dec13-mbv.webm",
+  "type": "video/webm",
+  "size": 5829683,
+  "uploaded_ny": "2026-12-13 19:18:55",
+  "parts": [
+    {
+      "file": "part0001",
+      "size": 4194304,
+      "sha": "cc1b1d532574a63f7d3e16d6840815d678350c2e"
+    },
+    {
+      "file": "part0002",
+      "size": 1635379,
+      "sha": "14b41f1a1b8de8cf81aad58317f5358562d0bf93"
+    }
+  ]
+}
