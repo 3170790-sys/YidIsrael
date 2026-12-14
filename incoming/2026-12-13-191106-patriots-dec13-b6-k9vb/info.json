@@ -1,0 +1,15 @@
+{
+  "id": "2026-12-13-191106-patriots-dec13-b6-k9vb",
+  "description": "{\"name\":\"B6\",\"s\":2065,\"e\":2105,\"t0\":2065,\"t1\":2105.020619,\"rate\":0.5,\"hidden\":0,\"nudges\":0,\"fps\":0.1,\"q\":\"hd720\"}",
+  "file_name": "patriots-dec13-B6.webm",
+  "type": "video/webm",
+  "size": 1984516,
+  "uploaded_ny": "2026-12-13 19:11:06",
+  "parts": [
+    {
+      "file": "part0001",
+      "size": 1984516,
+      "sha": "660b6f1222c5f81706f258178e850a86e6ad13f0"
+    }
+  ]
+}
