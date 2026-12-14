@@ -1,0 +1,25 @@
+{
+  "id": "2026-12-13-191543-patriots-dec13-b8-ftno",
+  "description": "{\"name\":\"B8\",\"s\":2028,\"e\":2066,\"t0\":2028,\"t1\":2070,\"rate\":0.5,\"hidden\":2,\"nudges\":9,\"fps\":3.6,\"q\":\"hd720\"}",
+  "file_name": "patriots-dec13-B8.webm",
+  "type": "video/webm",
+  "size": 12107921,
+  "uploaded_ny": "2026-12-13 19:15:43",
+  "parts": [
+    {
+      "file": "part0001",
+      "size": 4194304,
+      "sha": "38185c548712015f9733239ecc2c35237f4874f0"
+    },
+    {
+      "file": "part0002",
+      "size": 4194304,
+      "sha": "a14a315e919467ffdab2a8a75b6dcdc9be570c55"
+    },
+    {
+      "file": "part0003",
+      "size": 3719313,
+      "sha": "579b7bcb160bdb6ef0e8117057f1d3793cee6d7e"
+    }
+  ]
+}
