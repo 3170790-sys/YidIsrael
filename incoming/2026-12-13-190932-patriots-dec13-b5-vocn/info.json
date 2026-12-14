@@ -1,0 +1,20 @@
+{
+  "id": "2026-12-13-190932-patriots-dec13-b5-vocn",
+  "description": "{\"name\":\"B5\",\"s\":2028,\"e\":2066,\"t0\":2028,\"t1\":2066.173216,\"rate\":0.5,\"hidden\":1,\"nudges\":0,\"fps\":0.4,\"q\":\"hd720\"}",
+  "file_name": "patriots-dec13-B5.webm",
+  "type": "video/webm",
+  "size": 5124126,
+  "uploaded_ny": "2026-12-13 19:09:32",
+  "parts": [
+    {
+      "file": "part0001",
+      "size": 4194304,
+      "sha": "8b3e26fe66c262ed99a8f35fadd630756ffa274b"
+    },
+    {
+      "file": "part0002",
+      "size": 929822,
+      "sha": "68b4f89957d2dceed4a613a71dbd4c39e225d2f5"
+    }
+  ]
+}
