@@ -1,0 +1,15 @@
+{
+  "id": "2026-12-13-192054-patriots-dec13-mca-2uj7",
+  "description": "{\"name\":\"mc\",\"s\":2890,\"e\":3038,\"covered\":true,\"jumps\":8,\"vmime\":\"video/webm\",\"q\":\"hd1080\",\"vbytes\":29644697,\"abytes\":2382714}",
+  "file_name": "patriots-dec13-mca.webm",
+  "type": "audio/webm",
+  "size": 2382714,
+  "uploaded_ny": "2026-12-13 19:20:54",
+  "parts": [
+    {
+      "file": "part0001",
+      "size": 2382714,
+      "sha": "73f3b689e2cfec3263e04cf0fa6d47fd95253529"
+    }
+  ]
+}

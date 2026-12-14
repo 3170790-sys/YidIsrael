@@ -1,0 +1,8 @@
+What it is:
+{"name":"mc","s":2890,"e":3038,"covered":true,"jumps":8,"vmime":"video/webm","q":"hd1080","vbytes":29644697,"abytes":2382714}
+
+File: patriots-dec13-mca.webm
+Size: 2382714 bytes (2.3 MB)
+Type: audio/webm
+Uploaded: 2026-12-13 19:20:54 New York time
+Pieces: 1
