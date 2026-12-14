@@ -1,0 +1,8 @@
+What it is:
+{"name":"mg","s":4248,"e":4316,"covered":true,"jumps":3,"vmime":"video/webm","q":"hd1080","vbytes":15745560,"abytes":1097669}
+
+File: patriots-dec13-mgv.webm
+Size: 15745560 bytes (15.0 MB)
+Type: video/webm
+Uploaded: 2026-12-13 19:22:18 New York time
+Pieces: 4
