@@ -1,0 +1,15 @@
+{
+  "id": "2026-12-13-192017-patriots-dec13-mba-luna",
+  "description": "{\"name\":\"mb\",\"s\":2026,\"e\":2136,\"covered\":true,\"jumps\":5,\"vmime\":\"video/webm\",\"q\":\"hd1080\",\"vbytes\":17164384,\"abytes\":1510729}",
+  "file_name": "patriots-dec13-mba.webm",
+  "type": "audio/webm",
+  "size": 1510729,
+  "uploaded_ny": "2026-12-13 19:20:17",
+  "parts": [
+    {
+      "file": "part0001",
+      "size": 1510729,
+      "sha": "630dfcb0ad0b5cd57f09a884bbfc6ffb7053431f"
+    }
+  ]
+}
