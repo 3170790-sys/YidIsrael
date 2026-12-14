@@ -1,0 +1,15 @@
+{
+  "id": "2026-12-13-191906-patriots-dec13-mha-nomd",
+  "description": "{\"name\":\"mh\",\"s\":1352,\"e\":1415,\"covered\":true,\"jumps\":3,\"vmime\":\"video/webm\",\"q\":\"hd1080\",\"vbytes\":15596231,\"abytes\":1226891}",
+  "file_name": "patriots-dec13-mha.webm",
+  "type": "audio/webm",
+  "size": 1226891,
+  "uploaded_ny": "2026-12-13 19:19:06",
+  "parts": [
+    {
+      "file": "part0001",
+      "size": 1226891,
+      "sha": "5b9e8bb96114e9eeecdac8a5f2d9dc29952cbf7d"
+    }
+  ]
+}
