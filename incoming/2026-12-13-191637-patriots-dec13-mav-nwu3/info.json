@@ -1,0 +1,30 @@
+{
+  "id": "2026-12-13-191637-patriots-dec13-mav-nwu3",
+  "description": "{\"name\":\"ma\",\"s\":955,\"e\":1022,\"covered\":true,\"jumps\":3,\"vmime\":\"video/webm\",\"q\":\"hd1080\",\"vbytes\":13974763,\"abytes\":1113412}",
+  "file_name": "patriots-dec13-mav.webm",
+  "type": "video/webm",
+  "size": 13974763,
+  "uploaded_ny": "2026-12-13 19:16:37",
+  "parts": [
+    {
+      "file": "part0001",
+      "size": 4194304,
+      "sha": "626cc4ee9e857153805e0cb0aabcfdd6b1cf468e"
+    },
+    {
+      "file": "part0002",
+      "size": 4194304,
+      "sha": "fe5337b8a2a215d4cad29d2861f147713fde0e9a"
+    },
+    {
+      "file": "part0003",
+      "size": 4194304,
+      "sha": "04f59973972c51d54771a9dcf42625e7464823bb"
+    },
+    {
+      "file": "part0004",
+      "size": 1391851,
+      "sha": "aabf30735e258dfaacc300da0b729439c88ec2ca"
+    }
+  ]
+}
