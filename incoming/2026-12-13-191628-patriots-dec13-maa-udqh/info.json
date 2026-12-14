@@ -1,0 +1,15 @@
+{
+  "id": "2026-12-13-191628-patriots-dec13-maa-udqh",
+  "description": "{\"name\":\"ma\",\"s\":955,\"e\":1022,\"covered\":true,\"jumps\":3,\"vmime\":\"video/webm\",\"q\":\"hd1080\",\"vbytes\":13974763,\"abytes\":1113412}",
+  "file_name": "patriots-dec13-maa.webm",
+  "type": "audio/webm",
+  "size": 1113412,
+  "uploaded_ny": "2026-12-13 19:16:28",
+  "parts": [
+    {
+      "file": "part0001",
+      "size": 1113412,
+      "sha": "efd91858dff1fd23abd6a56ecbb35a6b510e1adb"
+    }
+  ]
+}

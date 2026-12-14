@@ -1,0 +1,8 @@
+What it is:
+{"name":"ma","s":955,"e":1022,"covered":true,"jumps":3,"vmime":"video/webm","q":"hd1080","vbytes":13974763,"abytes":1113412}
+
+File: patriots-dec13-maa.webm
+Size: 1113412 bytes (1.1 MB)
+Type: audio/webm
+Uploaded: 2026-12-13 19:16:28 New York time
+Pieces: 1
