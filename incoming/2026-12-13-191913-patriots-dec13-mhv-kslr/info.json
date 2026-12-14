@@ -1,0 +1,30 @@
+{
+  "id": "2026-12-13-191913-patriots-dec13-mhv-kslr",
+  "description": "{\"name\":\"mh\",\"s\":1352,\"e\":1415,\"covered\":true,\"jumps\":3,\"vmime\":\"video/webm\",\"q\":\"hd1080\",\"vbytes\":15596231,\"abytes\":1226891}",
+  "file_name": "patriots-dec13-mhv.webm",
+  "type": "video/webm",
+  "size": 15596231,
+  "uploaded_ny": "2026-12-13 19:19:13",
+  "parts": [
+    {
+      "file": "part0001",
+      "size": 4194304,
+      "sha": "9465bdade3f86b673468686186533de39dfe6135"
+    },
+    {
+      "file": "part0002",
+      "size": 4194304,
+      "sha": "f344be2d51a84dd34580a7b2f329b44ca0129ea0"
+    },
+    {
+      "file": "part0003",
+      "size": 4194304,
+      "sha": "a7ed064172f0649218e6ef490bc0899d5f4d288d"
+    },
+    {
+      "file": "part0004",
+      "size": 3013319,
+      "sha": "4309b65ad941f13d79b5534d22fb9506eb3556dd"
+    }
+  ]
+}
