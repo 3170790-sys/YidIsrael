@@ -237,3 +237,4 @@
 2026-12-13-190113-patriots-dec13-b2-mxl4	2026-12-13 19:01:13	12.4MB	patriots-dec13-B2.webm	{"name":"B2","s":2064,"e":2105,"t0":2064,"t1":2105.450524,"rate":0.5,"hidden":0,"q":"hd720"}
 2026-12-13-190932-patriots-dec13-b5-vocn	2026-12-13 19:09:32	4.9MB	patriots-dec13-B5.webm	{"name":"B5","s":2028,"e":2066,"t0":2028,"t1":2066.173216,"rate":0.5,"hidden":1,"nudges":0,"fps":0.4,"q":"hd720"}
 2026-12-13-191106-patriots-dec13-b6-k9vb	2026-12-13 19:11:06	1.9MB	patriots-dec13-B6.webm	{"name":"B6","s":2065,"e":2105,"t0":2065,"t1":2105.020619,"rate":0.5,"hidden":0,"nudges":0,"fps":0.1,"q":"hd720"}
+2026-12-13-191241-patriots-dec13-b7-mw2b	2026-12-13 19:12:41	8.9MB	patriots-dec13-B7.webm	{"name":"B7","s":2104,"e":2134,"t0":2104,"t1":2134.038674,"rate":0.5,"hidden":0,"nudges":3,"fps":12.8,"q":"hd720"}
