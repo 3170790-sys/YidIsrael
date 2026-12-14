@@ -1,0 +1,15 @@
+{
+  "id": "2026-12-13-192248-patriots-dec13-mfa-3waj",
+  "description": "{\"name\":\"mf\",\"s\":4378,\"e\":4500,\"covered\":true,\"jumps\":6,\"vmime\":\"video/webm\",\"q\":\"hd1080\",\"vbytes\":29695893,\"abytes\":1874685}",
+  "file_name": "patriots-dec13-mfa.webm",
+  "type": "audio/webm",
+  "size": 1874685,
+  "uploaded_ny": "2026-12-13 19:22:48",
+  "parts": [
+    {
+      "file": "part0001",
+      "size": 1874685,
+      "sha": "5a1c394b68e2326a461493ead55dfd55764fee3e"
+    }
+  ]
+}
