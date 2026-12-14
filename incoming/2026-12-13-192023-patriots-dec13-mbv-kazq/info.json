@@ -1,0 +1,35 @@
+{
+  "id": "2026-12-13-192023-patriots-dec13-mbv-kazq",
+  "description": "{\"name\":\"mb\",\"s\":2026,\"e\":2136,\"covered\":true,\"jumps\":5,\"vmime\":\"video/webm\",\"q\":\"hd1080\",\"vbytes\":17164384,\"abytes\":1510729}",
+  "file_name": "patriots-dec13-mbv.webm",
+  "type": "video/webm",
+  "size": 17164384,
+  "uploaded_ny": "2026-12-13 19:20:23",
+  "parts": [
+    {
+      "file": "part0001",
+      "size": 4194304,
+      "sha": "cc1b1d532574a63f7d3e16d6840815d678350c2e"
+    },
+    {
+      "file": "part0002",
+      "size": 4194304,
+      "sha": "f626dbe0b456ffa58d2b1ad67dca04ee3dc96890"
+    },
+    {
+      "file": "part0003",
+      "size": 4194304,
+      "sha": "d0fd7fa0ce97403006272818bd2072b3335ccde0"
+    },
+    {
+      "file": "part0004",
+      "size": 4194304,
+      "sha": "d7f777272d4b7cb8b167ebff189393e21ae06bbc"
+    },
+    {
+      "file": "part0005",
+      "size": 387168,
+      "sha": "c199fa283ad27f56720a47c0b6639b6dcf50b687"
+    }
+  ]
+}
