@@ -250,3 +250,4 @@
 2026-12-13-192023-patriots-dec13-mbv-kazq	2026-12-13 19:20:23	16.4MB	patriots-dec13-mbv.webm	{"name":"mb","s":2026,"e":2136,"covered":true,"jumps":5,"vmime":"video/webm","q":"hd1080","vbytes":17164384,"abytes":1510729}
 2026-12-13-192054-patriots-dec13-mca-2uj7	2026-12-13 19:20:54	2.3MB	patriots-dec13-mca.webm	{"name":"mc","s":2890,"e":3038,"covered":true,"jumps":8,"vmime":"video/webm","q":"hd1080","vbytes":29644697,"abytes":2382714}
 2026-12-13-192105-patriots-dec13-mcv-u3ju	2026-12-13 19:21:05	28.3MB	patriots-dec13-mcv.webm	{"name":"mc","s":2890,"e":3038,"covered":true,"jumps":8,"vmime":"video/webm","q":"hd1080","vbytes":29644697,"abytes":2382714}
+2026-12-13-192136-patriots-dec13-mda-pqu9	2026-12-13 19:21:36	2.7MB	patriots-dec13-mda.webm	{"name":"md","s":3383,"e":3563,"covered":true,"jumps":10,"vmime":"video/webm","q":"hd1080","vbytes":42291579,"abytes":2793839}

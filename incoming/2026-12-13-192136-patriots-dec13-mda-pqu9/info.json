@@ -1,0 +1,15 @@
+{
+  "id": "2026-12-13-192136-patriots-dec13-mda-pqu9",
+  "description": "{\"name\":\"md\",\"s\":3383,\"e\":3563,\"covered\":true,\"jumps\":10,\"vmime\":\"video/webm\",\"q\":\"hd1080\",\"vbytes\":42291579,\"abytes\":2793839}",
+  "file_name": "patriots-dec13-mda.webm",
+  "type": "audio/webm",
+  "size": 2793839,
+  "uploaded_ny": "2026-12-13 19:21:36",
+  "parts": [
+    {
+      "file": "part0001",
+      "size": 2793839,
+      "sha": "5e4bb73768575e9121bfc40bd674e7a8bbdb8d98"
+    }
+  ]
+}
