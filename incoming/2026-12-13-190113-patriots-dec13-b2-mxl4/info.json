@@ -1,0 +1,30 @@
+{
+  "id": "2026-12-13-190113-patriots-dec13-b2-mxl4",
+  "description": "{\"name\":\"B2\",\"s\":2064,\"e\":2105,\"t0\":2064,\"t1\":2105.450524,\"rate\":0.5,\"hidden\":0,\"q\":\"hd720\"}",
+  "file_name": "patriots-dec13-B2.webm",
+  "type": "video/webm",
+  "size": 12963314,
+  "uploaded_ny": "2026-12-13 19:01:13",
+  "parts": [
+    {
+      "file": "part0001",
+      "size": 4194304,
+      "sha": "33d80654684324510d16dabe447b1bc66c5a2f3a"
+    },
+    {
+      "file": "part0002",
+      "size": 4194304,
+      "sha": "0942d168d83eb6d9f98d7120485023351b2456a7"
+    },
+    {
+      "file": "part0003",
+      "size": 4194304,
+      "sha": "282a35f880cbca8afd8d6badf66684dd69fb36fe"
+    },
+    {
+      "file": "part0004",
+      "size": 380402,
+      "sha": "9613924e4ff245a2e87e2f6513b5e920c6cb3808"
+    }
+  ]
+}

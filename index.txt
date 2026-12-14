@@ -234,3 +234,4 @@
 2026-12-13-185717-patriots-dec13-a1-10fk	2026-12-13 18:57:17	23.3MB	patriots-dec13-A1.webm	{"name":"A1","s":958,"e":998,"t0":958,"t1":998.396938,"rate":0.5,"hidden":2,"q":"hd720"}
 2026-12-13-185818-patriots-dec13-a2-nl8q	2026-12-13 18:58:18	2.8MB	patriots-dec13-A2.webm	{"name":"A2","s":997,"e":1021,"t0":997,"t1":1021.619084,"rate":0.5,"hidden":1,"q":"hd720"}
 2026-12-13-185943-patriots-dec13-b1-5het	2026-12-13 18:59:43	6.4MB	patriots-dec13-B1.webm	{"name":"B1","s":2025,"e":2065,"t0":2025,"t1":2065.250458,"rate":0.5,"hidden":0,"q":"hd720"}
+2026-12-13-190113-patriots-dec13-b2-mxl4	2026-12-13 19:01:13	12.4MB	patriots-dec13-B2.webm	{"name":"B2","s":2064,"e":2105,"t0":2064,"t1":2105.450524,"rate":0.5,"hidden":0,"q":"hd720"}
