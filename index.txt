@@ -268,3 +268,4 @@
 2026-12-14-200140-patriots-dec14-gea-hlvc	2026-12-14 20:01:40	11.6MB	patriots-dec14-gea.webm	Patriots Dec 14 grab gea
 2026-12-14-200216-patriots-dec14-gev-vvri	2026-12-14 20:02:16	113.8MB	patriots-dec14-gev.webm	Patriots Dec 14 grab gev
 2026-12-14-200848-patriots-dec14-gfa-37as	2026-12-14 20:08:48	18.3MB	patriots-dec14-gfa.webm	Patriots Dec 14 grab gfa
+2026-12-14-200949-patriots-dec14-gfv-ekrw	2026-12-14 20:09:49	182.2MB	patriots-dec14-gfv.webm	Patriots Dec 14 grab gfv

@@ -1,0 +1,125 @@
+{
+  "id": "2026-12-14-200949-patriots-dec14-gfv-ekrw",
+  "description": "Patriots Dec 14 grab gfv",
+  "file_name": "patriots-dec14-gfv.webm",
+  "type": "application/octet-stream",
+  "size": 191019929,
+  "uploaded_ny": "2026-12-14 20:09:49",
+  "parts": [
+    {
+      "file": "part0001",
+      "size": 8388608,
+      "sha": "9c4f44e0d608cf30f10d28841098ee275a2c0724"
+    },
+    {
+      "file": "part0002",
+      "size": 8388608,
+      "sha": "b93c0fb2ed742fac2926a177c1e333e5568abb83"
+    },
+    {
+      "file": "part0003",
+      "size": 8388608,
+      "sha": "444bcb2de73589cfb313e810b398d78917227617"
+    },
+    {
+      "file": "part0004",
+      "size": 8388608,
+      "sha": "14521467bdb739f50b0a033d5455a2e4ff4e5a57"
+    },
+    {
+      "file": "part0005",
+      "size": 8388608,
+      "sha": "15c7494409b56f6d9a962215f24a87aefacd30fb"
+    },
+    {
+      "file": "part0006",
+      "size": 8388608,
+      "sha": "b7f022c0b82dfe5fce7cb0b0bf947490c539c622"
+    },
+    {
+      "file": "part0007",
+      "size": 8388608,
+      "sha": "226123b0acef7ec2f119c336b37ce80f1556c4e6"
+    },
+    {
+      "file": "part0008",
+      "size": 8388608,
+      "sha": "356de648fb2bc8e9015bb4865c6d07c06cc2554f"
+    },
+    {
+      "file": "part0009",
+      "size": 8388608,
+      "sha": "c62afbd711671b0500d31023319c8cb705ea54ee"
+    },
+    {
+      "file": "part0010",
+      "size": 8388608,
+      "sha": "aa7e45381a8fb526c59eb0c0a01c3a131c685f60"
+    },
+    {
+      "file": "part0011",
+      "size": 8388608,
+      "sha": "fa63b85ec9c71f684677b215f6bbd3f1f9008102"
+    },
+    {
+      "file": "part0012",
+      "size": 8388608,
+      "sha": "f24a90798b617a920db3d44d86564925cb915f88"
+    },
+    {
+      "file": "part0013",
+      "size": 8388608,
+      "sha": "cba03b5a328f58cdbf23396190285b4f490465d8"
+    },
+    {
+      "file": "part0014",
+      "size": 8388608,
+      "sha": "a26e0b67d9c723a8fa88ce0cd930dd1c089b955d"
+    },
+    {
+      "file": "part0015",
+      "size": 8388608,
+      "sha": "081c8ecc14eacdc2c63d50986159be6ee6320f1e"
+    },
+    {
+      "file": "part0016",
+      "size": 8388608,
+      "sha": "6c7ae59fcf985b7e1fb3193646ce9c001dc7f030"
+    },
+    {
+      "file": "part0017",
+      "size": 8388608,
+      "sha": "4b79a6d074fa0be222cd2bd3bec613032dd8bbff"
+    },
+    {
+      "file": "part0018",
+      "size": 8388608,
+      "sha": "8365405ad52db2749afcec2f30c36e1c967d6cb9"
+    },
+    {
+      "file": "part0019",
+      "size": 8388608,
+      "sha": "5c7e962c9be5aadfe70cac54656a3d8274e09b1b"
+    },
+    {
+      "file": "part0020",
+      "size": 8388608,
+      "sha": "88792d3cf4ee02b450dec73c2df45efdf14a5c31"
+    },
+    {
+      "file": "part0021",
+      "size": 8388608,
+      "sha": "17797d032a6f2e2af01f76f75a005a25aa7f9760"
+    },
+    {
+      "file": "part0022",
+      "size": 8388608,
+      "sha": "0eb58a154d35870e94af0ebf2dc1750ea7199d8c"
+    },
+    {
+      "file": "part0023",
+      "size": 6470553,
+      "sha": "cbc65bf2782a08badefb5d8617e3d7f33e40a0d0"
+    }
+  ]
+}
