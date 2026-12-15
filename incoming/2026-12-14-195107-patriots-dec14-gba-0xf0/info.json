@@ -1,0 +1,20 @@
+{
+  "id": "2026-12-14-195107-patriots-dec14-gba-0xf0",
+  "description": "Patriots Dec 14 grab gba",
+  "file_name": "patriots-dec14-gba.webm",
+  "type": "application/octet-stream",
+  "size": 9043685,
+  "uploaded_ny": "2026-12-14 19:51:07",
+  "parts": [
+    {
+      "file": "part0001",
+      "size": 8388608,
+      "sha": "c7f604ce5c77e559fe7e66c4457c65d75797a92a"
+    },
+    {
+      "file": "part0002",
+      "size": 655077,
+      "sha": "6ad3dfd1023ca3d6fb2e9c4349ce6b8643766f02"
+    }
+  ]
+}

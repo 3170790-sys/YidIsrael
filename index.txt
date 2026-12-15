@@ -259,3 +259,4 @@
 2026-12-14-194629-patriots-dec14-captions-st1i	2026-12-14 19:46:29	0.1MB	patriots-dec14-captions.txt	Patriots Dec 14 auto captions (working file)
 2026-12-14-194754-patriots-dec14-gaa-fxc2	2026-12-14 19:47:54	1.3MB	patriots-dec14-gaa.webm	Patriots Dec 14 grab gaa
 2026-12-14-194757-patriots-dec14-gav-whm7	2026-12-14 19:47:57	8.6MB	patriots-dec14-gav.webm	Patriots Dec 14 grab gav
+2026-12-14-195107-patriots-dec14-gba-0xf0	2026-12-14 19:51:07	8.6MB	patriots-dec14-gba.webm	Patriots Dec 14 grab gba
