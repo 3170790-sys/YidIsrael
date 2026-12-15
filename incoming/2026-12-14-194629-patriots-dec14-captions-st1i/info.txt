@@ -1,0 +1,8 @@
+What it is:
+Patriots Dec 14 auto captions (working file)
+
+File: patriots-dec14-captions.txt
+Size: 118990 bytes (0.1 MB)
+Type: application/octet-stream
+Uploaded: 2026-12-14 19:46:29 New York time
+Pieces: 1
