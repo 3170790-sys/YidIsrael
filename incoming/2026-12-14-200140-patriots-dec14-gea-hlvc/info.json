@@ -1,0 +1,20 @@
+{
+  "id": "2026-12-14-200140-patriots-dec14-gea-hlvc",
+  "description": "Patriots Dec 14 grab gea",
+  "file_name": "patriots-dec14-gea.webm",
+  "type": "application/octet-stream",
+  "size": 12199947,
+  "uploaded_ny": "2026-12-14 20:01:40",
+  "parts": [
+    {
+      "file": "part0001",
+      "size": 8388608,
+      "sha": "c2f52091867c193ee815664c4004b74a5f8aacab"
+    },
+    {
+      "file": "part0002",
+      "size": 3811339,
+      "sha": "ed07ec9e2a5e9ed4d9bf8c1c742efd37bd8aaad1"
+    }
+  ]
+}
