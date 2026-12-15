@@ -1,0 +1,20 @@
+{
+  "id": "2026-12-14-194757-patriots-dec14-gav-whm7",
+  "description": "Patriots Dec 14 grab gav",
+  "file_name": "patriots-dec14-gav.webm",
+  "type": "application/octet-stream",
+  "size": 9005248,
+  "uploaded_ny": "2026-12-14 19:47:57",
+  "parts": [
+    {
+      "file": "part0001",
+      "size": 8388608,
+      "sha": "a452f8e7247a066edc88acd316f816ca26ffefe3"
+    },
+    {
+      "file": "part0002",
+      "size": 616640,
+      "sha": "76775cd467064b3eeda5e896da7a4ce78848ff9e"
+    }
+  ]
+}
