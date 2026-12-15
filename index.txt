@@ -262,3 +262,4 @@
 2026-12-14-195107-patriots-dec14-gba-0xf0	2026-12-14 19:51:07	8.6MB	patriots-dec14-gba.webm	Patriots Dec 14 grab gba
 2026-12-14-195133-patriots-dec14-gbv-n8w2	2026-12-14 19:51:33	78.2MB	patriots-dec14-gbv.webm	Patriots Dec 14 grab gbv
 2026-12-14-195610-patriots-dec14-gca-e6h4	2026-12-14 19:56:10	13.4MB	patriots-dec14-gca.webm	Patriots Dec 14 grab gca
+2026-12-14-195646-patriots-dec14-gcv-4f1s	2026-12-14 19:56:46	121.7MB	patriots-dec14-gcv.webm	Patriots Dec 14 grab gcv

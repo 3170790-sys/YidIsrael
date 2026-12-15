@@ -1,0 +1,8 @@
+What it is:
+Patriots Dec 14 grab gcv
+
+File: patriots-dec14-gcv.webm
+Size: 127594904 bytes (121.7 MB)
+Type: application/octet-stream
+Uploaded: 2026-12-14 19:56:46 New York time
+Pieces: 16
