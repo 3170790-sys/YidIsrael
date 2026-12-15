@@ -1,0 +1,25 @@
+{
+  "id": "2026-12-14-200848-patriots-dec14-gfa-37as",
+  "description": "Patriots Dec 14 grab gfa",
+  "file_name": "patriots-dec14-gfa.webm",
+  "type": "application/octet-stream",
+  "size": 19156443,
+  "uploaded_ny": "2026-12-14 20:08:48",
+  "parts": [
+    {
+      "file": "part0001",
+      "size": 8388608,
+      "sha": "11e784466f413bce7c26e5c95e2ec9b6c907b096"
+    },
+    {
+      "file": "part0002",
+      "size": 8388608,
+      "sha": "91d0e0916293751a8ccad12034dad7ca69f0b3a4"
+    },
+    {
+      "file": "part0003",
+      "size": 2379227,
+      "sha": "d1764952f00a435876ff8f10a921628852ebdf51"
+    }
+  ]
+}
