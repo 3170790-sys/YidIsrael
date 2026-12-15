@@ -1,0 +1,20 @@
+{
+  "id": "2026-12-14-195610-patriots-dec14-gca-e6h4",
+  "description": "Patriots Dec 14 grab gca",
+  "file_name": "patriots-dec14-gca.webm",
+  "type": "application/octet-stream",
+  "size": 14072678,
+  "uploaded_ny": "2026-12-14 19:56:10",
+  "parts": [
+    {
+      "file": "part0001",
+      "size": 8388608,
+      "sha": "bced725f41544c1abb1149c9747b4938c4721fd3"
+    },
+    {
+      "file": "part0002",
+      "size": 5684070,
+      "sha": "9431ab0372e898b8626a643c709aa488c12533ce"
+    }
+  ]
+}
