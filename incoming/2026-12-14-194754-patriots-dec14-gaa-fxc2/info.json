@@ -1,0 +1,15 @@
+{
+  "id": "2026-12-14-194754-patriots-dec14-gaa-fxc2",
+  "description": "Patriots Dec 14 grab gaa",
+  "file_name": "patriots-dec14-gaa.webm",
+  "type": "application/octet-stream",
+  "size": 1333381,
+  "uploaded_ny": "2026-12-14 19:47:54",
+  "parts": [
+    {
+      "file": "part0001",
+      "size": 1333381,
+      "sha": "09c1591eab58a3c43dba3b19467f063e2ae7d6ca"
+    }
+  ]
+}
