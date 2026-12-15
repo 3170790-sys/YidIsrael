@@ -1,0 +1,15 @@
+{
+  "id": "2026-12-14-201024-patriots-dec14-gga-yw72",
+  "description": "Patriots Dec 14 grab gga",
+  "file_name": "patriots-dec14-gga.webm",
+  "type": "application/octet-stream",
+  "size": 5229183,
+  "uploaded_ny": "2026-12-14 20:10:24",
+  "parts": [
+    {
+      "file": "part0001",
+      "size": 5229183,
+      "sha": "3f1b7f008165b1c2a3bb7c40180e973cd16ba395"
+    }
+  ]
+}
