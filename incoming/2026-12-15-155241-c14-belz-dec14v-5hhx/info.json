@@ -1,0 +1,40 @@
+{
+  "id": "2026-12-15-155241-c14-belz-dec14v-5hhx",
+  "description": "C14 yoman tzohorayim Dec 14 Belz segment (video), src 6576-7000s",
+  "file_name": "c14-belz-dec14v.mp4",
+  "type": "video/mp4",
+  "size": 100168546,
+  "uploaded_ny": "2026-12-15 15:52:41",
+  "parts": [
+    {
+      "file": "part0001",
+      "size": 16777216,
+      "sha": "bbd16e33daae7a31878bb74cd242f7ebcb17df10"
+    },
+    {
+      "file": "part0002",
+      "size": 16777216,
+      "sha": "a828f16e84a7f88f8e8d8587558c9b571e40c9b8"
+    },
+    {
+      "file": "part0003",
+      "size": 16777216,
+      "sha": "4d8ad65b5eb93292efb447377fe972bf4a17ff30"
+    },
+    {
+      "file": "part0004",
+      "size": 16777216,
+      "sha": "3d6c59f3605acf48851a2d8cc6829488a23e6e3a"
+    },
+    {
+      "file": "part0005",
+      "size": 16777216,
+      "sha": "ef1ef46d349f04fa04372fe215af2511dfa8c287"
+    },
+    {
+      "file": "part0006",
+      "size": 16282466,
+      "sha": "f5ff574f09156cfb3105725d20d8330b693a38d3"
+    }
+  ]
+}
