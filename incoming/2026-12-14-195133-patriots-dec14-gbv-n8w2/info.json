@@ -1,0 +1,60 @@
+{
+  "id": "2026-12-14-195133-patriots-dec14-gbv-n8w2",
+  "description": "Patriots Dec 14 grab gbv",
+  "file_name": "patriots-dec14-gbv.webm",
+  "type": "application/octet-stream",
+  "size": 81952189,
+  "uploaded_ny": "2026-12-14 19:51:33",
+  "parts": [
+    {
+      "file": "part0001",
+      "size": 8388608,
+      "sha": "4edb22526a3d7177a4ec121b2a730ebc6f39e011"
+    },
+    {
+      "file": "part0002",
+      "size": 8388608,
+      "sha": "4239b537be934a764e9fc10be7242c67d92159e8"
+    },
+    {
+      "file": "part0003",
+      "size": 8388608,
+      "sha": "8fe0db98f3c37ebe0a71ef8ffa1ed27fea489a09"
+    },
+    {
+      "file": "part0004",
+      "size": 8388608,
+      "sha": "37ea9e5c0e306a72e915f720e0fd738522ff9dba"
+    },
+    {
+      "file": "part0005",
+      "size": 8388608,
+      "sha": "13fe150df593e18eb106cd0f5596b756c8d311cc"
+    },
+    {
+      "file": "part0006",
+      "size": 8388608,
+      "sha": "05a93c5fc7e9fc5c7d271b351d6b065d4a0f32fc"
+    },
+    {
+      "file": "part0007",
+      "size": 8388608,
+      "sha": "09f4031ad9a480f736429600816309cbc230373a"
+    },
+    {
+      "file": "part0008",
+      "size": 8388608,
+      "sha": "f8cdb9aacb0919c8bd568935d522d0cc23c08f03"
+    },
+    {
+      "file": "part0009",
+      "size": 8388608,
+      "sha": "38ea4986551ef5a804cf561e8cd1bf138d51ca4a"
+    },
+    {
+      "file": "part0010",
+      "size": 6454717,
+      "sha": "010cb0a2e44a5ce6ba66212aa6fd17bc855caa7d"
+    }
+  ]
+}
