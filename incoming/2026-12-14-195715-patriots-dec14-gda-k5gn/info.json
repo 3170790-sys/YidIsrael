@@ -1,0 +1,15 @@
+{
+  "id": "2026-12-14-195715-patriots-dec14-gda-k5gn",
+  "description": "Patriots Dec 14 grab gda",
+  "file_name": "patriots-dec14-gda.webm",
+  "type": "application/octet-stream",
+  "size": 3687769,
+  "uploaded_ny": "2026-12-14 19:57:15",
+  "parts": [
+    {
+      "file": "part0001",
+      "size": 3687769,
+      "sha": "e6adfd2f5fa84c64cf72c2564d1e9ea6c7c75bfc"
+    }
+  ]
+}
