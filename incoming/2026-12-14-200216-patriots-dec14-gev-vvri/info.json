@@ -1,0 +1,85 @@
+{
+  "id": "2026-12-14-200216-patriots-dec14-gev-vvri",
+  "description": "Patriots Dec 14 grab gev",
+  "file_name": "patriots-dec14-gev.webm",
+  "type": "application/octet-stream",
+  "size": 119348946,
+  "uploaded_ny": "2026-12-14 20:02:16",
+  "parts": [
+    {
+      "file": "part0001",
+      "size": 8388608,
+      "sha": "a9148b1913cafaefd48da2087c30a18a70a245c0"
+    },
+    {
+      "file": "part0002",
+      "size": 8388608,
+      "sha": "123520834735b55ae8b26b20e0af7e7ac11f8969"
+    },
+    {
+      "file": "part0003",
+      "size": 8388608,
+      "sha": "6d4445d66af9e3ab4d099a6781c07ac37369bc4d"
+    },
+    {
+      "file": "part0004",
+      "size": 8388608,
+      "sha": "15fa2ef0ce5479325992c2527896c857caa863ed"
+    },
+    {
+      "file": "part0005",
+      "size": 8388608,
+      "sha": "00b4af1e835a30f16d3719976352a5a287ec57f1"
+    },
+    {
+      "file": "part0006",
+      "size": 8388608,
+      "sha": "477f29c2a9dadbd8dbfc27ae2ccce823c6444f2f"
+    },
+    {
+      "file": "part0007",
+      "size": 8388608,
+      "sha": "083573c048990b4021b156e4eddccb3b7cbeb501"
+    },
+    {
+      "file": "part0008",
+      "size": 8388608,
+      "sha": "faa1cff979e0e780006c9adb5e84ed7213c1ab28"
+    },
+    {
+      "file": "part0009",
+      "size": 8388608,
+      "sha": "76e2efdf58334c019d56a9b8efb1f2e271c314db"
+    },
+    {
+      "file": "part0010",
+      "size": 8388608,
+      "sha": "ff4837f4f939fce4036edd0cc12cee799df9810e"
+    },
+    {
+      "file": "part0011",
+      "size": 8388608,
+      "sha": "aeb589698089af14ecb93ad6d5a495c8ac2c5010"
+    },
+    {
+      "file": "part0012",
+      "size": 8388608,
+      "sha": "f912fb333b370aaa5c51e5fc6afd21401b3f4582"
+    },
+    {
+      "file": "part0013",
+      "size": 8388608,
+      "sha": "c0ef67d660e89e277062c76636f7b689562649f2"
+    },
+    {
+      "file": "part0014",
+      "size": 8388608,
+      "sha": "f73a28a3ab929dd9b733445967560ca252915065"
+    },
+    {
+      "file": "part0015",
+      "size": 1908434,
+      "sha": "75cb8758b587e79935dd65081f3baeba2a26df8a"
+    }
+  ]
+}
