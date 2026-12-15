@@ -1,0 +1,45 @@
+{
+  "id": "2026-12-14-201042-patriots-dec14-ggv-pd0y",
+  "description": "Patriots Dec 14 grab ggv",
+  "file_name": "patriots-dec14-ggv.webm",
+  "type": "application/octet-stream",
+  "size": 50832098,
+  "uploaded_ny": "2026-12-14 20:10:42",
+  "parts": [
+    {
+      "file": "part0001",
+      "size": 8388608,
+      "sha": "68f75da0fbe7c684a8805cd4cc2d2fa5a56c8c84"
+    },
+    {
+      "file": "part0002",
+      "size": 8388608,
+      "sha": "7b515dbbe81118d994f7ab20189baa44ccc0c2b7"
+    },
+    {
+      "file": "part0003",
+      "size": 8388608,
+      "sha": "9d762b3e0a9198b1d404a139b1c1c3354681f369"
+    },
+    {
+      "file": "part0004",
+      "size": 8388608,
+      "sha": "8555684a7c36b6aebdf9bbad0182a8d17bf65f9e"
+    },
+    {
+      "file": "part0005",
+      "size": 8388608,
+      "sha": "642135a301e7597c35e1a3e3f4ada40d0d399fe4"
+    },
+    {
+      "file": "part0006",
+      "size": 8388608,
+      "sha": "ec00239a11265b4e5453fecac1b93949768cc326"
+    },
+    {
+      "file": "part0007",
+      "size": 500450,
+      "sha": "ea3ff4d0cc07a1a43d221365c2014ed2ae7d8e30"
+    }
+  ]
+}
