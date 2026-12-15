@@ -1,0 +1,35 @@
+{
+  "id": "2026-12-14-195728-patriots-dec14-gdv-teqi",
+  "description": "Patriots Dec 14 grab gdv",
+  "file_name": "patriots-dec14-gdv.webm",
+  "type": "application/octet-stream",
+  "size": 35608316,
+  "uploaded_ny": "2026-12-14 19:57:28",
+  "parts": [
+    {
+      "file": "part0001",
+      "size": 8388608,
+      "sha": "738512223401b7740a7418e1a9b8002d24b1763d"
+    },
+    {
+      "file": "part0002",
+      "size": 8388608,
+      "sha": "230028c7038f43b69d7dd237bb0af1d5f6ae0c4d"
+    },
+    {
+      "file": "part0003",
+      "size": 8388608,
+      "sha": "d1ccfe3d8228e16dc2612b50b3b6bb0a19ed88db"
+    },
+    {
+      "file": "part0004",
+      "size": 8388608,
+      "sha": "1cbc65ae175e5489b08c2de711747462d5060c4c"
+    },
+    {
+      "file": "part0005",
+      "size": 2053884,
+      "sha": "eef706646c151325f5d6916dac6e3dc3de487584"
+    }
+  ]
+}

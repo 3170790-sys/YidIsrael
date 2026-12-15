@@ -1,0 +1,8 @@
+What it is:
+Patriots Dec 14 grab gdv
+
+File: patriots-dec14-gdv.webm
+Size: 35608316 bytes (34.0 MB)
+Type: application/octet-stream
+Uploaded: 2026-12-14 19:57:28 New York time
+Pieces: 5
