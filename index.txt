@@ -277,3 +277,4 @@
 2026-12-15-213044-patriots-dec15-words-lwoc	2026-12-15 21:30:44	0.2MB	patriots-dec15-words.txt	Patriots Dec 15 caption words with times (working file)
 2026-12-15-213202-patriots-dec15-gav-c7p1	2026-12-15 21:32:02	22.5MB	patriots-dec15-gav.webm	Patriots Dec 15 grab gav src 692-853
 2026-12-15-213205-patriots-dec15-gaa-2jp2	2026-12-15 21:32:05	2.7MB	patriots-dec15-gaa.webm	Patriots Dec 15 grab gaa src 692-853
+2026-12-15-213222-patriots-dec15-gbv-igy7	2026-12-15 21:32:22	19.7MB	patriots-dec15-gbv.webm	Patriots Dec 15 grab gbv src 902-993

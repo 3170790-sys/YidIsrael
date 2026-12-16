@@ -1,0 +1,8 @@
+What it is:
+Patriots Dec 15 grab gbv src 902-993
+
+File: patriots-dec15-gbv.webm
+Size: 20671369 bytes (19.7 MB)
+Type: video/webm
+Uploaded: 2026-12-15 21:32:22 New York time
+Pieces: 5

@@ -1,0 +1,35 @@
+{
+  "id": "2026-12-15-213222-patriots-dec15-gbv-igy7",
+  "description": "Patriots Dec 15 grab gbv src 902-993",
+  "file_name": "patriots-dec15-gbv.webm",
+  "type": "video/webm",
+  "size": 20671369,
+  "uploaded_ny": "2026-12-15 21:32:22",
+  "parts": [
+    {
+      "file": "part0001",
+      "size": 4194304,
+      "sha": "25d6d456dd546dba0e6874347bd5d0b20e8f6fb6"
+    },
+    {
+      "file": "part0002",
+      "size": 4194304,
+      "sha": "25f4ac40251ac05bb9296f0ee02de69216cf6bc9"
+    },
+    {
+      "file": "part0003",
+      "size": 4194304,
+      "sha": "f5db8e7a7ba5489c19c4a1f1526877bb830f2578"
+    },
+    {
+      "file": "part0004",
+      "size": 4194304,
+      "sha": "55f8498154eff338d951cdbc2bc497b51bcc2a04"
+    },
+    {
+      "file": "part0005",
+      "size": 3894153,
+      "sha": "e6f231d3bc03c765ae73b5e97a6d77e65d9b495f"
+    }
+  ]
+}
