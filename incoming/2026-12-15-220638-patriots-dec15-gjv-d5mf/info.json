@@ -1,0 +1,25 @@
+{
+  "id": "2026-12-15-220638-patriots-dec15-gjv-d5mf",
+  "description": "Patriots Dec 15 grab gjv src 1266-1300",
+  "file_name": "patriots-dec15-gjv.webm",
+  "type": "video/webm",
+  "size": 8455047,
+  "uploaded_ny": "2026-12-15 22:06:38",
+  "parts": [
+    {
+      "file": "part0001",
+      "size": 4194304,
+      "sha": "c0434833aa87876f525cba6723c799fd607a28d9"
+    },
+    {
+      "file": "part0002",
+      "size": 4194304,
+      "sha": "80644fb1549cc5f2c226e376d01888562cc885bf"
+    },
+    {
+      "file": "part0003",
+      "size": 66439,
+      "sha": "f19137fd3419071508f1ecb927c22d9a5492606c"
+    }
+  ]
+}

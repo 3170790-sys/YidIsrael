@@ -1,0 +1,8 @@
+What it is:
+Patriots Dec 15 grab gjv src 1266-1300
+
+File: patriots-dec15-gjv.webm
+Size: 8455047 bytes (8.1 MB)
+Type: video/webm
+Uploaded: 2026-12-15 22:06:38 New York time
+Pieces: 3
