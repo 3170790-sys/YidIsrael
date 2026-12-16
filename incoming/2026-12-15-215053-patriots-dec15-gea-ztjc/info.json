@@ -1,0 +1,20 @@
+{
+  "id": "2026-12-15-215053-patriots-dec15-gea-ztjc",
+  "description": "Patriots Dec 15 grab gea src 1732-1883",
+  "file_name": "patriots-dec15-gea.webm",
+  "type": "video/webm",
+  "size": 5421130,
+  "uploaded_ny": "2026-12-15 21:50:53",
+  "parts": [
+    {
+      "file": "part0001",
+      "size": 4194304,
+      "sha": "0bbf6443e4b90414a944d6614887ece795dbf953"
+    },
+    {
+      "file": "part0002",
+      "size": 1226826,
+      "sha": "3c18d8f84b6511749aaca51ca4d5b602bb70f79b"
+    }
+  ]
+}

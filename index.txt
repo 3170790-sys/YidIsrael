@@ -284,3 +284,4 @@
 2026-12-15-214436-patriots-dec15-gdv-os00	2026-12-15 21:44:36	34.3MB	patriots-dec15-gdv.webm	Patriots Dec 15 grab gdv src 1272-1418
 2026-12-15-214440-patriots-dec15-gda-51e2	2026-12-15 21:44:40	2.8MB	patriots-dec15-gda.webm	Patriots Dec 15 grab gda src 1272-1418
 2026-12-15-215045-patriots-dec15-gev-6phj	2026-12-15 21:50:45	66.0MB	patriots-dec15-gev.webm	Patriots Dec 15 grab gev src 1732-1883
+2026-12-15-215053-patriots-dec15-gea-ztjc	2026-12-15 21:50:53	5.2MB	patriots-dec15-gea.webm	Patriots Dec 15 grab gea src 1732-1883
