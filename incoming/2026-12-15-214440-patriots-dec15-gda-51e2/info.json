@@ -1,0 +1,15 @@
+{
+  "id": "2026-12-15-214440-patriots-dec15-gda-51e2",
+  "description": "Patriots Dec 15 grab gda src 1272-1418",
+  "file_name": "patriots-dec15-gda.webm",
+  "type": "video/webm",
+  "size": 2930039,
+  "uploaded_ny": "2026-12-15 21:44:40",
+  "parts": [
+    {
+      "file": "part0001",
+      "size": 2930039,
+      "sha": "140b34f67b83592567e21990e2bece07a3e4103e"
+    }
+  ]
+}
