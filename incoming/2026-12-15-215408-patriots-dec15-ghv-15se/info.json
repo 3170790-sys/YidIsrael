@@ -1,0 +1,25 @@
+{
+  "id": "2026-12-15-215408-patriots-dec15-ghv-15se",
+  "description": "Patriots Dec 15 grab ghv src 1266-1420",
+  "file_name": "patriots-dec15-ghv.webm",
+  "type": "video/webm",
+  "size": 8987100,
+  "uploaded_ny": "2026-12-15 21:54:08",
+  "parts": [
+    {
+      "file": "part0001",
+      "size": 4194304,
+      "sha": "8751c8c49ca13691b8b51dc6f9d0a6c35825c849"
+    },
+    {
+      "file": "part0002",
+      "size": 4194304,
+      "sha": "338a7a3d11ddb882d1a2dcdb622116030e1e4724"
+    },
+    {
+      "file": "part0003",
+      "size": 598492,
+      "sha": "aa4d75f0d078f141ecc60dd2bed34902c39ff6b1"
+    }
+  ]
+}
