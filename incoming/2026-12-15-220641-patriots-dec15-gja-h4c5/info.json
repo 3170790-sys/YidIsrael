@@ -1,0 +1,15 @@
+{
+  "id": "2026-12-15-220641-patriots-dec15-gja-h4c5",
+  "description": "Patriots Dec 15 grab gja src 1266-1300",
+  "file_name": "patriots-dec15-gja.webm",
+  "type": "video/webm",
+  "size": 903680,
+  "uploaded_ny": "2026-12-15 22:06:41",
+  "parts": [
+    {
+      "file": "part0001",
+      "size": 903680,
+      "sha": "7b5aefeb5562368dcb5e9fde8b65cd7f0a72b46b"
+    }
+  ]
+}

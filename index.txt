@@ -294,3 +294,4 @@
 2026-12-15-220439-patriots-dec15-giv-u2kc	2026-12-15 22:04:39	3.8MB	patriots-dec15-giv.webm	Patriots Dec 15 grab giv src 1262-1290
 2026-12-15-220443-patriots-dec15-gia-a68y	2026-12-15 22:04:43	0.6MB	patriots-dec15-gia.webm	Patriots Dec 15 grab gia src 1262-1290
 2026-12-15-220638-patriots-dec15-gjv-d5mf	2026-12-15 22:06:38	8.1MB	patriots-dec15-gjv.webm	Patriots Dec 15 grab gjv src 1266-1300
+2026-12-15-220641-patriots-dec15-gja-h4c5	2026-12-15 22:06:41	0.9MB	patriots-dec15-gja.webm	Patriots Dec 15 grab gja src 1266-1300
