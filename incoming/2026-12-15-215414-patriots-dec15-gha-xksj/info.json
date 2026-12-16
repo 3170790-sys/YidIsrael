@@ -1,0 +1,20 @@
+{
+  "id": "2026-12-15-215414-patriots-dec15-gha-xksj",
+  "description": "Patriots Dec 15 grab gha src 1266-1420",
+  "file_name": "patriots-dec15-gha.webm",
+  "type": "video/webm",
+  "size": 4825173,
+  "uploaded_ny": "2026-12-15 21:54:14",
+  "parts": [
+    {
+      "file": "part0001",
+      "size": 4194304,
+      "sha": "b50d158370fa6e15dd908b62311a2b36c5892662"
+    },
+    {
+      "file": "part0002",
+      "size": 630869,
+      "sha": "0425509abee1dd8f93a8be0b6cb82c58b3778074"
+    }
+  ]
+}

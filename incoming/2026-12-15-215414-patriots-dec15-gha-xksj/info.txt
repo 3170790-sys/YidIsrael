@@ -1,0 +1,8 @@
+What it is:
+Patriots Dec 15 grab gha src 1266-1420
+
+File: patriots-dec15-gha.webm
+Size: 4825173 bytes (4.6 MB)
+Type: video/webm
+Uploaded: 2026-12-15 21:54:14 New York time
+Pieces: 2
