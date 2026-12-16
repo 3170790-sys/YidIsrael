@@ -1,0 +1,20 @@
+{
+  "id": "2026-12-15-213902-patriots-dec15-gca-10hs",
+  "description": "Patriots Dec 15 grab gca src 1012-1153",
+  "file_name": "patriots-dec15-gca.webm",
+  "type": "video/webm",
+  "size": 4792941,
+  "uploaded_ny": "2026-12-15 21:39:02",
+  "parts": [
+    {
+      "file": "part0001",
+      "size": 4194304,
+      "sha": "1379e422c19bbeee4a151003a47ffdf7069bab3c"
+    },
+    {
+      "file": "part0002",
+      "size": 598637,
+      "sha": "33906ab1ae652c7e1dceeaaadf26ec9898763148"
+    }
+  ]
+}

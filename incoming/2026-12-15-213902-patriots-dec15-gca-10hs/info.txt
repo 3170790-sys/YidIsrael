@@ -1,0 +1,8 @@
+What it is:
+Patriots Dec 15 grab gca src 1012-1153
+
+File: patriots-dec15-gca.webm
+Size: 4792941 bytes (4.6 MB)
+Type: video/webm
+Uploaded: 2026-12-15 21:39:02 New York time
+Pieces: 2
