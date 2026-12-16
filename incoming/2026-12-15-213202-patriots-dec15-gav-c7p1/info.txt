@@ -1,0 +1,8 @@
+What it is:
+Patriots Dec 15 grab gav src 692-853
+
+File: patriots-dec15-gav.webm
+Size: 23581252 bytes (22.5 MB)
+Type: video/webm
+Uploaded: 2026-12-15 21:32:02 New York time
+Pieces: 6

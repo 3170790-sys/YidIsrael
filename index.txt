@@ -275,3 +275,4 @@
 2026-12-15-155241-c14-belz-dec14v-5hhx	2026-12-15 15:52:41	95.5MB	c14-belz-dec14v.mp4	C14 yoman tzohorayim Dec 14 Belz segment (video), src 6576-7000s
 2026-12-15-212902-patriots-dec15-captions-ttav	2026-12-15 21:29:02	0.1MB	patriots-dec15-captions.txt	Patriots Dec 15 auto captions (working file)
 2026-12-15-213044-patriots-dec15-words-lwoc	2026-12-15 21:30:44	0.2MB	patriots-dec15-words.txt	Patriots Dec 15 caption words with times (working file)
+2026-12-15-213202-patriots-dec15-gav-c7p1	2026-12-15 21:32:02	22.5MB	patriots-dec15-gav.webm	Patriots Dec 15 grab gav src 692-853

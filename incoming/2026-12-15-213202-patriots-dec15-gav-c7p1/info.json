@@ -1,0 +1,40 @@
+{
+  "id": "2026-12-15-213202-patriots-dec15-gav-c7p1",
+  "description": "Patriots Dec 15 grab gav src 692-853",
+  "file_name": "patriots-dec15-gav.webm",
+  "type": "video/webm",
+  "size": 23581252,
+  "uploaded_ny": "2026-12-15 21:32:02",
+  "parts": [
+    {
+      "file": "part0001",
+      "size": 4194304,
+      "sha": "2047863438210e8611bc54e3740802d81663cda8"
+    },
+    {
+      "file": "part0002",
+      "size": 4194304,
+      "sha": "3f4c6a9696406dd7cdc41a71356ddd7eb989c964"
+    },
+    {
+      "file": "part0003",
+      "size": 4194304,
+      "sha": "a8850c78e9cf0a4f99f21f6590330bc081ac93fa"
+    },
+    {
+      "file": "part0004",
+      "size": 4194304,
+      "sha": "5a2f23b6d4a157d8577af2370456a45414a1746a"
+    },
+    {
+      "file": "part0005",
+      "size": 4194304,
+      "sha": "6b78abf5d3b799d0d2e838a2690397d64761589e"
+    },
+    {
+      "file": "part0006",
+      "size": 2609732,
+      "sha": "3f4c175aa66f34e810bed3e563a6992c8ce7fc5a"
+    }
+  ]
+}
