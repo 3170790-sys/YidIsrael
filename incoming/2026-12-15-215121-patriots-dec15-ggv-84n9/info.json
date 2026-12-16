@@ -1,0 +1,30 @@
+{
+  "id": "2026-12-15-215121-patriots-dec15-ggv-84n9",
+  "description": "Patriots Dec 15 grab ggv src 3482-3553",
+  "file_name": "patriots-dec15-ggv.webm",
+  "type": "video/webm",
+  "size": 16501789,
+  "uploaded_ny": "2026-12-15 21:51:21",
+  "parts": [
+    {
+      "file": "part0001",
+      "size": 4194304,
+      "sha": "2eeced98ff91966314061f3bf9e9832945de2532"
+    },
+    {
+      "file": "part0002",
+      "size": 4194304,
+      "sha": "9a9635054c9aa83a2f43ca37f2deab0fa9775dbd"
+    },
+    {
+      "file": "part0003",
+      "size": 4194304,
+      "sha": "a80c13edc559747f066a7f76a6a44422d1f11123"
+    },
+    {
+      "file": "part0004",
+      "size": 3918877,
+      "sha": "cbf64547367fd72a87712055be7f6db36d31098d"
+    }
+  ]
+}
