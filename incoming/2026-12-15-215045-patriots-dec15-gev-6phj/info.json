@@ -1,0 +1,95 @@
+{
+  "id": "2026-12-15-215045-patriots-dec15-gev-6phj",
+  "description": "Patriots Dec 15 grab gev src 1732-1883",
+  "file_name": "patriots-dec15-gev.webm",
+  "type": "video/webm",
+  "size": 69227850,
+  "uploaded_ny": "2026-12-15 21:50:45",
+  "parts": [
+    {
+      "file": "part0001",
+      "size": 4194304,
+      "sha": "5c47a28be2f260487a74ee47a9376c9c5651f1ac"
+    },
+    {
+      "file": "part0002",
+      "size": 4194304,
+      "sha": "b15355ca77f15c6a4be9d38c1f22b24837dd360d"
+    },
+    {
+      "file": "part0003",
+      "size": 4194304,
+      "sha": "b4ed201925cae4f84bd51ef3dc6fc7c640d27dc2"
+    },
+    {
+      "file": "part0004",
+      "size": 4194304,
+      "sha": "cdb1607d93490cd47b3fea6f4bf6107cbe678ebb"
+    },
+    {
+      "file": "part0005",
+      "size": 4194304,
+      "sha": "4da074f2f9ec2d8a5baefc201fdf0a44aeb053d2"
+    },
+    {
+      "file": "part0006",
+      "size": 4194304,
+      "sha": "235f7ba8bed3b0922ec8e5dd37929eb9493f258e"
+    },
+    {
+      "file": "part0007",
+      "size": 4194304,
+      "sha": "559ed6f0a59d6e2d7b23860188e1511f154065db"
+    },
+    {
+      "file": "part0008",
+      "size": 4194304,
+      "sha": "f0fc743d5bdbf55d1aeaf043a067e854f5c5dfa4"
+    },
+    {
+      "file": "part0009",
+      "size": 4194304,
+      "sha": "958357c4a1e8ac947211d3fb3d5e285908a6b85a"
+    },
+    {
+      "file": "part0010",
+      "size": 4194304,
+      "sha": "709f18fb2950974cb4de46e0cf15d92078a7faf0"
+    },
+    {
+      "file": "part0011",
+      "size": 4194304,
+      "sha": "7a126a8196d58c1ea2e4a3791b17fafdf8d49270"
+    },
+    {
+      "file": "part0012",
+      "size": 4194304,
+      "sha": "8a6a975a86b2c54cc3bcc413b4e60d0169b4ab60"
+    },
+    {
+      "file": "part0013",
+      "size": 4194304,
+      "sha": "48c584a2bae65c596d91eeb0920c357a4f69e5b2"
+    },
+    {
+      "file": "part0014",
+      "size": 4194304,
+      "sha": "79c55af35e913ba64dcf3458377e93baa8600c4f"
+    },
+    {
+      "file": "part0015",
+      "size": 4194304,
+      "sha": "ff3b8ae3d39e6f2149c2b01266169303abe18321"
+    },
+    {
+      "file": "part0016",
+      "size": 4194304,
+      "sha": "119888fa372ede671e6c92806fe993a190e5c24e"
+    },
+    {
+      "file": "part0017",
+      "size": 2118986,
+      "sha": "b7f709a2e0eb289ad1b1314354813af570cfa7d4"
+    }
+  ]
+}
