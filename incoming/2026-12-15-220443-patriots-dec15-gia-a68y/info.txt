@@ -1,0 +1,8 @@
+What it is:
+Patriots Dec 15 grab gia src 1262-1290
+
+File: patriots-dec15-gia.webm
+Size: 611809 bytes (0.6 MB)
+Type: video/webm
+Uploaded: 2026-12-15 22:04:43 New York time
+Pieces: 1

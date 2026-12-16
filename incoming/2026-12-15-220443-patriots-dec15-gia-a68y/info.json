@@ -1,0 +1,15 @@
+{
+  "id": "2026-12-15-220443-patriots-dec15-gia-a68y",
+  "description": "Patriots Dec 15 grab gia src 1262-1290",
+  "file_name": "patriots-dec15-gia.webm",
+  "type": "video/webm",
+  "size": 611809,
+  "uploaded_ny": "2026-12-15 22:04:43",
+  "parts": [
+    {
+      "file": "part0001",
+      "size": 611809,
+      "sha": "73b6e168c9f1bee7567431d01a93c2e9488b7de1"
+    }
+  ]
+}
