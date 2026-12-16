@@ -1,0 +1,15 @@
+{
+  "id": "2026-12-15-213226-patriots-dec15-gba-dun5",
+  "description": "Patriots Dec 15 grab gba src 902-993",
+  "file_name": "patriots-dec15-gba.webm",
+  "type": "video/webm",
+  "size": 1512025,
+  "uploaded_ny": "2026-12-15 21:32:26",
+  "parts": [
+    {
+      "file": "part0001",
+      "size": 1512025,
+      "sha": "347dd02746492190b77f32f944e38050aebb6e3c"
+    }
+  ]
+}

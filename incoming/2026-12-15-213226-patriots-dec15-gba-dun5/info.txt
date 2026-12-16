@@ -1,0 +1,8 @@
+What it is:
+Patriots Dec 15 grab gba src 902-993
+
+File: patriots-dec15-gba.webm
+Size: 1512025 bytes (1.4 MB)
+Type: video/webm
+Uploaded: 2026-12-15 21:32:26 New York time
+Pieces: 1
