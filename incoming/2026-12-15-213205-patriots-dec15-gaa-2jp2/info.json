@@ -1,0 +1,15 @@
+{
+  "id": "2026-12-15-213205-patriots-dec15-gaa-2jp2",
+  "description": "Patriots Dec 15 grab gaa src 692-853",
+  "file_name": "patriots-dec15-gaa.webm",
+  "type": "video/webm",
+  "size": 2816472,
+  "uploaded_ny": "2026-12-15 21:32:05",
+  "parts": [
+    {
+      "file": "part0001",
+      "size": 2816472,
+      "sha": "af1254a9009e90d8789dc58e5b93bbb7793fddd6"
+    }
+  ]
+}
