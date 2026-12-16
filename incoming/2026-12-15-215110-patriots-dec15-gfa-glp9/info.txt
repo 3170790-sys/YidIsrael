@@ -1,0 +1,8 @@
+What it is:
+Patriots Dec 15 grab gfa src 2307-2428
+
+File: patriots-dec15-gfa.webm
+Size: 2820962 bytes (2.7 MB)
+Type: video/webm
+Uploaded: 2026-12-15 21:51:10 New York time
+Pieces: 1

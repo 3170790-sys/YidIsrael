@@ -1,0 +1,15 @@
+{
+  "id": "2026-12-15-215110-patriots-dec15-gfa-glp9",
+  "description": "Patriots Dec 15 grab gfa src 2307-2428",
+  "file_name": "patriots-dec15-gfa.webm",
+  "type": "video/webm",
+  "size": 2820962,
+  "uploaded_ny": "2026-12-15 21:51:10",
+  "parts": [
+    {
+      "file": "part0001",
+      "size": 2820962,
+      "sha": "48e9d9fc2645e9cde70c890b0aea8778f03da2c3"
+    }
+  ]
+}
