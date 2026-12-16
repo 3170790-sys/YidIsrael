@@ -1,0 +1,70 @@
+{
+  "id": "2026-12-15-213855-patriots-dec15-gcv-cvdq",
+  "description": "Patriots Dec 15 grab gcv src 1012-1153",
+  "file_name": "patriots-dec15-gcv.webm",
+  "type": "video/webm",
+  "size": 49874109,
+  "uploaded_ny": "2026-12-15 21:38:55",
+  "parts": [
+    {
+      "file": "part0001",
+      "size": 4194304,
+      "sha": "cfd4c8d842f4e95e2df850089c711e4bc86f8669"
+    },
+    {
+      "file": "part0002",
+      "size": 4194304,
+      "sha": "438b166cf70cd08e7adbc0662f67a2837f2f66b5"
+    },
+    {
+      "file": "part0003",
+      "size": 4194304,
+      "sha": "dd6d3f3ab9d18aa8d13ba4718eb7fb48761375fc"
+    },
+    {
+      "file": "part0004",
+      "size": 4194304,
+      "sha": "3bf4d4fe519d3a0f10c8288dab5fbbe07750bce0"
+    },
+    {
+      "file": "part0005",
+      "size": 4194304,
+      "sha": "0dadef091107074731cd50c2cab0f5378e9043bb"
+    },
+    {
+      "file": "part0006",
+      "size": 4194304,
+      "sha": "bf7648225dc27633fbad4a4bb6d7dd8ab29f6fac"
+    },
+    {
+      "file": "part0007",
+      "size": 4194304,
+      "sha": "983cef9853157a8bae2162ad22513fee0e558393"
+    },
+    {
+      "file": "part0008",
+      "size": 4194304,
+      "sha": "b8a1bfa7d241376b6451f5bd9cabedd1fcf500f4"
+    },
+    {
+      "file": "part0009",
+      "size": 4194304,
+      "sha": "69a0449c986a04cf945e5a7f0f784a19860d20ea"
+    },
+    {
+      "file": "part0010",
+      "size": 4194304,
+      "sha": "86727ff6be86fae9c472f1875d1de73b9af9ed25"
+    },
+    {
+      "file": "part0011",
+      "size": 4194304,
+      "sha": "c5d34fc4d3e606ccb431dd90fdb7dd5b45fc08d2"
+    },
+    {
+      "file": "part0012",
+      "size": 3736765,
+      "sha": "b4b5861678d07f449c821d165152f0158acbbf31"
+    }
+  ]
+}

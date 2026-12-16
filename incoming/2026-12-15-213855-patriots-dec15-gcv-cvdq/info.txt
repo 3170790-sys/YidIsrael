@@ -1,0 +1,8 @@
+What it is:
+Patriots Dec 15 grab gcv src 1012-1153
+
+File: patriots-dec15-gcv.webm
+Size: 49874109 bytes (47.6 MB)
+Type: video/webm
+Uploaded: 2026-12-15 21:38:55 New York time
+Pieces: 12
