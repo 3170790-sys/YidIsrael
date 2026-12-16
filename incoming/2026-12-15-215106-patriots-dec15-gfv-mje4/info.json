@@ -1,0 +1,35 @@
+{
+  "id": "2026-12-15-215106-patriots-dec15-gfv-mje4",
+  "description": "Patriots Dec 15 grab gfv src 2307-2428",
+  "file_name": "patriots-dec15-gfv.webm",
+  "type": "video/webm",
+  "size": 16956138,
+  "uploaded_ny": "2026-12-15 21:51:06",
+  "parts": [
+    {
+      "file": "part0001",
+      "size": 4194304,
+      "sha": "4e5b3d2dce6536e200033f2638072731227959a4"
+    },
+    {
+      "file": "part0002",
+      "size": 4194304,
+      "sha": "9b9a090530aab6c013bc2f100dae3e87528ac7a5"
+    },
+    {
+      "file": "part0003",
+      "size": 4194304,
+      "sha": "6f7feca2f94fa962377cf845a96dcc06766b6896"
+    },
+    {
+      "file": "part0004",
+      "size": 4194304,
+      "sha": "c341737289c83f1cb4400993c2bdc60f3c88de55"
+    },
+    {
+      "file": "part0005",
+      "size": 178922,
+      "sha": "e36289124b4458b3eda0cd5b618422f62a5e36f2"
+    }
+  ]
+}
