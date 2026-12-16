@@ -1,0 +1,8 @@
+What it is:
+Patriots Dec 15 caption words with times (working file)
+
+File: patriots-dec15-words.txt
+Size: 182397 bytes (0.2 MB)
+Type: text/plain
+Uploaded: 2026-12-15 21:30:44 New York time
+Pieces: 1
