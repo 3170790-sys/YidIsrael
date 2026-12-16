@@ -1,0 +1,8 @@
+What it is:
+Patriots Dec 15 grab gdv src 1272-1418
+
+File: patriots-dec15-gdv.webm
+Size: 36005438 bytes (34.3 MB)
+Type: video/webm
+Uploaded: 2026-12-15 21:44:36 New York time
+Pieces: 9
